@@ -62,7 +62,7 @@ def check_login_limit(engine: Engine, username: str, source: str) -> None:
             attempts = session.execute(upsert).scalar_one()
             exceeded = exceeded or attempts > maximum
     if exceeded:
-        raise RateLimitError("登录请求过于频繁，请一分钟后重试")
+        raise RateLimitError("登录请求过于频繁，请一分钟后重试", retry_after_seconds=60)
 
 
 def login(

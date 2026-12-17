@@ -1,6 +1,9 @@
 """管理员显式索引，启用账号独立检索和读取当前来源。"""
 
+from collections.abc import Iterator
+from contextlib import contextmanager
 from dataclasses import asdict
+from threading import Lock
 from typing import Annotated
 from uuid import UUID
 
@@ -24,10 +27,32 @@ from zhiju.chat.context import (
     order_context_candidates,
     prepare_context,
 )
+from zhiju.core.errors import RateLimitError
 from zhiju.file_rag.pdf_tables import PdfTable
 from zhiju.knowledge_base import index_cleanup, index_lifecycle, indexing, retrieval
 
 router = APIRouter(tags=["索引与检索"])
+
+# 独立检索和诊断共用进程内名额，问答内部的检索仍由 ChatRuntime 限制。
+_MAX_ACTIVE_SEARCHES = 5
+_searching_users: set[UUID] = set()
+_search_lock = Lock()
+
+
+@contextmanager
+def _search_slot(actor: UUID) -> Iterator[None]:
+    """同步路由由线程池并发执行。锁只保护名额变更，实际工作退出后才归还。"""
+    with _search_lock:
+        if actor in _searching_users:
+            raise RateLimitError("当前账号还有检索在进行，请稍后重试")
+        if len(_searching_users) >= _MAX_ACTIVE_SEARCHES:
+            raise RateLimitError("检索服务繁忙，请稍后重试")
+        _searching_users.add(actor)
+    try:
+        yield
+    finally:
+        with _search_lock:
+            _searching_users.remove(actor)
 
 
 @router.post("/uploads/{upload_id}/index", status_code=202)
@@ -121,22 +146,23 @@ def rollback_generation(
 def search(
     body: SearchRequest, user: CurrentUser, engine: Database, settings: RuntimeSettings
 ) -> SearchResponse:
-    result = retrieval.search_detailed(
-        engine,
-        settings,
-        user.id,
-        body.query,
-        body.knowledge_base_ids,
-        body.top_k,
-        options=body.options,
-    )
-    return SearchResponse(
-        results=[SearchHit.model_validate(hit) for hit in result.results],
-        mode=result.mode,
-        request_id=result.request_id,
-        elapsed_ms=result.timings["total_ms"],
-        rerank_status=result.rerank_status,
-    )
+    with _search_slot(user.id):
+        result = retrieval.search_detailed(
+            engine,
+            settings,
+            user.id,
+            body.query,
+            body.knowledge_base_ids,
+            body.top_k,
+            options=body.options,
+        )
+        return SearchResponse(
+            results=[SearchHit.model_validate(hit) for hit in result.results],
+            mode=result.mode,
+            request_id=result.request_id,
+            elapsed_ms=result.timings["total_ms"],
+            rerank_status=result.rerank_status,
+        )
 
 
 @router.post("/retrieval/debug")
@@ -144,38 +170,41 @@ def debug_search(
     body: SearchRequest, admin: AdminUser, engine: Database, settings: RuntimeSettings
 ) -> DebugResponse:
     """维护者查看当前授权结果的两路名次；不保存调试正文。"""
-    result = retrieval.search_detailed(
-        engine,
-        settings,
-        admin.id,
-        body.query,
-        body.knowledge_base_ids,
-        max(body.top_k, settings.rerank_candidate_count),
-        options=body.options,
-        debug=True,
-    )
-    ordered = order_context_candidates(result, body.query)
-    prepared = prepare_context(
-        ordered.results,
-        body.query,
-        settings,
-        pdf_neighbours=ordered.pdf_neighbours,
-        pdf_tables=ordered.pdf_tables,
-        candidate_order_strategy=INTERLEAVED_DOCUMENT_ORDER
-        if ordered is not result
-        else "retrieval_order",
-    )
-    return DebugResponse(
-        results=[DebugHit.model_validate(hit) for hit in result.results[: body.top_k]],
-        mode=result.mode,
-        request_id=result.request_id,
-        timings=result.timings,
-        candidates=[DebugHit.model_validate(hit) for hit in result.candidates],
-        rerank_status=result.rerank_status,
-        rerank_usage=result.rerank_usage,
-        context=prepared.diagnostics,
-        context_preview=[asdict(item) for item in prepared.citations],
-    )
+    with _search_slot(admin.id):
+        result = retrieval.search_detailed(
+            engine,
+            settings,
+            admin.id,
+            body.query,
+            body.knowledge_base_ids,
+            max(body.top_k, settings.rerank_candidate_count),
+            options=body.options,
+            debug=True,
+        )
+        ordered = order_context_candidates(result, body.query)
+        prepared = prepare_context(
+            ordered.results,
+            body.query,
+            settings,
+            pdf_neighbours=ordered.pdf_neighbours,
+            pdf_tables=ordered.pdf_tables,
+            candidate_order_strategy=INTERLEAVED_DOCUMENT_ORDER
+            if ordered is not result
+            else "retrieval_order",
+        )
+        return DebugResponse(
+            results=[
+                DebugHit.model_validate(hit) for hit in result.results[: body.top_k]
+            ],
+            mode=result.mode,
+            request_id=result.request_id,
+            timings=result.timings,
+            candidates=[DebugHit.model_validate(hit) for hit in result.candidates],
+            rerank_status=result.rerank_status,
+            rerank_usage=result.rerank_usage,
+            context=prepared.diagnostics,
+            context_preview=[asdict(item) for item in prepared.citations],
+        )
 
 
 @router.get("/documents/{document_id}/source", response_class=PlainTextResponse)

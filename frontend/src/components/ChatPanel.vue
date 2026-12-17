@@ -60,6 +60,7 @@ const deepProgress = ref<DeepProgress | null>(null)
 const deepTimedOut = ref(false)
 const requestId = ref('')
 const elapsed = ref(0)
+const firstTextMs = ref<number>()
 const execution = ref<Record<string, unknown> | null>(null)
 let active: AbortController | undefined
 const stages: Record<string, string> = {
@@ -159,6 +160,7 @@ function reset(): void {
   answer.value = ''
   submitted.value = ''
   requestId.value = ''
+  firstTextMs.value = undefined
   rewritten.value = ''
   liveTurn.value = ''
   error.value = ''
@@ -176,6 +178,7 @@ async function submit(): Promise<void> {
   scopeNotice.value = ''
   const controller = new AbortController()
   active = controller
+  const sentAt = performance.now()
   state.value = 'retrieving'
   submitted.value = question.value
   submittedOptions.value = range.value.task === 'qa' ? props.searchOptions : undefined
@@ -238,6 +241,9 @@ async function submit(): Promise<void> {
         if (conversationId.value || resultStatus.value === 'answered') question.value = ''
         if (conversationId.value) refreshHistory()
       }
+      // 只记录浏览器收到正文的时刻，状态和证据不算。整段返回时正文可能仅在 done 中。
+      if (firstTextMs.value === undefined && answer.value.trim())
+        firstTextMs.value = performance.now() - sentAt
       if (event.event === 'error') {
         if (event.data.clear_evidence || event.data.code === 'session_expired') {
           clearTurn()
@@ -419,6 +425,7 @@ onBeforeUnmount(() => active?.abort())
     <details v-if="requestId" class="request-detail">
       <summary>请求信息</summary>
       <code>{{ requestId }}</code>
+      <p v-if="firstTextMs !== undefined">浏览器收到首段正文用时 {{ (firstTextMs / 1000).toFixed(2) }} 秒</p>
       <ExecutionSummary v-if="execution" :details="execution"/>
       <template v-if="rewritten"><p>原问题：{{ submitted }}</p><p>检索问题：{{ rewritten }}</p></template>
     </details>

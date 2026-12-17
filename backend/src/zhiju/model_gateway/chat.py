@@ -58,6 +58,12 @@ class ChatCircuit:
         epoch = self._epoch
         try:
             yield
+        except asyncio.CancelledError as exc:
+            # 等待上游期间触发的生成时限也算超时。下游堵塞时流被 aclose，
+            # 此处收到的是 GeneratorExit，用户停止和深入检索总时限也不计入。
+            if epoch == self._epoch and exc.args == ("model_timeout",):
+                self._record_failure("timeout")
+            raise
         except ChatModelError as exc:
             # 并发开启熔断前已发出的请求，迟到时不再改变本轮恢复状态。
             if epoch == self._epoch:

@@ -18,7 +18,11 @@ class ConflictError(Exception):
 
 
 class RateLimitError(Exception):
-    """登录请求超过窗口限制。"""
+    """请求超过频率或并发限制，仅有明确等待窗口时建议重试时间。"""
+
+    def __init__(self, message: str, *, retry_after_seconds: int | None = None) -> None:
+        super().__init__(message)
+        self.retry_after_seconds = retry_after_seconds
 
 
 class InvalidDocumentError(Exception):

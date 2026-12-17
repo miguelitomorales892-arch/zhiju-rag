@@ -88,3 +88,9 @@ class DeepBudgetExceeded(Exception):
         super().__init__(reason)
         self.reason = reason
         self.partial = partial
+
+    @property
+    def user_message(self) -> str:
+        if self.reason == "daily_budget":
+            return "今日模型预算不足，请联系管理员或在次日 UTC 00:00 后重试"
+        return "本次请求超出模型预算，请缩小范围或拆分问题"

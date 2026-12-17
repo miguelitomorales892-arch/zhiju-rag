@@ -41,7 +41,8 @@ class ChatJob:
             self.termination.reason = self.termination.reason or "cancelled"
             self.cancelled = True
             if self.started:
-                self.task.cancel()
+                # 生成总时限可能先于模型 SDK 到期，保留原因让正在等待上游的调用识别。
+                self.task.cancel(self.termination.reason)
 
     def expire(self, reason: str = "deep_timeout") -> None:
         """立即通知连接；同步外部调用仍由生产任务收尾并占用名额。"""
@@ -178,10 +179,7 @@ class ChatRuntime:
             elif isinstance(exc, ContextBudgetError):
                 code, message = "context_budget_exceeded", str(exc)
             elif isinstance(exc, DeepBudgetExceeded):
-                code, message = (
-                    "model_budget_exceeded",
-                    "模型预算额度不足，已停止新的模型调用",
-                )
+                code, message = "model_budget_exceeded", exc.user_message
             elif isinstance(exc, AnswerProtocolError):
                 code, message = "model_response_invalid", "模型回答格式无效，回答未完成"
             elif isinstance(exc, ChatModelError):

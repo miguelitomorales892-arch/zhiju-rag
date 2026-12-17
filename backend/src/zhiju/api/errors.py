@@ -39,12 +39,12 @@ async def domain_error_handler(request: Request, error: Exception) -> JSONRespon
     headers = {"Cache-Control": "no-store"}
     if status == 401:
         headers["WWW-Authenticate"] = "Bearer"
-    if status == 429:
-        headers["Retry-After"] = "60"
+    if isinstance(error, RateLimitError) and error.retry_after_seconds is not None:
+        headers["Retry-After"] = str(error.retry_after_seconds)
     return JSONResponse(
         status_code=status,
         content={
-            "detail": "模型预算额度不足，请调整额度或等待次日"
+            "detail": error.user_message
             if isinstance(error, DeepBudgetExceeded)
             else str(error)
         },

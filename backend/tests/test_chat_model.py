@@ -1,7 +1,9 @@
 import asyncio
 import json
-from collections.abc import AsyncIterator
+from collections.abc import AsyncGenerator, AsyncIterator
+from contextlib import aclosing
 from unittest.mock import patch
+from uuid import uuid4
 
 import httpx
 import pytest
@@ -10,8 +12,15 @@ from langchain_core.messages import HumanMessage
 from pydantic import SecretStr
 
 from zhiju.api.dependencies import RuntimeSettings
+from zhiju.chat.runtime import ChatRuntime
+from zhiju.chat.types import ChatEvent
 from zhiju.main import create_app
-from zhiju.model_gateway.chat import ChatCircuit, ChatModelClient, ChatModelError
+from zhiju.model_gateway.chat import (
+    ChatCircuit,
+    ChatModelClient,
+    ChatModelError,
+    current_chat_circuit,
+)
 from zhiju.settings import Settings
 
 
@@ -268,6 +277,41 @@ class WaitingStream(httpx.AsyncByteStream):
 
     async def aclose(self) -> None:
         self.closed = True
+
+
+def test_circuit_counts_generation_deadlines_only_while_waiting_on_model() -> None:
+    async def source(stream: WaitingStream) -> AsyncGenerator[ChatEvent]:
+        transport = httpx.MockTransport(
+            lambda request: httpx.Response(200, stream=stream)
+        )
+        yield ChatEvent("status", {"stage": "generating"})
+        async with (
+            ChatModelClient(chat_settings(), transport=transport) as client,
+            aclosing(client.stream([HumanMessage("public")])) as chunks,
+        ):
+            async for chunk in chunks:
+                yield ChatEvent("delta", {"text": chunk.text})
+
+    async def run() -> None:
+        runtime = ChatRuntime()
+        circuit = ChatCircuit()
+        with current_chat_circuit.set(circuit):
+            for reason in ["cancelled", "deep_timeout"] + ["model_timeout"] * 3:
+                circuit.check_available()
+                stream = WaitingStream()
+                job = runtime.start(uuid4(), source(stream))
+                # 确认已经进入上游流，再触发外层时限，避免依赖两个计时器的先后。
+                await asyncio.wait_for(stream.started.wait(), timeout=3)
+                if reason == "cancelled":
+                    job.cancel()
+                else:
+                    job.expire(reason)
+                await job.task
+                assert stream.closed
+        with pytest.raises(ChatModelError, match="30 秒"):
+            circuit.check_available()
+
+    asyncio.run(run())
 
 
 @pytest.mark.parametrize("cancel", [True, False])
