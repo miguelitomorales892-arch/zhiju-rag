@@ -30,21 +30,24 @@ jobs:
           python-version: "3.14.9"
           architecture: x64
 
+      - name: 检查首次启动配置
+        run: python -m unittest deploy.test_setup_local
+
       - name: 准备 uv
         uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
         with:
           version: "0.12.19"
           enable-cache: false
 
-      # 临时清单只保留当前检查所需依赖，版本沿用根目录的开发锁。
+      # 仅安装检查所需依赖，版本受开发与后台任务两份锁文件约束。
       - name: 根据现有锁文件生成当前检查所需的临时清单
         run: >-
           @("fastapi", "uvicorn", "pydantic", "pydantic-settings",
           "sqlalchemy[asyncio]", "psycopg[binary]", "alembic", "pwdlib[argon2]",
           "python-multipart", "qdrant-client", "httpx", "markdown-it-py", "tokenizers", "pypdf", "python-docx", "langchain-text-splitters", "langchain-deepseek", "celery[redis]", "redis", "pytest", "pytest-asyncio", "httpx2", "ruff", "mypy") |
           uv pip compile -
-          --constraints requirements-dev.txt
-          --constraints requirements-worker.txt
+          --constraints requirements/dev.txt
+          --constraints requirements/worker.txt
           --python-version 3.14.9
           --python-platform x86_64-pc-windows-msvc
           --only-binary :all:
@@ -105,7 +108,7 @@ jobs:
           enable-cache: false
       - name: 安装独立评测依赖
         run: >-
-          uv pip install --system --require-hashes --only-binary :all: -r requirements-evaluation.txt
+          uv pip install --system --require-hashes --only-binary :all: -r requirements/evaluation.txt
       - name: 验证依赖
         run: uv pip check --system
       - name: 检查评测适配类型

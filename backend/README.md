@@ -1,54 +1,54 @@
-# 知据后端依赖
+# 知据后端 · 接口与依赖
 
-目标解释器：**CPython 3.14.9，标准 GIL 版，x86_64**。依赖声明唯一来源为 `pyproject.toml`，五份 requirements 文件统一位于项目根目录 app/，由解析器生成，包含间接依赖、固定版本和 SHA-256 哈希。修改依赖时更新声明并重新生成，不手改多份锁定结果。
-
-**当前采用按功能增量安装。** 下列五份清单保留完整方案，不要求为当前功能全量安装，也不手工裁剪锁文件。可由解析器用根 requirements-dev.txt 约束版本，为本步所需依赖生成临时带哈希清单，再用 pip 校验哈希安装。当前 API 使用 FastAPI/Uvicorn/Pydantic Settings，数据库检查使用 SQLAlchemy 与 psycopg；检查工具和自动安装方式见后端 CI。
+[本地开发](../docs/development.md) · [一键启动](../docs/deployment.md) · [数据库迁移](#数据库迁移) · [账号与权限](#登录会话与公共知识库-api) · [文档入库](#文档上传审批与后台解析) · [检索](#文本向量索引与独立检索) · [问答](#单轮问答与网页) · [评测](evaluation/README.md)
 
 ## 选择安装清单
 
+后端使用 **CPython 3.14.9，标准 GIL 版，x86_64**。通过 Docker 启动整套服务时，镜像构建会自动安装所需依赖。直接在宿主机开发时，按用途选择下表的一份完整清单。所有路径相对仓库根目录。
+
 | 文件 | 适用环境 | 包含内容 |
 | --- | --- | --- |
-| `requirements.txt` | Windows x86_64 API | FastAPI、LangChain、存储/模型客户端、认证和基础 Markdown 处理 |
-| `requirements-dev.txt` | Windows x86_64 开发 | 完整 API 依赖，加 Ruff、mypy、pytest、构建工具；不需要再安装上一份 |
-| `requirements-linux.txt` | Linux x86_64 API | 对应 Linux 平台的完整 API 依赖 |
-| `requirements-worker.txt` | Linux x86_64 worker / dispatcher | 完整 Linux API 依赖，加 Celery 与 Redis 客户端 |
-| `requirements-documents.txt` | Linux x86_64 文档工作进程 | 完整 worker 依赖，加 Docling、RapidOCR、ONNX Runtime 和 CPU 版 PyTorch |
+| [requirements.txt](../requirements.txt) | Windows API | FastAPI、LangChain、存储和模型客户端、认证、文档处理 |
+| [requirements/dev.txt](../requirements/dev.txt) | Windows 开发 | API 依赖和 Ruff、mypy、pytest、构建工具 |
+| [requirements/linux.txt](../requirements/linux.txt) | Linux API | API 容器构建所用的 Linux 依赖 |
+| [requirements/worker.txt](../requirements/worker.txt) | Linux 后台任务 | Linux API 依赖和 Celery、Redis 客户端 |
+| [requirements/documents.txt](../requirements/documents.txt) | Linux 完整文档处理环境 | worker 依赖和 Docling、RapidOCR、ONNX Runtime、CPU 版 PyTorch |
+| [requirements/evaluation.txt](../requirements/evaluation.txt) | Windows 独立评测 | Ragas 及其兼容依赖，见[独立评测环境](#ragas-官方证据支持评分独立环境) |
 
-Linux 清单按 glibc 2.28 基线解析，不适用于 Alpine/musl、ARM 或 Python 3.15。文档清单的两个 PyTorch 依赖使用官方 CPU wheel 的固定 URL 与哈希，限定 CPython 3.14/Linux x86_64；不要在 Windows 安装这份清单。Celery 工作进程只在 Linux 容器运行。
-
-`requirements.txt` 是 Windows 默认入口，采用常见复数文件名；不要把它当作所有平台通用清单。每份清单都是完整安装集，选符合进程用途的一份。API 不需要加载 Docling/OCR；这些组件到复杂文档处理阶段再启用。
-
-完整清单只保留在项目根目录，本目录不保留同名 requirements 或转引文件。本目录继续维护 Python 的 pyproject.toml 声明；Conda 解释器声明也已统一移到项目根目录。安装见 [根 README](../README.md)；全项目配置样例统一位于根 [.env.example](../.env.example)。
+Linux 清单按 glibc 2.28 基线解析。完整文档处理环境中的两个 PyTorch 依赖使用固定的官方 CPU wheel 地址和哈希，仅适用于 CPython 3.14 / Linux x86_64。实际运行的 Celery 工作进程在 Linux 容器中，镜像仅安装 [worker 运行时依赖](../deploy/worker-runtime-requirements.txt)。
 
 ## 环境与安装
 
-根目录的 [environment.yml](../environment.yml) 只声明 Conda 解释器与 pip，不自动安装业务依赖。先核验并创建/选择专用环境，确认解释器路径与版本。按当前功能生成受完整锁文件约束的临时清单，使用哈希校验及仅二进制包约束安装；不安装到 base。
+根目录的 [environment.yml](../environment.yml) 提供 Conda 解释器和 pip。在已激活的独立开发环境中，从根目录执行以下命令安装 Windows 开发依赖。
 
-当前源码包位于 src/zhiju，已配置 wheel 构建并打包问答提示词；开发继续按锁文件增量安装依赖，从 src/ 执行 `python -m zhiju --env-file ../../.env` 启动，连接检查与配置要求见根 README。Vue/Node 依赖不属于 Python requirements；PostgreSQL、Qdrant、Redis 服务端需由部署配置提供，安装对应 Python 客户端不会安装数据库服务。
+```powershell
+python -m pip install --require-hashes --only-binary :all: -r requirements/dev.txt
+python -m pip check
+```
 
-`langchain-openai` 用于接入实际支持相应协议的模型服务，不代表必须使用某一家模型供应商；各供应商的流式、工具调用和 Embedding 行为仍需单独验证。模型权重不随 requirements 下载；解析/OCR 组件首次运行时的资源下载需要另行配置。
+如只需运行后端检查，可参照[后端 CI](../.github/workflows/backend-ci.yml)，从开发和 worker 清单约束生成带哈希的临时清单。完整的锁文件由 uv 根据 [pyproject.toml](pyproject.toml) 生成。
+
+应用代码位于 [src/zhiju](src/zhiju)，构建 wheel 时会包含问答提示词。数据库、队列和向量服务由 [Compose](../compose.yaml) 提供。模型地址及密钥分别配置在本机的 `.env` 中，变量名见 [.env.example](../.env.example)。扫描 PDF 所需的模型资源请按 [OCR 说明](#扫描-pdf-与质量复核)准备。
 
 ## 重新生成
 
-使用支持下述选项的 uv（本清单生成器版本为 0.12.19），在 backend/ 目录执行，输出到上一级项目根目录。以下命令仅解析和写清单，不安装项目包或创建环境：
+修改 [pyproject.toml](pyproject.toml) 中的声明后，在 `backend/` 目录用 uv 依次生成各平台的锁文件。以下命令使用 uv 0.12.19，只解析依赖并写清单。
 
 ```powershell
 uv pip compile pyproject.toml --python-version 3.14.9 --python-platform x86_64-pc-windows-msvc --prerelease disallow --resolution highest --only-binary :all: --no-python-downloads --default-index https://pypi.org/simple --generate-hashes --emit-index-url -o ../requirements.txt
-uv pip compile pyproject.toml --group dev -c ../requirements.txt --python-version 3.14.9 --python-platform x86_64-pc-windows-msvc --prerelease disallow --resolution highest --only-binary :all: --no-python-downloads --default-index https://pypi.org/simple --generate-hashes --emit-index-url -o ../requirements-dev.txt
-uv pip compile pyproject.toml -c ../requirements.txt --python-version 3.14.9 --python-platform x86_64-manylinux_2_28 --prerelease disallow --resolution highest --only-binary :all: --no-python-downloads --default-index https://pypi.org/simple --generate-hashes --emit-index-url -o ../requirements-linux.txt
-uv pip compile pyproject.toml --extra worker -c ../requirements-linux.txt --python-version 3.14.9 --python-platform x86_64-manylinux_2_28 --prerelease disallow --resolution highest --only-binary :all: --no-python-downloads --default-index https://pypi.org/simple --generate-hashes --emit-index-url -o ../requirements-worker.txt
-uv pip compile pyproject.toml --extra worker --extra documents -c ../requirements-worker.txt --python-version 3.14.9 --python-platform x86_64-manylinux_2_28 --prerelease disallow --resolution highest --only-binary :all: --no-python-downloads --default-index https://pypi.org/simple --generate-hashes --emit-index-url -o ../requirements-documents.txt
+uv pip compile pyproject.toml --group dev -c ../requirements.txt --python-version 3.14.9 --python-platform x86_64-pc-windows-msvc --prerelease disallow --resolution highest --only-binary :all: --no-python-downloads --default-index https://pypi.org/simple --generate-hashes --emit-index-url -o ../requirements/dev.txt
+uv pip compile pyproject.toml -c ../requirements.txt --python-version 3.14.9 --python-platform x86_64-manylinux_2_28 --prerelease disallow --resolution highest --only-binary :all: --no-python-downloads --default-index https://pypi.org/simple --generate-hashes --emit-index-url -o ../requirements/linux.txt
+uv pip compile pyproject.toml --extra worker -c ../requirements/linux.txt --python-version 3.14.9 --python-platform x86_64-manylinux_2_28 --prerelease disallow --resolution highest --only-binary :all: --no-python-downloads --default-index https://pypi.org/simple --generate-hashes --emit-index-url -o ../requirements/worker.txt
+uv pip compile pyproject.toml --extra worker --extra documents -c ../requirements/worker.txt --python-version 3.14.9 --python-platform x86_64-manylinux_2_28 --prerelease disallow --resolution highest --only-binary :all: --no-python-downloads --default-index https://pypi.org/simple --generate-hashes --emit-index-url -o ../requirements/documents.txt
 ```
 
-现有锁文件保留迁移前的原始生成命令注释用于溯源；重新生成以本节命令为准，不直接照抄旧注释的输出路径。迁移仅改变位置，文件内容与哈希未变。
-
-依次生成，让各平台/用途共用包保持一致；平台专属包可以不同。主动升级间接依赖时添加 `--upgrade` 并按相同顺序生成；直接依赖需先修改 pyproject 中的固定版本。遇到冲突时记录原因，不能用覆盖依赖约束或忽略依赖的方式伪造成功。
+依次生成可以让各平台的共用包保持一致。主动升级间接依赖时添加 `--upgrade`。评测依赖在[独立环境](#ragas-官方证据支持评分独立环境)中单独解析。
 
 ## 验证边界
 
 ### 登录、会话与公共知识库 API
 
-先将数据库迁移至 `head`，然后按根 README 启动 API。Swagger 位于 `/docs`。下表是 API 直接提供的路径，浏览器经同源代理访问时默认加 `/api`。
+单独运行 API 时先将数据库迁移至 `head`，再按[本地开发说明](../docs/development.md#运行前后端)启动服务。Swagger 位于 `/docs`。下表是 API 直接提供的路径，浏览器经同源代理访问时默认加 `/api`。
 
 | 方法与路径 | 身份 | 行为 |
 | --- | --- | --- |
@@ -115,11 +115,15 @@ docker compose --env-file deploy/images.env --env-file .env --profile tasks ps
 
 Windows 上仍从 `backend/src/` 启动 API。worker 和 scheduler 在 Linux 容器运行，以 UID 10001 执行；API 不导入 Celery。`DATA_ROOT` 的宿主相对路径按 app/ 解析，容器中固定为 `/var/lib/zhiju`，共享 files 挂载。Redis 只映射回环地址，使用密码、AOF 和 noeviction；宿主端口被占用时修改 `.env` 的 `REDIS_PORT`，容器间仍用 `redis:6379`。
 
-`deploy/worker-runtime-requirements.txt` 是当前 TXT/Markdown worker 所需子集，由完整 `requirements-worker.txt` 约束生成。更新时在 app/ 用已安装 uv 执行，不能手改哈希：
+镜像使用的 [worker 运行时依赖](../deploy/worker-runtime-requirements.txt) 包含文档解析、OCR 和向量索引等任务需要的包。更新时在仓库根目录运行以下命令，由两份完整清单约束版本。
 
 ```powershell
-@('celery[redis]==5.6.3','redis==6.4.0','sqlalchemy==2.1.6','psycopg[binary]==3.3.6','pydantic-settings==2.16.1') |
-  uv pip compile - --constraints requirements-worker.txt --python-version 3.14.9 --python-platform x86_64-manylinux_2_28 --only-binary :all: --no-python-downloads --generate-hashes --default-index https://pypi.org/simple --output-file deploy/worker-runtime-requirements.txt
+@(
+  'celery[redis]', 'redis', 'alembic', 'psycopg[binary]', 'pydantic-settings',
+  'pwdlib[argon2]', 'qdrant-client', 'langchain-text-splitters', 'langchain-deepseek',
+  'markdown-it-py', 'tokenizers', 'pypdf', 'python-docx',
+  'rapidocr==3.10.0', 'onnxruntime==1.31.0', 'pypdfium2==5.14.0'
+) | uv pip compile - --constraints requirements/worker.txt --constraints requirements/documents.txt --python-version 3.14.9 --python-platform x86_64-manylinux_2_28 --only-binary :all: --no-python-downloads --generate-hashes --default-index https://pypi.org/simple --output-file deploy/worker-runtime-requirements.txt
 ```
 
 `test_documents_postgres.py` 在独立迁移测试库验证审批、跨账号隔离、部分失败、重复、取消、租约、原件篡改、撤权/归档/删除期间任务不发布、清理失败重试。运行它之前先运行迁移用例；不要把测试环境变量指向开发或生产库。常规 CI 仅运行隔离单元检查，真实 Redis/Linux worker 验收另行执行。
@@ -189,7 +193,7 @@ python -m zhiju.cli.init_admin --env-file ../../.env
 
 ### 文本向量索引与独立检索
 
-先配置独立的 `EMBEDDING_BASE_URL/API_KEY/MODEL/DIMENSIONS` 与 `QDRANT_URL/API_KEY`，并启动 `tasks`、`search` profile。Embedding 默认直连，不读取系统代理；需要代理时显式设置 `EMBEDDING_PROXY_URL`。API、worker 必须使用相同模型与切分配置。`deploy/worker-runtime-requirements.txt` 是当前工作进程运行子集，版本和哈希受完整根 requirements 约束。
+先配置独立的 `EMBEDDING_BASE_URL/API_KEY/MODEL/DIMENSIONS` 与 `QDRANT_URL/API_KEY`，并启动 `tasks`、`search` profile。Embedding 默认直连，不读取系统代理。需要代理时显式设置 `EMBEDDING_PROXY_URL`。API、worker 必须使用相同模型与切分配置。
 
 Docker Desktop 的容器出站代理与应用代理是两层设置。如果宿主直连成功、容器却在 TLS 握手失败，检查 Settings → Proxies → Containers proxy；`Same as host proxy` 可能继续把请求送入宿主代理。当前本地环境使用 `No proxy` 让容器直连，同时保留 Windows 系统代理和 Docker Desktop 自身的代理。该设置影响 Docker 中所有容器的出站网络，需要代理的环境应单独配置合适路径，不能关闭 TLS 证书校验来消除错误。参见 [Docker 代理设置](https://docs.docker.com/desktop/settings-and-maintenance/settings/)。
 
@@ -403,7 +407,7 @@ GET /documents/{document_id}/source/tables?generation_id={generation_id}&start_o
 
 ## 扫描 PDF 与质量复核
 
-扫描 PDF 使用本地 CPU RapidOCR 3.10.0 / ONNX Runtime 1.31.0，PDFium 5.14.0 负责逐页渲染。API 不需要安装 OCR 依赖；工作进程镜像按 `deploy/worker-runtime-requirements.txt` 安装。完整 `requirements-documents.txt` 保留 Docling 候选依赖，本阶段实际采用轻量 OCR 路径。
+扫描 PDF 使用本地 CPU RapidOCR 3.10.0 / ONNX Runtime 1.31.0，PDFium 5.14.0 负责逐页渲染。工作进程镜像按 `deploy/worker-runtime-requirements.txt` 安装 OCR 依赖。完整的 `requirements/documents.txt` 另含可选的 Docling 依赖。
 
 1. 从锁定的 RapidOCR 3.10.0 发行包 `rapidocr/models/` 提取 `PP-OCRv6_det_small.onnx`、`PP-OCRv6_rec_small.onnx`、`ch_ppocr_mobile_v2.0_cls_mobile.onnx` 到仓库外目录；保留来源版本与 SHA-256。不能将模型权重加入 Git。解析任务仅读取本地模型，不自动下载、不把文档发送到 OCR 云服务。
 2. 设置 `OCR_ENABLED=true`。Compose 用 `OCR_MODELS_HOST_PATH` 只读挂载到容器 `/opt/zhiju/ocr-models`；单独运行解析时设置 `OCR_MODEL_DIR`。默认 `OCR_MIN_NATIVE_CHARS=20`、`OCR_LOW_SCORE=0.85`、`OCR_FORCE=false`。原生文字不足，或检测到单幅图像覆盖至少 25% 页面积时执行 OCR；这是保守启发式，并非识别全部复杂页面的保证。
@@ -523,21 +527,21 @@ Ragas 来源为 [v0.4.3](https://github.com/vibrantlabsai/ragas/releases/tag/v0.
 采用 Apache-2.0 许可，以固定依赖方式使用。
 
 评测依赖组是 `backend/pyproject.toml` 中的 `evaluation`，完整带哈希锁为
-`requirements-evaluation.txt`（Windows x86_64 / Python 3.14.9）。它使用独立虚拟环境：
+`requirements/evaluation.txt`（Windows x86_64 / Python 3.14.9）。它使用独立虚拟环境。
 datasets 的 fsspec 约束与业务锁不兼容；Ragas 0.4.3 需要固定
 langchain-community 0.4.1 的旧导入路径。不要把这份锁安装到 API/worker 环境。
 在项目根目录运行：
 
 ```powershell
 uv venv <评测环境目录> --python <已有Python3.14.9路径> --no-python-downloads
-uv pip install --python <评测环境目录>/Scripts/python.exe --require-hashes --only-binary :all: -r requirements-evaluation.txt
+uv pip install --python <评测环境目录>/Scripts/python.exe --require-hashes --only-binary :all: -r requirements/evaluation.txt
 uv pip check --python <评测环境目录>/Scripts/python.exe
 ```
 
 重新生成锁时在 `backend/` 执行：
 
 ```powershell
-uv pip compile --group evaluation --python-version 3.14.9 --python-platform x86_64-pc-windows-msvc --only-binary :all: --no-python-downloads --generate-hashes --default-index https://pypi.org/simple -o ../requirements-evaluation.txt
+uv pip compile --group evaluation --python-version 3.14.9 --python-platform x86_64-pc-windows-msvc --only-binary :all: --no-python-downloads --generate-hashes --default-index https://pypi.org/simple -o ../requirements/evaluation.txt
 ```
 
 评测环境的 Python 在 `backend/` 运行 `-m pytest evaluation/tests -q` 可完成

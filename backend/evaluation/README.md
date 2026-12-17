@@ -18,7 +18,7 @@ python -m evaluation.demo --output <一个尚不存在的输出目录>
 
 演示生成JSON与HTML，调用真实排序/汇总函数；语义分数明确为模拟值，不调用外部模型。
 正式模型适配测试使用官方Ragas组件和HTTP替身，不需要供应商密钥。
-安装依赖时使用仓库根`requirements-evaluation.txt`锁文件；不把此依赖组合混入业务运行环境。
+在独立评测环境中安装 [requirements/evaluation.txt](../../requirements/evaluation.txt) 锁定的依赖，避免与业务运行环境的依赖冲突。
 
 当前采用“Ragas自动诊断＋代表性产品问答人工复核”。不再扩大全公开集评分器一致率
 实验作为开始产品评价的前置条件；历史校准结果保留。成熟框架提供稳定的方法与实现，
