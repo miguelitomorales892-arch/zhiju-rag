@@ -23,10 +23,10 @@ export default defineConfig((): UserConfig => {
       port: settings.port,
       strictPort: true,
       proxy: {
+        // 由调用方分别控制健康检查、网页抓取和模型请求的超时，避免代理提前断开。
         [`^${settings.apiBasePath}(?:/|$)`]: {
           target: settings.apiTarget,
           changeOrigin: true,
-          proxyTimeout: 5000,
           rewrite: (path: string) => path.slice(settings.apiBasePath.length) || '/',
         },
       },

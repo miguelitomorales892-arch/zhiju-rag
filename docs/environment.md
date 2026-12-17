@@ -1,8 +1,8 @@
 # 全项目依赖总清单与环境准备
 
-清单更新日期：2026-10-28；整体选型版本核验日期：2026-10-23。目标：Windows x86_64 本地开发，Linux amd64 容器运行配套服务与后台任务。
+清单更新日期：2026-10-30；整体选型版本核验日期：2026-10-23。目标：Windows x86_64 本地开发，Linux amd64 容器运行配套服务与后台任务。
 
-本说明覆盖前端、后端、容器、配套服务、模型接入与验证工具。当前已有最小 API、配置读取与测试，以及最小 Vue 页面、开发代理与前端测试/构建。前端直接依赖已收敛；未启用的库和镜像仍属于后续选型，不代表安装或业务验收完成。尚未拉取服务镜像或下载模型。
+本说明覆盖前端、后端、容器、配套服务、模型接入与验证工具。当前已接通账号、公共知识库、TXT/Markdown 审批解析、向量索引与单轮流式问答，Vue 页面支持引用原文核对。PostgreSQL、Redis、worker/scheduler 与 Qdrant 已提供 Compose 配置；未启用的库和镜像仍属于后续选型，不代表安装或业务验收完成。
 
 **安装策略：按功能增量准备。** 整体选型表不作为一次性安装指令。Python 环境已准备，基础 API、配置和测试依赖已按需安装，完整 requirements 尚未代表当前增量；前端声明与锁文件已收敛并完成安装验证。后续按功能引入依赖，不手工截取完整锁文件、不预先实现所有阶段。
 
@@ -10,7 +10,7 @@
 
 **本页是整个项目的统一清单入口。** 下表把工具、应用依赖、基础设施、模型和交付条件放在一起，后续各节说明具体操作。表中“准备”指清单和配置方案已明确；S 编号代表项目功能实施阶段，不代表已经完成。
 
-本表保留整体选型版本快照；标为后续功能的库不一定存在于当前安装声明。升级时先改实际声明并重新生成锁文件。当前 Python 仍保留 27 项完整方案声明，前端已收敛为 9 项直接声明，镜像共 6 项。完整间接依赖及完整性记录由各锁文件维护。
+本表保留整体选型版本快照；标为后续功能的库不一定存在于当前安装声明。升级时先改实际声明并重新生成锁文件。Python 保留完整方案声明并新增 DeepSeek 集成，前端只引入实际页面和验证所需依赖，镜像共 6 项。完整间接依赖及完整性记录由各锁文件维护。
 
 | 范围与用途 | 组件 / 版本或确定条件 | 权威声明 / 保存位置 | 准备与首次启用 |
 | --- | --- | --- | --- |
@@ -19,7 +19,7 @@
 | JavaScript 环境及包管理 | Node.js 24.22.1 LTS；pnpm 11.25.0 | frontend/.node-version；package.json；pnpm-workspace.yaml | S-01 用户准备工具、按锁安装 |
 | 容器工具 | Docker Desktop 4.96.3 候选；随附 Compose 插件，5.6.0 为准备基线 | 第 2 节；实际安装版本另行核对 | 使用配套服务前准备；没有执行安装 |
 | API、校验、上传 | fastapi 0.161.1；uvicorn 0.54.0；pydantic 2.14.1；pydantic-settings 2.16.1；python-multipart 0.0.32 | backend/pyproject.toml → requirements*.txt | S-01 最小 API 按需加入；上传依赖到上传功能时加入 |
-| RAG 编排与模型协议 | langchain 1.4.7；langchain-core 1.7.0；langchain-openai 1.7.2；langchain-text-splitters 1.1.3 | backend/pyproject.toml → requirements*.txt | S-04/05 实现检索与回答时按需加入 |
+| RAG 编排与模型协议 | langchain 1.4.7；langchain-core 1.7.0；langchain-openai 1.7.2；langchain-deepseek 1.1.1；langchain-text-splitters 1.1.3 | backend/pyproject.toml → requirements*.txt | 切分、DeepSeek 流式模型已接入；LangChain Agent 后续按需加入 |
 | 存储客户端与迁移 | qdrant-client 1.20.0；sqlalchemy[asyncio] 2.1.6；alembic 1.20.1；psycopg[binary] 3.3.6 | backend/pyproject.toml → requirements*.txt | S-02 加数据库依赖，S-04 加向量客户端 |
 | HTTP、密码与文本解析 | httpx 0.28.1；pwdlib[argon2] 0.3.1；markdown-it-py 4.2.0 | backend/pyproject.toml → requirements*.txt | 实现认证、导入及 HTTP 调用时按需加入 |
 | 后台任务客户端 | celery[redis] 5.6.3；redis 6.4.0（Python 客户端） | backend/pyproject.toml → requirements-worker.txt | S-03 Linux worker；不在原生 Windows 运行 Celery worker |
@@ -27,7 +27,7 @@
 | 后端检查、测试与打包 | ruff 0.17.2；mypy 2.4.0；pytest 9.1.1；pytest-asyncio 1.4.0；pytest-cov 7.1.0；build 1.6.1 | backend/pyproject.toml → requirements-dev.txt | 随当前代码加入必要检查；打包工具到打包阶段加入 |
 | 前端页面与构建 | vue 3.5.44；typescript 6.0.3；vite 8.3.5；@vitejs/plugin-vue 6.0.10 | frontend/package.json → pnpm-lock.yaml | S-01 最小页面所需依赖，进入前端步骤时加入 |
 | 前端路由、状态与组件 | vue-router 5.4.0；pinia 4.1.0；element-plus 2.14.7 | 后续候选，当前不在安装声明中 | 登录及知识库页面需要时逐项核验并加入 |
-| 回答展示与 PDF 预览 | markdown-it 15.0.3；dompurify 3.4.17；@types/markdown-it 14.2.0；pdfjs-dist 6.4.299 | 后续候选，当前不在安装声明中 | S-05 加回答展示依赖，S-09 加 PDF 预览依赖 |
+| 回答展示与 PDF 预览 | markdown-it 15.0.3；@types/markdown-it 14.2.0；PDF 预览后续按需选择 | frontend/package.json → pnpm-lock.yaml | S-05 已加入 Markdown 渲染，禁用原始 HTML/远程图片；S-09 再接 PDF |
 | 前端静态检查与类型 | eslint 10.13.0；@eslint/js 10.0.1；eslint-plugin-vue 10.11.1；vue-eslint-parser 10.4.1；typescript-eslint 8.72.0；globals 17.13.0；vue-tsc 3.3.13；@types/node 24.19.2 | frontend/package.json → pnpm-lock.yaml | 随最小前端加入必要检查并建立规则 |
 | 前端组件与端到端测试 | vitest 5.0.5；@vue/test-utils 2.5.1；jsdom 30.1.3；@playwright/test 1.64.1 | frontend/package.json → pnpm-lock.yaml | 组件测试随当前行为加入；S-05 加端到端工具及所需浏览器 |
 | 业务数据库服务 | PostgreSQL 18.6-bookworm | deploy/images.env，含 sha256 摘要 | S-02 拉取并启动，迁移和持久化实测 |
@@ -35,8 +35,8 @@
 | 向量与全文检索服务 | Qdrant v1.20.0 | deploy/images.env，含 sha256 摘要 | S-04 向量、S-06 BM25；S-01 可先做隔离探测 |
 | 应用构建基础镜像 | Python 3.14.9-slim-bookworm；Node 24.22.1-bookworm-slim | deploy/images.env，含 sha256 摘要 | worker / 应用容器构建时使用 |
 | Web 交付与代理 | Nginx 1.30.6-trixie；部署域名及 HTTPS 证书待部署方案确定 | deploy/images.env；后续 deploy/ 真实配置 | S-16；本地开发先用 Vite 代理 |
-| 回答模型服务 | Qwen 系列服务方向；供应商、精确模型 ID、endpoint、预算及数据外发范围待确认 | 第 6 节配置契约；真实凭据在不提交的根 .env 或部署环境 | S-05 首次调用前确认，不预填密钥或产生费用 |
-| Embedding / Reranker | Qwen3-Embedding-0.6B / Qwen3-Reranker-0.6B 为候选；实际服务模型与修订待确定 | 第 6 节；维度、协议和索引版本随实现固定 | S-04 Embedding，S-07 重排；不是已部署的模型 |
+| 回答模型服务 | DeepSeek 官方 API，当前开发基线使用 deepseek-flash | 第 6 节配置契约；真实凭据在不提交的根 .env 或部署环境 | S-05 已验证公开文本生成、流式及问答样例；不预填密钥 |
+| Embedding / Reranker | 当前千问 qwen3.7-text-embedding-flash / 1024维；Reranker 尚待选择 | 第 6 节；模型空间、维度和切分版本随代次保存 | S-04 向量化已验证，S-07 再接重排 |
 | OCR 资源与系统依赖 | Docling / RapidOCR 模型修订、哈希、缓存；解析库所需 Linux 动态库待目标镜像导入验证 | 后续文档 worker Dockerfile 与模型资源配置 | S-09/12 逐项确定；当前没有下载模型或安装系统库 |
 | 配置、原件和持久化数据 | 分离开发/测试/生产配置；原件、数据库、向量、日志、缓存与备份 | 开发配置在不提交的根 .env；数据在仓库外 .local/；样例和部署定义可提交 | 随功能建立；路径、凭据、权限、备份恢复均需核验 |
 | 评测与自动检查 | 固定开发集与独立测试集；pytest / Vitest / Playwright；最小 GitHub Actions | 可公开测试及 CI 随源码进入仓库；私有资料与结果在 .local/ | S-01 建前后端无密钥检查基线，评测贯穿功能；云端结果见 Actions |
@@ -52,8 +52,8 @@
 | [.node-version](../frontend/.node-version)、[pnpm-workspace.yaml](../frontend/pnpm-workspace.yaml) | Node 目标版本、依赖解析约束；当前仅一个前端包 | 不自动建立 Node 环境 |
 | [根 environment.yml](../environment.yml) | Conda 的 Python 解释器与 pip；从 app/ 根目录创建环境 | 不安装前端或 Python 业务包 |
 | [后端依赖说明](../backend/README.md) | Python 声明、五种平台/进程清单和 Conda 解释器 | Vue、Node、数据库服务端 |
-| [images.env](../deploy/images.env) | 六个镜像的版本和不可变摘要 | 尚无消费它的 Compose/Dockerfile；不能直接启动系统 |
-| [根 .env.example](../.env.example) / 本机根 .env | 全项目开发配置入口；密码、模型地址/ID 等由用户填写 | 当前尚无读取代码，不代表服务可运行 |
+| [images.env](../deploy/images.env) | 六个镜像的版本和不可变摘要 | 根 compose.yaml 已消费 PostgreSQL 镜像；其余服务尚未接入 |
+| [根 .env.example](../.env.example) / 本机根 .env | 全项目开发配置入口；密码、模型地址/ID 等由用户填写 | 已读取 API、开发代理及 PostgreSQL 配置；其余按功能接入 |
 | [根 requirements.txt](../requirements.txt) 及同级分组入口 | 完整 Python 锁文件直接保存在 app/ 根目录，按用途选择一份安装 | 不安装前端包、数据库服务或模型权重 |
 | 本说明 | 全项目总表、准备顺序、启用时机、待确认配置和验收 | 不保存真实凭据 |
 
@@ -84,13 +84,13 @@ Docker/WSL 的 Windows 版本、虚拟化、内存、磁盘和可用端口在搭
 
 ## 3. 前端依赖
 
-当前前端声明与锁文件只保留 9 项直接依赖：vue、@vitejs/plugin-vue、vite、typescript、vue-tsc、@types/node、vitest、@vue/test-utils、jsdom。以下表格同时保留后续依赖的启用时机，未启用的包不会提前安装。
+前端直接依赖以 [package.json](../frontend/package.json) 和锁文件为准。下表同时列出当前依赖与后续候选。
 
 | 类别 | 包 | 首次使用 |
 | --- | --- | --- |
 | 页面与构建 | vue、typescript、vite、@vitejs/plugin-vue | S-01 最小页面 |
 | 路由、状态、组件库 | vue-router、pinia、element-plus | 登录、知识库及任务页面；不把所有局部状态放进 Pinia |
-| Markdown / HTML 安全展示 | markdown-it、dompurify、@types/markdown-it | S-05 回答与来源；Markdown 默认禁用原始 HTML |
+| Markdown 展示 | markdown-it、@types/markdown-it | 回答与来源，禁用原始 HTML |
 | PDF 来源预览 | pdfjs-dist | S-09；worker 与主库必须来自同一锁定版本，不使用浮动 CDN worker |
 | 静态检查 | eslint、@eslint/js、eslint-plugin-vue、vue-eslint-parser、typescript-eslint、globals、vue-tsc、@types/node | S-01 随真实代码建立配置 |
 | 组件测试 | vitest、@vue/test-utils、jsdom | 随组件行为添加测试 |
@@ -100,7 +100,7 @@ Docker/WSL 的 Windows 版本、虚拟化、内存、磁盘和可用端口在搭
 
 TypeScript 采用 6.0.3：本次查询到最新 7.0.2，但 typescript-eslint 8.72.0 要求 `<6.1.0`，不能直接搭配。@types/node 采用 24 系列，避免对 Node 24 程序暴露 Node 26 专有类型。没有使用 peer 忽略、强制覆盖或跳过依赖来制造成功。
 
-当前前端请求使用浏览器原生 fetch/AbortController，5 秒超时，校验 HTTP 状态和 JSON 响应。样式为普通 CSS，不引入 UI 框架、图标库、外部字体或自动导入插件。
+前端使用浏览器原生 fetch 和 AbortController。健康检查超时为 5 秒，普通 API 默认 20 秒，网页抓取、模型探测与回答流按各自调用设置超时。开发代理不再统一截断长请求。样式使用普通 CSS。
 
 核对 Node/pnpm 后，从 `app/frontend/` 执行以下命令安装当前增量：
 
@@ -148,9 +148,9 @@ Celery 使用同一后端 Python 包，不另建独立业务项目。文档清�
 | Node 构建镜像 | 24.22.1-bookworm-slim | 前端容器构建时使用，与本地目标版本一致 |
 | Nginx | 1.30.6-trixie（stable 分支） | S-16 静态页面、同源 API 与 SSE 代理；本地先使用 Vite 开发代理 |
 
-这些是待运行验证的版本候选。Redis 客户端可解析不代表 Celery 与该服务端已联调；Qdrant 的中文 BM25、术语分词、过滤与删除一致性也必须单独验证。Nginx stable 与 mainline 是不同发行分支，这里明确采用 stable 的新补丁。
+当前 PostgreSQL、Redis 与 Linux Celery 已完成文本上传链路联调，Qdrant 已验证基础向量操作与重启持久化；中文 BM25、术语分词和业务索引一致性仍须随检索实现验收。Nginx stable 与 mainline 是不同发行分支，这里明确采用 stable 的新补丁。
 
-后续 Compose/Dockerfile 从 images.env 读取对应引用，不能另抄一套浮动版本。修改镜像标签时同时重新获取摘要和核对平台，旧摘要不会自动跟随标签更新。
+根 compose.yaml 已从 images.env 读取 PostgreSQL 引用，启动方式见[根 README](../README.md#本机-postgresql)。后续服务也从 images.env 读取对应引用，不能另抄一套浮动版本。修改镜像标签时同时重新获取摘要和核对平台，旧摘要不会自动跟随标签更新。
 
 配套服务运行配置在对应阶段实现，必须落实：
 
@@ -177,7 +177,7 @@ Celery 使用同一后端 Python 包，不另建独立业务项目。文档清�
 
 `langchain-openai` 是现有的协议适配依赖，不代表已确定 OpenAI 为供应商，也不能保证任意兼容接口具备流式/工具调用能力。[Qwen Embedding/Reranker 官方说明](https://qwenlm.github.io/blog/qwen3-embedding/)。
 
-根 `.env.example` 已提供全项目配置契约，本机根 `.env` 已按样例创建，密码和未确定的模型项留空。根 `.gitignore` 排除真实配置，`.dockerignore` 阻止其进入构建上下文。当前尚无 settings、Vite 或 Compose 读取这些键，后续实现必须显式接入、按功能校验必填项；不能因为文件存在就宣称配置已经生效。
+根 `.env.example` 提供全项目配置契约；本机根 `.env` 的密码由使用者填写。根 `.gitignore` 排除真实配置，`.dockerignore` 阻止其进入构建上下文。后端已读取启动和 PostgreSQL 连接配置，Vite 读取开发代理配置，Compose 读取 PostgreSQL 初始化字段、端口及 DATA_ROOT；具体字段见根 README。其余配置待后续实现显式接入并按功能校验，文件存在不代表全部配置已经生效。
 
 | 配置 | 保存位置与准备要求 |
 | --- | --- |
@@ -205,8 +205,26 @@ Celery 使用同一后端 Python 包，不另建独立业务项目。文档清�
 
 ## 8. 当前验证边界
 
-- 前端已在 Node 24.22.1 / pnpm 11.25.0 上执行 frozen 安装、22 项测试、类型检查与构建；真实浏览器验证本地 API 代理、离线恢复和桌面/移动布局。Linux 原生运行尚未验证。
-- 后端最小 API、配置与 5 项测试已运行通过；httpx 弃用警告尚未处理。五份完整方案锁文件仍属于静态解析结果，不表示整套依赖都安装或运行通过。
-- 六个容器镜像完成 registry manifest、摘要与 Linux amd64 核验；未拉取、扫描镜像层或执行容器。
-- 尚未进行 Docker Compose 渲染、数据库/队列联调、模型调用、OCR 资源下载和效果验证。环境阶段出现冲突时调整声明与锁定文件，不能绕过约束声称通过。
-- 已提供前后端 CI 配置；知识库业务与完整部署定义尚未实现。当前最小前后端可联调，不代表完整 RAG 应用已完成；云端检查结果以 Actions 页面为准。
+- 前端已在 Node 24.22.1 / pnpm 11.25.0 上执行 frozen 安装、33 项测试、类型检查与构建；真实浏览器验证两种角色的建库/上传/审批/索引/问答/来源、刷新恢复、取消、删除及桌面/390px窄屏布局。Linux 原生运行尚未验证。
+- 后端122项常规测试通过，30项真实数据库场景另行全部通过；Ruff/格式、mypy（85文件）、pip check 通过。真实 PostgreSQL 的迁移、权限、任务、索引和问答失效行为使用独立测试容器验证。五份完整方案锁文件不表示整套依赖都安装或运行通过。
+- 六个镜像已核对 manifest、摘要及 Linux amd64；PostgreSQL、Redis、Python worker 与 Qdrant 已运行，未进行镜像漏洞扫描。
+- 登录/公共库、文本上传审批/后台解析有真实隔离数据库验收；Linux worker 联调包含 Redis 停机恢复、重启后接任务、非默认大小上限。Redis AOF 与 Qdrant 基础点数据重启持久化通过。真实在途 worker 强杀恢复和完整备份恢复尚未验收。
+- 真实模型链路使用公开虚构文本验证：纯向量检索20题，单轮问答28题开发样例。问答状态和引用归属逐题记录，并进行代理内容复核；人工语义评分未完成，不将开发集结果称为最终正确率。OCR、复杂格式和多轮记忆尚未实现。
+- 已提供前后端 CI 配置；当前页面支持两种角色的知识库、上传审批、索引、流式问答和来源核对。完整 RAG 应用尚未完成；云端检查结果以 Actions 页面为准。
+
+### S12 OCR 工作进程
+
+实际启用 `pyproject.toml` 的 `ocr` 依赖组（RapidOCR 3.10.0、ONNX Runtime 1.31.0、PDFium 5.14.0）；工作进程实际锁文件为 `deploy/worker-runtime-requirements.txt`。完整五份 requirements 保留，Docling 及 Torch 候选当前不装入工作进程。模型文件从已锁定 RapidOCR 发行包提取到仓库外，只读挂载；配置与资源边界见后端 README 的“扫描 PDF 与质量复核”。普通 API/CI 不需要下载模型，真实 OCR 测试须显式提供模型目录。
+
+### S13 URL 导入
+
+未增加第三方依赖或服务。抓取使用 Python 标准库 http.client/ssl/socket，HTML提取复用现有解析器。域名白名单及抓取预算在API运行配置中设置，worker只处理已确认的快照索引，不执行网页抓取。正式接口与资源边界见后端 README“受控网页导入”。
+
+
+### 管理功能与配置修订
+
+数据库迁移0011增加非敏感模型配置修订、问答执行摘要和反馈，并为解析/索引增加运行摘要。升级前备份数据库，先确认没有在途任务，再更新API及worker；代码与数据库必须成套升级。无需新服务或新运行依赖。
+
+模型凭据和固定端点仍从环境提供，页面不接受密钥或服务地址。运行参数保存到数据库后优先于环境同名参数；API每请求及worker每次索引取得快照，配置可在管理页回退。备份数据库时会包含参数历史和显式反馈，但不包含环境密钥。生产备份应同时考虑独立环境配置和数据保留规则，不能用开发凭据代替生产凭据。
+
+管理页运行记录保留可见30天，过期可手动清理；部署运维应定期执行清理，并对进程日志设置轮转和访问权限。日志轮转和备份到期策略需在生产交付时实际落实，不把开发控制台日志视作已配置生产保留策略。依赖探测只做数据库连接、Redis认证PING、Qdrant readiness，不会调用计费模型；worker是否运行需结合任务推进、容器状态与Celery ping确认。

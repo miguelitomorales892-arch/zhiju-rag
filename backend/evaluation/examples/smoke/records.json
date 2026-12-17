@@ -1,0 +1,21 @@
+[
+  {
+    "case_id": "demo-1",
+    "turn": 0,
+    "raw": {
+      "http_status": 200,
+      "failure": null,
+      "answer": {
+        "answer": "At most twice [S1].",
+        "status": "answered"
+      },
+      "sources": [
+        {
+          "id": "S1",
+          "generation_id": "synthetic-generation",
+          "text": "# Demonstration\nThe fictional Nova SDK 2.0 retries a failed request at most twice.\n"
+        }
+      ]
+    }
+  }
+]

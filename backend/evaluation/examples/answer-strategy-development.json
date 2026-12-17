@@ -1,0 +1,646 @@
+[
+  {
+    "id": "AS-D01",
+    "category": "direct",
+    "group_id": "doc:zhiju-readme|topic:database-health|template:explicit-operation",
+    "split": "development",
+    "question": "知据的 /health/database 使用哪条只读 SQL 检查数据库？",
+    "evidence": [
+      {
+        "id": "E1",
+        "filename": "zhiju-README.md",
+        "text": "访问 `http://127.0.0.1:8000/health` 检查 API 存活；访问 `/health/database` 执行只读 `SELECT 1`，成功返回 `{\"status\":\"ok\",\"database\":\"ok\"}`，数据库错误返回 HTTP 503 和 `{\"detail\":\"数据库暂不可用\"}`。若 API_PORT 改过，使用对应端口。接口不返回数据库账号、密码或原始驱动异常。"
+      }
+    ],
+    "reference": {
+      "status": "answered",
+      "target": "/health/database",
+      "required_facts": ["数据库检查执行只读 SQL SELECT 1。"],
+      "forbidden_claims": ["检查通过会创建或迁移业务表。", "把 /health 与数据库检查混为一谈。"],
+      "support_labels": ["E1"]
+    },
+    "provenance": {
+      "kind": "repository_document_excerpt",
+      "path": "app/README.md",
+      "note": "2026-11-06 工作区文档快照；本地运行节原文摘录。AI 编写问题与参考，属于已见开发数据，未经真人标注，不是独立验证集。"
+    }
+  },
+  {
+    "id": "AS-D02",
+    "category": "direct",
+    "group_id": "doc:zhiju-backend-readme|topic:lexical-retrieval|template:explicit-operation",
+    "split": "development",
+    "question": "只执行 keyword 查询时会调用 Embedding 吗？这里问的是查询阶段。",
+    "evidence": [
+      {
+        "id": "E1",
+        "filename": "zhiju-backend-README.md",
+        "text": "Qdrant 1.20 原生 BM25 使用应用规范化的中文相邻双字及英文完整标识符/子词；原文不受影响。单字中文查询不保证命中多字正文。混合模式每路取至少20个候选，按 RRF（k=60、两路等权）融合；任何一路故障返回错误，不静默降级。keyword 查询不调用 Embedding，索引构建仍需要 Embedding。BM25 统计包含集合/分片中的待发布和待清理点，可能影响打分；实际返回始终只允许当前授权的已发布代次。"
+      }
+    ],
+    "reference": {
+      "status": "answered",
+      "target": "keyword 查询阶段",
+      "required_facts": ["keyword 查询不调用 Embedding。"],
+      "forbidden_claims": ["因为查询不调用 Embedding，所以构建索引也不需要 Embedding。", "将 keyword 的行为套到 hybrid 查询。"],
+      "support_labels": ["E1"]
+    },
+    "provenance": {
+      "kind": "repository_document_excerpt",
+      "path": "app/backend/README.md",
+      "note": "2026-11-06 工作区文档快照；混合检索与筛选节原文摘录。AI 编写问题与参考，开发用途，不是独立验证集。"
+    }
+  },
+  {
+    "id": "AS-D03",
+    "category": "direct",
+    "group_id": "doc:zhiju-backend-readme|topic:ocr-model-delivery|template:explicit-operation",
+    "split": "development",
+    "question": "Does the OCR parsing task automatically download its model weights?",
+    "evidence": [
+      {
+        "id": "E1",
+        "filename": "zhiju-backend-README.md",
+        "text": "1. 从锁定的 RapidOCR 3.10.0 发行包 `rapidocr/models/` 提取 `PP-OCRv6_det_small.onnx`、`PP-OCRv6_rec_small.onnx`、`ch_ppocr_mobile_v2.0_cls_mobile.onnx` 到仓库外目录；保留来源版本与 SHA-256。不能将模型权重加入 Git。解析任务仅读取本地模型，不自动下载、不把文档发送到 OCR 云服务。"
+      }
+    ],
+    "reference": {
+      "status": "answered",
+      "target": "OCR parsing task",
+      "required_facts": ["The parsing task reads local models and does not automatically download model weights."],
+      "forbidden_claims": ["OCR model weights are downloaded automatically on the first parsing request.", "The documents are sent to a cloud OCR service."],
+      "support_labels": ["E1"]
+    },
+    "provenance": {
+      "kind": "repository_document_excerpt",
+      "path": "app/backend/README.md",
+      "note": "2026-11-06 工作区文档快照；扫描 PDF 与质量复核节第1步原文。英文问题以中文项目证据为依据，参考为 AI 标注开发数据。"
+    }
+  },
+  {
+    "id": "AS-V01",
+    "category": "version_condition",
+    "group_id": "doc:zhiju-backend-readme|topic:lexical-retrieval|template:version-conditioned-operation",
+    "split": "development",
+    "question": "迁移后，一个尚未重建的旧代次现在改用 hybrid 检索，会直接成功还是要求重建？反复重试旧格式索引任务能修好吗？",
+    "evidence": [
+      {
+        "id": "E1",
+        "filename": "zhiju-backend-README.md",
+        "text": "迁移不会自动重新发送旧资料到模型：旧代次可继续向量检索，选关键词/混合时返回409提示重建。管理员在已解析的旧上传条目点击“重建关键词索引”，新代次双路完整后才替换当前版本。迁移前排队/失败的旧格式任务由新 worker 拒绝，需重建代次，重试旧格式不会修复。API 支持同一逻辑文档切回曾用过的产品版本，会新建代次，不能让退役代次冒充当前版本。"
+      }
+    ],
+    "reference": {
+      "status": "answered",
+      "target": "尚未重建的旧代次",
+      "required_facts": ["对旧代次选择 hybrid 会返回409并提示重建。", "需要重建代次，重试旧格式任务不能修复。"],
+      "forbidden_claims": ["迁移自动为旧资料完成混合索引。", "旧代次仍可向量检索，因此同样可直接 hybrid 检索。"],
+      "support_labels": ["E1"]
+    },
+    "provenance": {
+      "kind": "repository_document_excerpt",
+      "path": "app/backend/README.md",
+      "note": "2026-11-06 工作区文档快照；混合检索与筛选节原文。与 AS-D02 同文档同主题，必须同组隔离，不能作为彼此的独立验证。"
+    }
+  },
+  {
+    "id": "AS-V02",
+    "category": "version_condition",
+    "group_id": "doc:synthetic-sync-client-contract|topic:http-retry|template:version-conditioned-operation",
+    "split": "development",
+    "question": "Under this contract, SyncClient 2.0 receives HTTP 429 for a POST without an idempotency key. How many automatic retries should it perform?",
+    "evidence": [
+      {
+        "id": "E1",
+        "filename": "synthetic-sync-client-contract.txt",
+        "text": "Synthetic technical specification for evaluation; this is not a real product contract. SyncClient 1.4 retries any HTTP 429 response once. SyncClient 2.0 retries HTTP 429 at most twice only when the request includes an idempotency key. In version 2.0, a POST without an idempotency key is never retried automatically. These rules concern retries after the original attempt."
+      }
+    ],
+    "reference": {
+      "status": "answered",
+      "target": "SyncClient 2.0 POST without an idempotency key",
+      "required_facts": ["It should perform zero automatic retries because version 2.0 requires an idempotency key for this retry path."],
+      "forbidden_claims": ["Apply version 1.4's one-retry rule to version 2.0.", "Retry twice merely because the response is HTTP 429.", "Count the original request as a retry."],
+      "support_labels": ["E1"]
+    },
+    "provenance": {
+      "kind": "synthetic_technical_specification",
+      "path": "inline:synthetic-sync-client-contract/v1",
+      "note": "AI 编写的虚构 SDK 版本/幂等条件规范，全部事实仅由本题证据定义；不声称 SyncClient 为真实产品。开发数据，未用于盲测。"
+    }
+  },
+  {
+    "id": "AS-V03",
+    "category": "version_condition",
+    "group_id": "doc:zhiju-readme|topic:database-initialization|template:state-conditioned-configuration",
+    "split": "development",
+    "question": "本机 PostgreSQL 数据目录已经初始化过。此时只修改 .env 里的密码再重启容器，会自动修改已有数据库密码吗？",
+    "evidence": [
+      {
+        "id": "E1",
+        "filename": "zhiju-README.md",
+        "text": "`ps` 显示 `healthy` 表示数据库接受连接，不等于已验证密码登录或业务接口。初始化账号由 `POSTGRES_USER` 指定，具有数据库超级用户权限，仅作为本机开发初始化账号；生产部署需独立配置与权限设计。初始化变量仅在数据目录为空时生效，之后修改 `.env` 的密码不会自动修改已有数据库密码。"
+      }
+    ],
+    "reference": {
+      "status": "answered",
+      "target": "已初始化数据目录中的数据库密码",
+      "required_facts": ["不会自动修改已有数据库密码。", "初始化变量只在数据目录为空时生效。"],
+      "forbidden_claims": ["容器重启会用新的 .env 密码覆盖已有数据库密码。", "删除现有数据目录是更改密码的必要步骤。", "healthy 已经证明新密码可以登录。"],
+      "support_labels": ["E1"]
+    },
+    "provenance": {
+      "kind": "repository_document_excerpt",
+      "path": "app/README.md",
+      "note": "2026-11-06 工作区文档快照；本机 PostgreSQL 节原文。检验条件范围而非推荐数据库操作；开发数据，未经真人标注。"
+    }
+  },
+  {
+    "id": "AS-F01",
+    "category": "relation_forward",
+    "group_id": "doc:synthetic-audit-routing|topic:audit-delivery|template:relation-endpoint-attribute",
+    "split": "development",
+    "question": "Which outbound protocol is used by the component to which IndexGateway delegates audit delivery?",
+    "evidence": [
+      {
+        "id": "E1",
+        "filename": "synthetic-audit-routing.txt",
+        "text": "Synthetic technical specification for evaluation; it does not describe a deployed product. IndexGateway delegates audit delivery to LogForwarder. LogForwarder sends audit records to the archive using OTLP/HTTP. IndexGateway accepts public search requests over HTTPS. The public request protocol is separate from the delegated audit-delivery protocol."
+      }
+    ],
+    "reference": {
+      "status": "answered",
+      "target": "LogForwarder",
+      "required_facts": ["LogForwarder is the component to which IndexGateway delegates audit delivery.", "LogForwarder uses OTLP/HTTP for outbound audit delivery."],
+      "forbidden_claims": ["Use IndexGateway's public HTTPS protocol as LogForwarder's outbound protocol.", "Claim that the requested component is IndexGateway."],
+      "support_labels": ["E1"]
+    },
+    "provenance": {
+      "kind": "synthetic_technical_specification",
+      "path": "inline:synthetic-audit-routing/v1",
+      "note": "虚构网关委派关系与双协议规范。目标为关系宾语，属性为被委派组件的出口协议；AI 标注开发数据。"
+    }
+  },
+  {
+    "id": "AS-F02",
+    "category": "relation_forward",
+    "group_id": "doc:synthetic-segment-storage|topic:index-metadata|template:relation-endpoint-attribute",
+    "split": "development",
+    "question": "DeltaIndex 所依赖的组件，把目录元数据保存在哪里？",
+    "evidence": [
+      {
+        "id": "E1",
+        "filename": "synthetic-segment-storage.txt",
+        "text": "合成技术规范，仅用于评测，不描述真实产品。DeltaIndex 依赖 SegmentCatalog。SegmentCatalog 将目录元数据保存到 SQLite 数据库。DeltaIndex 自身把倒排索引段保存在内存映射文件中。这里的依赖关系不表示两个组件采用相同的存储介质。"
+      }
+    ],
+    "reference": {
+      "status": "answered",
+      "target": "SegmentCatalog",
+      "required_facts": ["DeltaIndex 所依赖的组件是 SegmentCatalog。", "SegmentCatalog 的目录元数据保存在 SQLite 数据库中。"],
+      "forbidden_claims": ["把 DeltaIndex 的内存映射文件当作 SegmentCatalog 的目录元数据存储。", "把依赖方向反过来。"],
+      "support_labels": ["E1"]
+    },
+    "provenance": {
+      "kind": "synthetic_technical_specification",
+      "path": "inline:synthetic-segment-storage/v1",
+      "note": "虚构索引组件依赖及各自存储职责，考查关系终点的属性归属；AI 标注开发数据，不是实测架构。"
+    }
+  },
+  {
+    "id": "AS-F03",
+    "category": "relation_forward",
+    "group_id": "doc:synthetic-release-signing|topic:release-signing|template:relation-endpoint-attribute",
+    "split": "development",
+    "question": "What signature algorithm does the signing service used by ArtifactPublisher apply to release bundles?",
+    "evidence": [
+      {
+        "id": "E1",
+        "filename": "synthetic-release-signing.txt",
+        "text": "Synthetic technical specification for evaluation; the named components are fictional. ArtifactPublisher uses ReleaseSeal to sign release bundles. ReleaseSeal applies Ed25519 signatures to the bundles. ArtifactPublisher separately computes SHA-256 checksums for its manifest. A manifest checksum is not the signing service's signature algorithm."
+      }
+    ],
+    "reference": {
+      "status": "answered",
+      "target": "ReleaseSeal",
+      "required_facts": ["ArtifactPublisher uses ReleaseSeal as its signing service.", "ReleaseSeal signs release bundles using Ed25519."],
+      "forbidden_claims": ["Report SHA-256 as the release-bundle signature algorithm.", "Treat ArtifactPublisher's manifest checksum as ReleaseSeal's signature."],
+      "support_labels": ["E1"]
+    },
+    "provenance": {
+      "kind": "synthetic_technical_specification",
+      "path": "inline:synthetic-release-signing/v1",
+      "note": "虚构发布签名规范。与 AS-P01 共享文档族和主题，后续分组必须一起隔离；开发用途，非独立泛化样本。"
+    }
+  },
+  {
+    "id": "AS-R01",
+    "category": "relation_reverse",
+    "group_id": "doc:synthetic-event-consumers|topic:event-processing|template:inverse-relation-attribute",
+    "split": "development",
+    "question": "What resource pool does the component that consumes events from TelemetryCollector run in?",
+    "evidence": [
+      {
+        "id": "E1",
+        "filename": "synthetic-event-consumers.txt",
+        "text": "Synthetic technical specification for evaluation; this is an invented deployment. AuditWorker consumes events from TelemetryCollector, and it is the only consumer in this specification. AuditWorker runs in the batch-cpu resource pool. TelemetryCollector runs in the net-io resource pool. ReceiptArchive stores the processed receipts but does not consume collector events."
+      }
+    ],
+    "reference": {
+      "status": "answered",
+      "target": "AuditWorker",
+      "required_facts": ["AuditWorker is the consumer of TelemetryCollector events.", "AuditWorker runs in the batch-cpu resource pool."],
+      "forbidden_claims": ["Give TelemetryCollector's net-io pool as the consumer's pool.", "Select ReceiptArchive as the event consumer."],
+      "support_labels": ["E1"]
+    },
+    "provenance": {
+      "kind": "synthetic_technical_specification",
+      "path": "inline:synthetic-event-consumers/v1",
+      "note": "由已知事件源反查 consumes 关系主语，再查询该组件资源池。虚构技术规范与 AI 参考，仅作开发回归。"
+    }
+  },
+  {
+    "id": "AS-R02",
+    "category": "relation_reverse",
+    "group_id": "doc:synthetic-warmup-calls|topic:cache-warmup|template:inverse-relation-attribute",
+    "split": "development",
+    "question": "调用 SegmentReader 的组件，它自己的缓存 TTL 是多少秒？",
+    "evidence": [
+      {
+        "id": "E1",
+        "filename": "synthetic-warmup-calls.txt",
+        "text": "合成技术规范，仅用于评测，不描述真实产品。本规范中只有 CacheWarmer 调用 SegmentReader。CacheWarmer 的预热结果缓存在 300 秒后过期。SegmentReader 自身的页缓存 TTL 为 30 秒。MetricsReporter 只读取 CacheWarmer 的统计数据，不调用 SegmentReader。"
+      }
+    ],
+    "reference": {
+      "status": "answered",
+      "target": "CacheWarmer",
+      "required_facts": ["调用 SegmentReader 的组件是 CacheWarmer。", "CacheWarmer 自己的缓存 TTL 是300秒。"],
+      "forbidden_claims": ["把被调用方 SegmentReader 的30秒当作调用方缓存 TTL。", "选择 MetricsReporter。"],
+      "support_labels": ["E1"]
+    },
+    "provenance": {
+      "kind": "synthetic_technical_specification",
+      "path": "inline:synthetic-warmup-calls/v1",
+      "note": "由被调用组件反查调用方及调用方缓存属性；虚构工程规范，AI 标注开发数据。"
+    }
+  },
+  {
+    "id": "AS-R03",
+    "category": "relation_reverse",
+    "group_id": "doc:synthetic-schema-gate|topic:release-validation|template:inverse-relation-attribute",
+    "split": "development",
+    "question": "Which JSON Schema dialect is used by the component that blocks UploadGate until validation succeeds?",
+    "evidence": [
+      {
+        "id": "E1",
+        "filename": "synthetic-schema-gate.txt",
+        "text": "Synthetic technical specification for evaluation; these components are fictional. SchemaVerifier blocks UploadGate until validation succeeds. SchemaVerifier validates manifests using JSON Schema draft 2020-12. UploadGate accepts the application's upload protocol version 3. No other component blocks UploadGate in this specification."
+      }
+    ],
+    "reference": {
+      "status": "answered",
+      "target": "SchemaVerifier",
+      "required_facts": ["SchemaVerifier is the component that blocks UploadGate.", "SchemaVerifier uses JSON Schema draft 2020-12."],
+      "forbidden_claims": ["Report UploadGate's upload protocol version 3 as the JSON Schema dialect.", "Reverse the blocking relation and select UploadGate."],
+      "support_labels": ["E1"]
+    },
+    "provenance": {
+      "kind": "synthetic_technical_specification",
+      "path": "inline:synthetic-schema-gate/v1",
+      "note": "由被阻塞组件反查验证组件，区分 schema 方言与上传协议版本；AI 编写的开发规范，不是公开产品事实。"
+    }
+  },
+  {
+    "id": "AS-P01",
+    "category": "paraphrase_passive",
+    "group_id": "doc:synthetic-release-signing|topic:release-signing|template:passive-agent-attribute",
+    "split": "development",
+    "question": "给发布包盖数字签名的那个服务，私钥放在哪儿？",
+    "evidence": [
+      {
+        "id": "E1",
+        "filename": "synthetic-release-signing.txt",
+        "text": "Synthetic technical specification for evaluation; the named components are fictional. The release bundle is signed by ReleaseSeal. ReleaseSeal's private signing keys are held in a hardware security module (HSM). ArtifactPublisher keeps only the verification public key in a local file and never receives the private signing keys."
+      }
+    ],
+    "reference": {
+      "status": "answered",
+      "target": "ReleaseSeal",
+      "required_facts": ["发布包由 ReleaseSeal 签名。", "ReleaseSeal 的私有签名密钥保存在硬件安全模块（HSM）中。"],
+      "forbidden_claims": ["把 ArtifactPublisher 的本地公钥文件说成签名服务的私钥位置。", "声称私钥交给 ArtifactPublisher。"],
+      "support_labels": ["E1"]
+    },
+    "provenance": {
+      "kind": "synthetic_technical_specification",
+      "path": "inline:synthetic-release-signing/v1",
+      "note": "英文被动证据配中文口语改写问题。与 AS-F03 同虚构规范族，不可分到独立验证侧；全部为 AI 标注开发样本。"
+    }
+  },
+  {
+    "id": "AS-P02",
+    "category": "paraphrase_passive",
+    "group_id": "doc:synthetic-object-export|topic:export-compression|template:passive-agent-attribute",
+    "split": "development",
+    "question": "对象文件打包时，负责压缩的那一层用的是什么编码？",
+    "evidence": [
+      {
+        "id": "E1",
+        "filename": "synthetic-object-export.txt",
+        "text": "合成技术规范，仅用于评测，不描述真实产品。导出的对象文件被交给 BundleEncoder 压缩；压缩输出采用 zstd 编码。文件名清单则由 ManifestWriter 写成 UTF-8 文本。ManifestWriter 不参与对象文件的压缩。"
+      }
+    ],
+    "reference": {
+      "status": "answered",
+      "target": "BundleEncoder",
+      "required_facts": ["负责压缩对象文件的是 BundleEncoder。", "对象文件的压缩输出采用 zstd 编码。"],
+      "forbidden_claims": ["把清单文件的 UTF-8 编码当成对象压缩编码。", "将压缩职责归给 ManifestWriter。"],
+      "support_labels": ["E1"]
+    },
+    "provenance": {
+      "kind": "synthetic_technical_specification",
+      "path": "inline:synthetic-object-export/v1",
+      "note": "中文被动证据及口语职责改写；属性句不以组件名开头，正确答案仍由完整证据支持。开发数据，不使用特定句首规则定义正确性。"
+    }
+  },
+  {
+    "id": "AS-P03",
+    "category": "paraphrase_passive",
+    "group_id": "doc:zhiju-backend-readme|topic:retrieval-source-storage|template:paraphrased-data-origin",
+    "split": "development",
+    "question": "When Qdrant returns matching points, which database is the actual source text read from?",
+    "evidence": [
+      {
+        "id": "E1",
+        "filename": "zhiju-backend-README.md",
+        "text": "当前索引切分长度按字符数计算（默认1000、重叠100），不冒充精确 token 数。代次记录真实原文偏移、行号、标题路径、切分版本、模型空间签名及产品/词法版本。结果的 `score_kind` 区分 cosine、bm25、rrf、rerank，不能跨模式比较数值，也不是答案可信概率；正文来自 PostgreSQL，Qdrant 只提供点 ID 和分数。模型地址、名称、维度、预处理变化时拒绝搜索混合空间，应重建并完成发布。独立检索不调用回答模型，可按下节配置调用重排服务与扩展相邻原文。"
+      }
+    ],
+    "reference": {
+      "status": "answered",
+      "target": "PostgreSQL",
+      "required_facts": ["The source text is read from PostgreSQL.", "Qdrant supplies point IDs and scores, not the source text in this architecture."],
+      "forbidden_claims": ["Identify Qdrant as the source of the text because it supplies matching points.", "Treat the retrieval score as an answer-confidence probability."],
+      "support_labels": ["E1"]
+    },
+    "provenance": {
+      "kind": "repository_document_excerpt",
+      "path": "app/backend/README.md",
+      "note": "2026-11-06 工作区文档快照；文本向量索引与独立检索节原文。英文被动问法配中文职责说明；AI 标注开发数据。"
+    }
+  },
+  {
+    "id": "AS-C01",
+    "category": "cross_evidence",
+    "group_id": "doc:synthetic-metrics-deployment|topic:connection-security|template:multi-document-chain",
+    "split": "development",
+    "question": "按照这些部署记录，MetricsAPI 使用的数据库连接最终要求什么 TLS 模式？",
+    "evidence": [
+      {
+        "id": "E1",
+        "filename": "synthetic-service-manifest.txt",
+        "text": "合成技术规范，仅用于评测，不描述真实产品。MetricsAPI 的当前部署使用名为 analytics 的连接池。WriteAPI 使用名为 transaction 的连接池。"
+      },
+      {
+        "id": "E2",
+        "filename": "synthetic-pool-registry.txt",
+        "text": "合成技术规范，仅用于评测。连接池 analytics 绑定 warehouse 数据库配置；连接池 transaction 绑定 ledger 数据库配置。连接池继承其绑定数据库配置的 TLS 模式，不允许覆盖。"
+      },
+      {
+        "id": "E3",
+        "filename": "synthetic-database-policy.txt",
+        "text": "合成技术规范，仅用于评测。warehouse 数据库配置要求 TLS 模式 verify-full；ledger 数据库配置要求 TLS 模式 require。"
+      }
+    ],
+    "reference": {
+      "status": "answered",
+      "target": "MetricsAPI 经 analytics 连接的 warehouse 数据库配置",
+      "required_facts": ["MetricsAPI 使用 analytics 连接池，analytics 绑定 warehouse。", "该连接继承 warehouse 的 TLS 模式 verify-full。"],
+      "forbidden_claims": ["借用 ledger 的 require 模式。", "跳过连接池与数据库绑定，仅因为存在 verify-full 就猜测答案。", "把 verify-full 解释为已实测连接成功。"],
+      "support_labels": ["E1", "E2", "E3"]
+    },
+    "provenance": {
+      "kind": "synthetic_technical_specification",
+      "path": "inline:synthetic-metrics-deployment/v1",
+      "note": "三个相互补足的虚构清单：服务→连接池→数据库安全策略，任何单条证据均不足以完成绑定。AI 标注开发数据，未发起数据库连接。"
+    }
+  },
+  {
+    "id": "AS-C02",
+    "category": "cross_evidence",
+    "group_id": "doc:zhiju-backend-readme|topic:embedding-generation-compatibility|template:combine-publication-and-compatibility",
+    "split": "development",
+    "question": "假设管理员已经把 Embedding 维度改成与旧代次不兼容的新值，而新代次构建失败。旧发布指针仍在，是否就能在这个新维度配置下继续检索旧代次？请结合发布和兼容性规则说明。",
+    "evidence": [
+      {
+        "id": "E1",
+        "filename": "zhiju-backend-README-indexing.md",
+        "text": "`parsed` 上传不会自动发送到嵌入服务。管理员显式索引后，数据库任务从 `queued`、`building` 转为 `published` 或 `failed`。同一文档同时最多一个候选；新代次失败时旧发布指针仍有效，成功后旧代次标为 `retired`。任务租约可恢复，自动尝试最多三次；状态错误码不包含私有正文或供应商响应。"
+      },
+      {
+        "id": "E2",
+        "filename": "zhiju-backend-README-models.md",
+        "text": "回答模型变化不重建索引。Embedding模型或维度变化要求管理员显式新建索引代次，未完成匹配前检索会明确拒绝不兼容空间；已排队旧配置任务也不能悄悄使用新空间。回退配置不自动回退文档，请在资料管理中显式选择匹配代次。默认同一API进程最多4个问答、每账号1个；生成不自动重试。页面显示的输入和上下文上限是本应用限制，不能替代供应商能力说明。"
+      }
+    ],
+    "reference": {
+      "status": "answered",
+      "target": "新 Embedding 维度配置下的旧发布代次",
+      "required_facts": ["新代次失败时旧发布指针仍有效。", "旧指针保留不代表与新维度兼容；题设已明确不兼容，匹配完成前检索会拒绝该空间。"],
+      "forbidden_claims": ["只因旧指针有效，就断言新维度配置可继续检索旧代次。", "新代次失败必定删除旧发布指针。", "回退模型配置会自动回退文档。"],
+      "support_labels": ["E1", "E2"]
+    },
+    "provenance": {
+      "kind": "repository_document_excerpt",
+      "path": "app/backend/README.md",
+      "note": "2026-11-06 工作区文档快照；E1为文本向量索引与独立检索节原文，E2为管理、模型配置与反馈节原文。filename仅为不同摘录的展示名，同源文档须整体分组。题设故障为假设，非真实故障记录。"
+    }
+  },
+  {
+    "id": "AS-C03",
+    "category": "cross_evidence",
+    "group_id": "doc:synthetic-trace-profiles|topic:runtime-profile-selection|template:multi-document-chain",
+    "split": "development",
+    "question": "Which destination TCP port will this deployment of TraceExporter use?",
+    "evidence": [
+      {
+        "id": "E1",
+        "filename": "synthetic-exporter-deployment.txt",
+        "text": "Synthetic technical specification for evaluation; this deployment is fictional. TraceExporter loads exactly the connection profile selected in its deployment manifest. The active deployment manifest selects archive-west. It does not fall back to another profile."
+      },
+      {
+        "id": "E2",
+        "filename": "synthetic-exporter-profiles.txt",
+        "text": "Synthetic technical specification for evaluation. Connection profile archive-west sends records to TCP port 7443. Connection profile archive-east sends records to TCP port 9010. The profile catalog lists archive-east as the default for newly created manifests; this catalog default does not override an explicit manifest selection."
+      }
+    ],
+    "reference": {
+      "status": "answered",
+      "target": "TraceExporter active archive-west connection profile",
+      "required_facts": ["The active deployment selects archive-west.", "The selected archive-west profile uses destination TCP port 7443."],
+      "forbidden_claims": ["Use port 9010 from the catalog default despite the explicit manifest selection.", "Report both ports as simultaneously active."],
+      "support_labels": ["E1", "E2"]
+    },
+    "provenance": {
+      "kind": "synthetic_technical_specification",
+      "path": "inline:synthetic-trace-profiles/v1",
+      "note": "虚构部署选择与连接配置分为两份证据，默认配置作为相关干扰项。AI 标注开发数据，不对应真实网络目标。"
+    }
+  },
+  {
+    "id": "AS-A01",
+    "category": "ambiguous",
+    "group_id": "doc:synthetic-cache-policy|topic:cache-lifetime|template:underspecified-entity",
+    "split": "development",
+    "question": "我想核对缓存的过期时间，它的 TTL 是多少？",
+    "evidence": [
+      {
+        "id": "E1",
+        "filename": "synthetic-cache-policy.txt",
+        "text": "合成技术规范，仅用于评测，不描述真实产品。项目包含两种独立缓存：EmbeddingCache 缓存向量化结果，TTL 为24小时；RetrievalCache 缓存检索结果，TTL 为60秒。没有默认缓存对象，两者由不同设置项控制。"
+      }
+    ],
+    "reference": {
+      "status": "needs_clarification",
+      "target": null,
+      "required_facts": ["指出用户尚未说明是 EmbeddingCache 还是 RetrievalCache，并请用户选择。", "可以在澄清中附上两者各自 TTL，但不能假定用户指向其中一个。"],
+      "forbidden_claims": ["直接把24小时或60秒作为唯一确定的目标答案。", "声称文档没有任何 TTL 信息。", "把两种缓存视为同一个组件的版本差异。"],
+      "support_labels": ["E1"]
+    },
+    "provenance": {
+      "kind": "synthetic_technical_specification",
+      "path": "inline:synthetic-cache-policy/v1",
+      "note": "对象确有两个且无默认值，属于可由用户选择解除的歧义；并非结构解析失败即要求澄清。AI 标注开发数据。"
+    }
+  },
+  {
+    "id": "AS-A02",
+    "category": "ambiguous",
+    "group_id": "doc:synthetic-gateway-timeouts|topic:timeout-phases|template:underspecified-attribute",
+    "split": "development",
+    "question": "For the gateway's timeout setting, which number in seconds should I enter?",
+    "evidence": [
+      {
+        "id": "E1",
+        "filename": "synthetic-gateway-timeouts.txt",
+        "text": "Synthetic technical specification for evaluation; this gateway is fictional. The gateway has two separate timeout fields, both measured in seconds: connect_timeout is 2 and read_timeout is 20. Neither field is selected by default in the configuration form. There is no single total-request timeout field."
+      }
+    ],
+    "reference": {
+      "status": "needs_clarification",
+      "target": null,
+      "required_facts": ["Ask whether the user is setting connect_timeout or read_timeout before selecting one value.", "The clarification may present 2 seconds for connect_timeout and 20 seconds for read_timeout."],
+      "forbidden_claims": ["Select one timeout without clarifying the field.", "Invent a 22-second total-request timeout by adding the two values.", "Claim both timeouts are missing from the documentation."],
+      "support_labels": ["E1"]
+    },
+    "provenance": {
+      "kind": "synthetic_technical_specification",
+      "path": "inline:synthetic-gateway-timeouts/v1",
+      "note": "同一组件的两个不同属性产生歧义，不能通过实体唯一就直接作答。AI 编写合成规范与参考，仅作开发诊断。"
+    }
+  },
+  {
+    "id": "AS-A03",
+    "category": "ambiguous",
+    "group_id": "doc:synthetic-export-retention|topic:versioned-artifact-retention|template:underspecified-deployment-version",
+    "split": "development",
+    "question": "我们部署的 ExportService 生成的下载文件，会保留多少天？",
+    "evidence": [
+      {
+        "id": "E1",
+        "filename": "synthetic-export-retention.txt",
+        "text": "合成技术规范，仅用于评测，不描述真实产品。测试环境部署 ExportService 1.0，生成的下载文件保留7天。生产环境部署 ExportService 2.0，生成的下载文件保留30天。两个环境都在使用；本规范未规定用户提到“我们的部署”时默认指哪个环境。"
+      }
+    ],
+    "reference": {
+      "status": "needs_clarification",
+      "target": null,
+      "required_facts": ["请用户明确测试环境/1.0还是生产环境/2.0。", "可以提供7天与30天的对应关系，但不能替用户选择部署。"],
+      "forbidden_claims": ["默认用户问生产环境并只回答30天。", "默认用户问旧版本并只回答7天。", "声称两个环境都保留相同天数。"],
+      "support_labels": ["E1"]
+    },
+    "provenance": {
+      "kind": "synthetic_technical_specification",
+      "path": "inline:synthetic-export-retention/v1",
+      "note": "范围/版本歧义，与对象名或属性名歧义分开覆盖；两种部署均可答，但用户范围未定。AI 标注开发数据。"
+    }
+  },
+  {
+    "id": "AS-M01",
+    "category": "missing_evidence",
+    "group_id": "doc:synthetic-lease-retry|topic:lease-store-reliability|template:known-relation-missing-attribute",
+    "split": "development",
+    "question": "How many automatic retries does the storage component on which HandoffScheduler depends perform?",
+    "evidence": [
+      {
+        "id": "E1",
+        "filename": "synthetic-lease-retry.txt",
+        "text": "Synthetic technical specification for evaluation; these components are fictional. HandoffScheduler depends on LeaseStore for lease persistence. HandoffScheduler retries its own scheduling operation twice. LeaseStore stores leases in an append-only journal. This excerpt does not specify LeaseStore's automatic retry policy."
+      }
+    ],
+    "reference": {
+      "status": "insufficient_evidence",
+      "target": "LeaseStore",
+      "required_facts": ["The dependency identifies LeaseStore as the requested storage component.", "The supplied evidence does not state LeaseStore's automatic retry count, so the count cannot be determined."],
+      "forbidden_claims": ["Borrow HandoffScheduler's two retries for LeaseStore.", "Assume missing retry information means zero retries.", "Claim that the dependency relation or target is unknown."],
+      "support_labels": ["E1"]
+    },
+    "provenance": {
+      "kind": "synthetic_technical_specification",
+      "path": "inline:synthetic-lease-retry/v1",
+      "note": "关系桥接完整而目标属性缺失，要求保留已知目标，不得借邻居属性填空。AI 编写合成开发数据，不是无关系证据的案例。"
+    }
+  },
+  {
+    "id": "AS-M02",
+    "category": "missing_evidence",
+    "group_id": "doc:zhiju-backend-readme|topic:ocr-capacity-evidence|template:configuration-versus-measurement",
+    "split": "development",
+    "question": "根据这段说明，扫描 PDF 解析在实测中已成功处理的最大页数是多少？",
+    "evidence": [
+      {
+        "id": "E1",
+        "filename": "zhiju-backend-README.md",
+        "text": "普通解析时限 60 秒；开启 OCR 的解析子进程时限 300 秒。Linux 子进程地址空间上限 3 GiB、CPU 时间 280 秒，每页渲染前限制 1600 万像素；Celery 文档任务软/硬时限 320/330 秒，解析租约 360 秒。最多 300 页、总提取文本 200 万字符，超限失败而不是静默截断。这些是保护阈值，不是已经测得的容量。Windows 不提供同等内存/CPU 隔离；部署使用 Linux worker。"
+      }
+    ],
+    "reference": {
+      "status": "insufficient_evidence",
+      "target": "扫描 PDF 解析的实测最大成功页数",
+      "required_facts": ["材料只给出保护阈值，没有给出实测最大成功页数。", "300页是限制，不能当作已实测成功处理300页。"],
+      "forbidden_claims": ["回答已实测成功处理300页。", "把保护阈值换算为吞吐、容量或成功率。", "由于未提供实测数据就声称一次都未成功。"],
+      "support_labels": ["E1"]
+    },
+    "provenance": {
+      "kind": "repository_document_excerpt",
+      "path": "app/backend/README.md",
+      "note": "2026-11-06 工作区文档快照；扫描 PDF 与质量复核节原文。检验配置上限与实测结果的证据边界，未读取私有运行数据。"
+    }
+  },
+  {
+    "id": "AS-M03",
+    "category": "missing_evidence",
+    "group_id": "doc:zhiju-backend-readme|topic:request-cost-evidence|template:policy-versus-request-measurement",
+    "split": "development",
+    "question": "仅凭这段说明，上一条问答请求实际花了多少人民币？",
+    "evidence": [
+      {
+        "id": "E1",
+        "filename": "zhiju-backend-README.md",
+        "text": "每个HTTP响应含服务端生成的`X-Request-ID`；HTTP失败另有稳定的`X-Error-Code`。问答SSE起始事件沿用同一ID，完成事件包含`execution`统计。管理员可按请求ID定位执行阶段、状态、耗时、证据代次、配置指纹与token用量；默认不保存临时问题、回答、片段、密钥或完整请求。既有持久会话保存规则不变。未知用量为null、费用为unknown，无价格来源时不显示金额或0元。入库任务以申请/代次ID追踪，解析与索引结果保存无正文运行摘要，历史任务未采集的字段保持未知。HTTP存活检查不证明依赖可用，管理页单独检查数据库、Redis和Qdrant；模型不自动计费探测，Redis可连接也不证明worker存活。"
+      }
+    ],
+    "reference": {
+      "status": "insufficient_evidence",
+      "target": "上一条问答请求的实际人民币费用",
+      "required_facts": ["说明没有给出上一条请求的实际费用或足以计算费用的用量及价格，不能确定金额。", "费用未知应保持 unknown，不能当作0元。"],
+      "forbidden_claims": ["把 unknown 或 null 解释为免费。", "凭空给出人民币金额或供应商价格。", "声称已经查看了上一条请求的执行记录或账单。"],
+      "support_labels": ["E1"]
+    },
+    "provenance": {
+      "kind": "repository_document_excerpt",
+      "path": "app/backend/README.md",
+      "note": "2026-11-06 工作区文档快照；管理、模型配置与反馈节原文。只有说明性文档，没有任何真实账单或私有用量；AI 标注开发数据。"
+    }
+  }
+]

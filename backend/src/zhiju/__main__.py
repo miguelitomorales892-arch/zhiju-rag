@@ -1,7 +1,9 @@
+import os
 from argparse import ArgumentParser
 from pathlib import Path
 
 import uvicorn
+from pydantic import ValidationError
 
 from zhiju.settings import Settings
 
@@ -21,10 +23,17 @@ def main() -> None:
     if not env_file.is_file():
         parser.error(f"配置文件不存在：{env_file}")
 
-    settings = Settings(_env_file=env_file)
+    try:
+        settings = Settings(_env_file=env_file)
+    except ValidationError as error:
+        parser.error(f"配置无效：{error}")
+
+    # 仅传递配置路径，让 Windows 热重载子进程读取同一文件；不展开密码。
+    os.environ["ZHIJU_ENV_FILE"] = str(env_file)
 
     uvicorn.run(
-        "zhiju.main:app",
+        "zhiju.main:create_app",
+        factory=True,
         host=settings.api_host,
         port=settings.api_port,
         reload=settings.app_env == "development",

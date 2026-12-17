@@ -1,0 +1,51 @@
+{
+  "description": "S07独立小型验收样例，冻结默认策略后运行，不用于调参；同一作者制作，非外部盲测。",
+  "additional_documents": [
+    {
+      "id": "holdout_cache",
+      "text": "# 缓存运维\nCACHE_ROTATION_17 表示缓存轮换冲突，等待17秒后重试；轮换前先检查活跃租约。\n缓存副本保留4份，失败时沿用上一份可读副本。"
+    },
+    {
+      "id": "holdout_queue",
+      "text": "# 队列恢复\nQUEUE_DRAIN_23 表示队列正在排空，请暂停新任务。\n排空结束后按确认序号恢复，不重新发送已确认任务。\n任务标识保存在 /srv/queue/receipt.json。"
+    }
+  ],
+  "cases": [
+    {
+      "id": "A01",
+      "query": "CACHE_ROTATION_17 应等待多久？",
+      "expected_filename": "holdout_cache.md",
+      "category": "acceptance"
+    },
+    {
+      "id": "A02",
+      "query": "缓存轮换前应该检查什么？",
+      "expected_filename": "holdout_cache.md",
+      "category": "acceptance"
+    },
+    {
+      "id": "A03",
+      "query": "缓存失败后用哪份副本？",
+      "expected_filename": "holdout_cache.md",
+      "category": "acceptance"
+    },
+    {
+      "id": "A04",
+      "query": "QUEUE_DRAIN_23 出现后还能继续发送新任务吗？",
+      "expected_filename": "holdout_queue.md",
+      "category": "acceptance"
+    },
+    {
+      "id": "A05",
+      "query": "/srv/queue/receipt.json 保存什么？",
+      "expected_filename": "holdout_queue.md",
+      "category": "acceptance"
+    },
+    {
+      "id": "A06",
+      "query": "排空后怎么防止重复发送已确认任务？",
+      "expected_filename": "holdout_queue.md",
+      "category": "acceptance"
+    }
+  ]
+}

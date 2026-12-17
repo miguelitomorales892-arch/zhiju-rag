@@ -7,6 +7,38 @@ from pytest import MonkeyPatch
 from zhiju.settings import Settings
 
 
+@pytest.mark.parametrize(
+    ("effort", "budget"), [("off", 1024), ("low", 2048), ("high", 4096)]
+)
+def test_reasoning_budget_respects_explicit_cap(
+    effort: str, budget: int, monkeypatch: MonkeyPatch
+) -> None:
+    monkeypatch.delenv("LLM_MAX_OUTPUT_TOKENS", raising=False)
+    monkeypatch.setenv("LLM_REASONING_EFFORT", effort)
+    assert Settings(_env_file=None).llm_max_output_tokens == budget
+    monkeypatch.setenv("LLM_MAX_OUTPUT_TOKENS", "800")
+    assert Settings(_env_file=None).llm_max_output_tokens == 800
+
+
+@pytest.mark.parametrize(
+    "database_fields",
+    [
+        {"POSTGRES_PORT": "70000"},
+        {"POSTGRES_PASSWORD": ""},
+        {"POSTGRES_DB": ""},
+        {"POSTGRES_USER": ""},
+    ],
+)
+def test_settings_rejects_invalid_database_fields(
+    database_fields: dict[str, str], monkeypatch: MonkeyPatch
+) -> None:
+    """数据库端口和必填字段必须校验，不能带着无效配置启动。"""
+    for name, value in database_fields.items():
+        monkeypatch.setenv(name, value)
+    with pytest.raises(ValidationError):
+        Settings(_env_file=None)
+
+
 def test_settings_reads_port_from_env_file(
     tmp_path: Path,
     monkeypatch: MonkeyPatch,

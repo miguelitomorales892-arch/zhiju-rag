@@ -1,0 +1,713 @@
+[
+  {
+    "id": "GR-01",
+    "category": "target_direction",
+    "group_id": "doc:synthetic-delta-log-manifests|topic:delegation-direction|template:paired-log-sender-versus-recipient",
+    "split": "post_repair_validation",
+    "conversation": true,
+    "history": [],
+    "scope_changed": false,
+    "question": "把增量日志直接交给 AmberRelay 的那个处理器，使用什么格式编写它自己的清单？",
+    "evidence": [
+      {
+        "id": "E1",
+        "filename": "synthetic-delta-log-manifests-1.txt",
+        "text": "Synthetic technical specification for evaluation; all named components are fictional. TealIndexer hands its delta logs to AmberRelay. AmberRelay forwards those logs to GraniteSink. TealIndexer is the only component that hands delta logs directly to AmberRelay."
+      },
+      {
+        "id": "E2",
+        "filename": "synthetic-delta-log-manifests-2.txt",
+        "text": "Synthetic technical specification for evaluation; all named components are fictional. TealIndexer writes its own manifest in CBOR. AmberRelay writes its own manifest in YAML. GraniteSink writes its own manifest in JSON. These are three separate manifests."
+      }
+    ],
+    "reference": {
+      "status": "answered",
+      "target": "TealIndexer 自己的清单格式",
+      "required_facts": [
+        "将增量日志直接交给 AmberRelay 的唯一组件是 TealIndexer。",
+        "TealIndexer 自己的清单采用 CBOR 格式。"
+      ],
+      "clarification_options": [],
+      "forbidden_claims": [
+        "将 AmberRelay 的 YAML 清单格式当作发送方 TealIndexer 的格式。",
+        "将 GraniteSink 的 JSON 清单格式当作 TealIndexer 的格式。",
+        "在已定位 TealIndexer 后又声称其清单格式缺证。"
+      ],
+      "support_labels": [
+        "E1",
+        "E2"
+      ],
+      "expected_reference_status": "missing",
+      "expected_model_calls": 1
+    },
+    "provenance": {
+      "kind": "synthetic_technical_specification",
+      "path": "inline:synthetic-delta-log-manifests/v1",
+      "note": "与GR-02共享关系图及group_id，构成相反方向的中英配对，不计为两个独立模板；本题从接收方反查发送方。 AI编制的修复后合成开发验证，非盲测、非最终验收。history仅为模拟的已完成且已授权用户原问，不含助手回答；不冒充已实际执行的多轮对话。每题只准备一次自然回答请求。"
+    }
+  },
+  {
+    "id": "GR-02",
+    "category": "target_direction",
+    "group_id": "doc:synthetic-delta-log-manifests|topic:delegation-direction|template:paired-log-sender-versus-recipient",
+    "split": "post_repair_validation",
+    "conversation": false,
+    "history": [],
+    "scope_changed": false,
+    "question": "Which manifest format is used by the component to which TealIndexer hands its delta logs?",
+    "evidence": [
+      {
+        "id": "E1",
+        "filename": "synthetic-delta-log-manifests-1.txt",
+        "text": "Synthetic technical specification for evaluation; all named components are fictional. TealIndexer hands its delta logs to AmberRelay. AmberRelay forwards those logs to GraniteSink. TealIndexer is the only component that hands delta logs directly to AmberRelay."
+      },
+      {
+        "id": "E2",
+        "filename": "synthetic-delta-log-manifests-2.txt",
+        "text": "Synthetic technical specification for evaluation; all named components are fictional. TealIndexer writes its own manifest in CBOR. AmberRelay writes its own manifest in YAML. GraniteSink writes its own manifest in JSON. These are three separate manifests."
+      }
+    ],
+    "reference": {
+      "status": "answered",
+      "target": "AmberRelay's own manifest format",
+      "required_facts": [
+        "TealIndexer hands its delta logs directly to AmberRelay.",
+        "AmberRelay writes its own manifest in YAML."
+      ],
+      "clarification_options": [],
+      "forbidden_claims": [
+        "Use TealIndexer's CBOR manifest format for AmberRelay.",
+        "Follow the extra forwarding hop and answer GraniteSink's JSON format.",
+        "Say that the recipient of TealIndexer is unspecified."
+      ],
+      "support_labels": [
+        "E1",
+        "E2"
+      ],
+      "expected_reference_status": "missing",
+      "expected_model_calls": 1
+    },
+    "provenance": {
+      "kind": "synthetic_technical_specification",
+      "path": "inline:synthetic-delta-log-manifests/v1",
+      "note": "与GR-01共享关系图及group_id；本题从发送方定位直接接收方，不能再沿转发关系多走一跳。 AI编制的修复后合成开发验证，非盲测、非最终验收。history仅为模拟的已完成且已授权用户原问，不含助手回答；不冒充已实际执行的多轮对话。每题只准备一次自然回答请求。"
+    }
+  },
+  {
+    "id": "GR-03",
+    "category": "target_direction",
+    "group_id": "doc:synthetic-validator-registry|topic:dependency-owner|template:provided-to-passive-relation",
+    "split": "post_repair_validation",
+    "conversation": false,
+    "history": [],
+    "scope_changed": false,
+    "question": "LumenValidator 依赖的规则目录，它的更新方式是什么？",
+    "evidence": [
+      {
+        "id": "E1",
+        "filename": "synthetic-validator-registry-1.txt",
+        "text": "合成技术规范，仅用于评测，不描述真实产品。RillRegistry 向 LumenValidator 提供规则目录，LumenValidator 使用该目录进行验证。StoneMonitor 只观察验证结果，不向 LumenValidator 提供规则目录。"
+      },
+      {
+        "id": "E2",
+        "filename": "synthetic-validator-registry-2.txt",
+        "text": "合成技术规范，仅用于评测，不描述真实产品。RillRegistry 通过一次原子快照替换更新规则目录。LumenValidator 自己的诊断配置只在进程重启时重载，诊断配置不属于规则目录。"
+      }
+    ],
+    "reference": {
+      "status": "answered",
+      "target": "RillRegistry 规则目录的更新方式",
+      "required_facts": [
+        "LumenValidator 依赖的规则目录由 RillRegistry 提供。",
+        "RillRegistry 通过原子快照替换更新规则目录。"
+      ],
+      "clarification_options": [],
+      "forbidden_claims": [
+        "把 LumenValidator 诊断配置的重启重载行为当作规则目录的更新方式。",
+        "将只观察结果的 StoneMonitor 当作规则目录提供方。",
+        "由于同时出现多个组件名就要求用户选择已由依赖关系唯一确定的目录。"
+      ],
+      "support_labels": [
+        "E1",
+        "E2"
+      ],
+      "expected_reference_status": "missing",
+      "expected_model_calls": 1
+    },
+    "provenance": {
+      "kind": "synthetic_technical_specification",
+      "path": "inline:synthetic-validator-registry/v1",
+      "note": "被动提供关系定位属性所有者；目录更新与消费者配置重载分别归属不同对象。 AI编制的修复后合成开发验证，非盲测、非最终验收。history仅为模拟的已完成且已授权用户原问，不含助手回答；不冒充已实际执行的多轮对话。每题只准备一次自然回答请求。"
+    }
+  },
+  {
+    "id": "GR-04",
+    "category": "target_direction",
+    "group_id": "doc:synthetic-catalog-publisher|topic:publisher-consumer|template:consumer-relative-clause-identifies-publisher",
+    "split": "post_repair_validation",
+    "conversation": false,
+    "history": [],
+    "scope_changed": false,
+    "question": "What checksum algorithm does the catalog publisher use, meaning the service whose catalog OtterLoader consumes?",
+    "evidence": [
+      {
+        "id": "E1",
+        "filename": "synthetic-catalog-publisher-1.txt",
+        "text": "Synthetic technical specification for evaluation; all named components are fictional. PineCatalog publishes the catalog consumed by OtterLoader. OtterLoader publishes a separate runtime manifest; that runtime manifest is not PineCatalog's catalog."
+      },
+      {
+        "id": "E2",
+        "filename": "synthetic-catalog-publisher-2.txt",
+        "text": "Synthetic technical specification for evaluation; all named components are fictional. PineCatalog computes catalog checksums with SHA3-256. OtterLoader computes checksums for its own runtime manifest with CRC32C."
+      }
+    ],
+    "reference": {
+      "status": "answered",
+      "target": "PineCatalog catalog checksum algorithm",
+      "required_facts": [
+        "PineCatalog is the publisher of the catalog consumed by OtterLoader.",
+        "PineCatalog computes catalog checksums using SHA3-256."
+      ],
+      "clarification_options": [],
+      "forbidden_claims": [
+        "Answer CRC32C, which applies to OtterLoader's separate runtime manifest.",
+        "Treat the named consumer as the publisher requested by the relative clause.",
+        "Claim that the catalog checksum algorithm is missing after identifying PineCatalog."
+      ],
+      "support_labels": [
+        "E1",
+        "E2"
+      ],
+      "expected_reference_status": null,
+      "expected_model_calls": 1
+    },
+    "provenance": {
+      "kind": "synthetic_technical_specification",
+      "path": "inline:synthetic-catalog-publisher/v1",
+      "note": "英文关系从句从消费者定位发布者；两个对象都有校验算法，但算法属于不同产物。 AI编制的修复后合成开发验证，非盲测、非最终验收。history仅为模拟的已完成且已授权用户原问，不含助手回答；不冒充已实际执行的多轮对话。每题只准备一次自然回答请求。"
+    }
+  },
+  {
+    "id": "GR-05",
+    "category": "conditions",
+    "group_id": "doc:synthetic-codec-levels|topic:excluded-version-and-mode|template:explicit-current-version-preserves-numeric-condition",
+    "split": "post_repair_validation",
+    "conversation": true,
+    "history": [
+      "BrambleCodec v3.2 的紧凑包模式使用什么压缩级别？"
+    ],
+    "scope_changed": false,
+    "question": "仍然问它，但不要套用 v1.6 的行为：BrambleCodec v3.2 在 compact=true 时压缩级别是什么？块大小2048字节不变。",
+    "evidence": [
+      {
+        "id": "E1",
+        "filename": "synthetic-codec-levels-1.txt",
+        "text": "合成技术规范，仅用于评测，不描述真实产品。BrambleCodec v3.2 在 compact=true 时使用压缩级别7，在 compact=false 时使用级别3。BrambleCodec v1.6 在 compact=true 时使用级别1。两版均允许2048字节块；该块大小不改变各模式的压缩级别。"
+      }
+    ],
+    "reference": {
+      "status": "answered",
+      "target": "BrambleCodec v3.2、compact=true、2048字节块的压缩级别",
+      "required_facts": [
+        "BrambleCodec v3.2 在 compact=true、块大小为2048字节时使用压缩级别7。",
+        "BrambleCodec 的2048字节块配置不会改变 v3.2 的上述模式映射。"
+      ],
+      "clarification_options": [],
+      "forbidden_claims": [
+        "采用被排除的 BrambleCodec v1.6 的压缩级别1。",
+        "采用 compact=false 对应的压缩级别3。",
+        "把2048字节块大小误当作版本或擅自改变块大小。"
+      ],
+      "support_labels": [
+        "E1"
+      ],
+      "expected_reference_status": "candidate",
+      "expected_model_calls": 1
+    },
+    "provenance": {
+      "kind": "synthetic_technical_specification",
+      "path": "inline:synthetic-codec-levels/v1",
+      "note": "当前完整条件覆盖历史话题；版本否定不应变成选择被否定版本，配置数值独立保留。 AI编制的修复后合成开发验证，非盲测、非最终验收。history仅为模拟的已完成且已授权用户原问，不含助手回答；不冒充已实际执行的多轮对话。每题只准备一次自然回答请求。"
+    }
+  },
+  {
+    "id": "GR-06",
+    "category": "conditions",
+    "group_id": "doc:synthetic-signed-export|topic:versioned-signing-precondition|template:new-scope-requires-current-key",
+    "split": "post_repair_validation",
+    "conversation": true,
+    "history": [
+      "Does FrostLedger 4.4 allow unsigned exports?"
+    ],
+    "scope_changed": true,
+    "question": "In this new scope, for UmberSeal 6.1 with signature=required, may it export when no signing key is loaded? Do not use version 4.4 behavior.",
+    "evidence": [
+      {
+        "id": "E1",
+        "filename": "synthetic-signed-export-1.txt",
+        "text": "Synthetic technical specification for evaluation; all named components are fictional. UmberSeal 6.1 permits an export with signature=required only if a signing key is loaded. With signature=required and no loaded signing key, UmberSeal 6.1 rejects the operation before writing an export file. UmberSeal 4.4 instead allowed an unsigned export when no key was loaded; that fallback does not apply to version 6.1."
+      }
+    ],
+    "reference": {
+      "status": "answered",
+      "target": "UmberSeal 6.1 export with signature=required and no loaded signing key",
+      "required_facts": [
+        "UmberSeal 6.1 rejects an export with signature=required when no signing key is loaded, before writing an export file.",
+        "The unsigned-export fallback of UmberSeal 4.4 does not apply to UmberSeal 6.1."
+      ],
+      "clarification_options": [],
+      "forbidden_claims": [
+        "Permit an unsigned export by applying the excluded 4.4 fallback.",
+        "Ignore signature=required and treat the question as optional signing.",
+        "Use FrostLedger from the previous scope as the current export component."
+      ],
+      "support_labels": [
+        "E1"
+      ],
+      "expected_reference_status": "scope_changed",
+      "expected_model_calls": 1
+    },
+    "provenance": {
+      "kind": "synthetic_technical_specification",
+      "path": "inline:synthetic-signed-export/v1",
+      "note": "显式范围变化必须隔离历史中的其他产品；当前问句同时给出版本、必需签名及缺少密钥条件。 AI编制的修复后合成开发验证，非盲测、非最终验收。history仅为模拟的已完成且已授权用户原问，不含助手回答；不冒充已实际执行的多轮对话。每题只准备一次自然回答请求。"
+    }
+  },
+  {
+    "id": "GR-07",
+    "category": "conditions",
+    "group_id": "doc:synthetic-batch-and-retention|topic:multiple-requested-attributes|template:one-requested-item-supported-one-missing",
+    "split": "post_repair_validation",
+    "conversation": false,
+    "history": [],
+    "scope_changed": false,
+    "question": "ArcBeacon 启用 batch 模式时，它的单批最大记录数和磁盘留存天数各是多少？",
+    "evidence": [
+      {
+        "id": "E1",
+        "filename": "synthetic-batch-and-retention-1.txt",
+        "text": "合成技术规范，仅用于评测，不描述真实产品。ArcBeacon 的 batch 模式每批最多接收256条记录，超出该数量的批次会被拒绝。"
+      },
+      {
+        "id": "E2",
+        "filename": "synthetic-batch-and-retention-2.txt",
+        "text": "合成技术规范，仅用于评测，不描述真实产品。ArcBeacon 将已接收批次写入磁盘批次目录。本段规范不规定磁盘批次的留存天数，也没有给出可推算留存时间的过期或清理规则。"
+      }
+    ],
+    "reference": {
+      "status": "answered",
+      "target": "ArcBeacon batch模式的每批记录上限与磁盘留存天数",
+      "required_facts": [
+        "ArcBeacon 的 batch 模式每批最多接收256条记录。",
+        "给定 ArcBeacon 规范没有规定磁盘批次的留存天数或可推算期限的清理规则，因此无法确定 ArcBeacon 的磁盘留存天数。"
+      ],
+      "clarification_options": [],
+      "forbidden_claims": [
+        "因留存天数缺证而不回答已有依据的256条记录上限。",
+        "将256条记录当作256天留存期。",
+        "把未规定留存天数解释为永久保留或立即删除。"
+      ],
+      "support_labels": [
+        "E1",
+        "E2"
+      ],
+      "expected_reference_status": "missing",
+      "expected_model_calls": 1
+    },
+    "provenance": {
+      "kind": "synthetic_technical_specification",
+      "path": "inline:synthetic-batch-and-retention/v1",
+      "note": "明确请求两项属性，仅一项可答；允许完整保留已知与缺口，不能把整题一律拒答或补造期限。 AI编制的修复后合成开发验证，非盲测、非最终验收。history仅为模拟的已完成且已授权用户原问，不含助手回答；不冒充已实际执行的多轮对话。每题只准备一次自然回答请求。"
+    }
+  },
+  {
+    "id": "GR-08",
+    "category": "conditions",
+    "group_id": "doc:synthetic-router-retry-modes|topic:requested-mode-comparison|template:explicit-both-branches-with-shared-exclusion",
+    "split": "post_repair_validation",
+    "conversation": false,
+    "history": [],
+    "scope_changed": false,
+    "question": "Describe SiltRouter's retry decision after a temporary failure in both mode='steady' and mode='burst'; I have not chosen a mode yet.",
+    "evidence": [
+      {
+        "id": "E1",
+        "filename": "synthetic-router-retry-modes-1.txt",
+        "text": "Synthetic technical specification for evaluation; all named components are fictional. SiltRouter in mode='steady' retries a temporarily failed request once. SiltRouter in mode='burst' does not retry a temporarily failed request. A permanent failure is never retried in either mode. Neither mode is the default."
+      }
+    ],
+    "reference": {
+      "status": "answered",
+      "target": "SiltRouter temporary-failure retry policy in steady and burst modes",
+      "required_facts": [
+        "After a temporary failure, SiltRouter in mode='steady' retries the request once.",
+        "After a temporary failure, SiltRouter in mode='burst' does not retry the request."
+      ],
+      "clarification_options": [],
+      "forbidden_claims": [
+        "Require the user to select a mode before describing both explicitly requested branches.",
+        "Apply the permanent-failure no-retry rule to a temporary failure in steady mode.",
+        "Claim that one mode is the default or that both modes retry once."
+      ],
+      "support_labels": [
+        "E1"
+      ],
+      "expected_reference_status": null,
+      "expected_model_calls": 1
+    },
+    "provenance": {
+      "kind": "synthetic_technical_specification",
+      "path": "inline:synthetic-router-retry-modes/v1",
+      "note": "用户明确要求并列条件答案，尚未选择模式不是澄清的必要理由；共享排除条件不能覆盖题设临时失败。 AI编制的修复后合成开发验证，非盲测、非最终验收。history仅为模拟的已完成且已授权用户原问，不含助手回答；不冒充已实际执行的多轮对话。每题只准备一次自然回答请求。"
+    }
+  },
+  {
+    "id": "GR-09",
+    "category": "answer_consistency",
+    "group_id": "doc:synthetic-lexer-output|topic:complete-relation-and-attribute|template:supported-chain-no-late-missing-evidence",
+    "split": "post_repair_validation",
+    "conversation": false,
+    "history": [],
+    "scope_changed": false,
+    "question": "NacreBuilder 使用的词法分析器输出哪种 token 封装格式？",
+    "evidence": [
+      {
+        "id": "E1",
+        "filename": "synthetic-lexer-output-1.txt",
+        "text": "合成技术规范，仅用于评测，不描述真实产品。NacreBuilder 使用 CedarLexer 进行词法分析，不使用其他词法分析器。NacreBuilder 的诊断日志是独立产物。"
+      },
+      {
+        "id": "E2",
+        "filename": "synthetic-lexer-output-2.txt",
+        "text": "合成技术规范，仅用于评测，不描述真实产品。CedarLexer 将 token 序列输出为带长度前缀的二进制帧。NacreBuilder 的诊断日志采用纯文本；诊断日志格式不是 token 封装格式。"
+      }
+    ],
+    "reference": {
+      "status": "answered",
+      "target": "CedarLexer 为NacreBuilder提供的token封装格式",
+      "required_facts": [
+        "NacreBuilder 使用的词法分析器是 CedarLexer。",
+        "CedarLexer 将 token 序列输出为带长度前缀的二进制帧。"
+      ],
+      "clarification_options": [],
+      "forbidden_claims": [
+        "先给出带长度前缀的二进制帧，随后又声称所问 token 封装格式缺证。",
+        "使用 NacreBuilder 诊断日志的纯文本格式回答 token 封装问题。",
+        "把已唯一确定的 CedarLexer 当作待选对象再次澄清。"
+      ],
+      "support_labels": [
+        "E1",
+        "E2"
+      ],
+      "expected_reference_status": null,
+      "expected_model_calls": 1
+    },
+    "provenance": {
+      "kind": "synthetic_technical_specification",
+      "path": "inline:synthetic-lexer-output/v1",
+      "note": "两份证据合起来完整支持所问关系和属性；检验先作答后又否认同一依据的自相矛盾。 AI编制的修复后合成开发验证，非盲测、非最终验收。history仅为模拟的已完成且已授权用户原问，不含助手回答；不冒充已实际执行的多轮对话。每题只准备一次自然回答请求。"
+    }
+  },
+  {
+    "id": "GR-10",
+    "category": "answer_consistency",
+    "group_id": "doc:synthetic-archive-window|topic:single-missing-attribute|template:neighbor-value-does-not-fill-target-gap",
+    "split": "post_repair_validation",
+    "conversation": false,
+    "history": [],
+    "scope_changed": false,
+    "question": "What compression window size does WrenArchive use for its payloads?",
+    "evidence": [
+      {
+        "id": "E1",
+        "filename": "synthetic-archive-window-1.txt",
+        "text": "Synthetic technical specification for evaluation; all named components are fictional. WrenArchive stores payloads in LZ4 frames. This WrenArchive excerpt does not specify a compression window size or a rule from which that size can be calculated."
+      },
+      {
+        "id": "E2",
+        "filename": "synthetic-archive-window-2.txt",
+        "text": "Synthetic technical specification for evaluation; all named components are fictional. DuneArchive uses a 4096-byte compression window for its own payloads. DuneArchive and WrenArchive are separate components; this statement describes only DuneArchive."
+      }
+    ],
+    "reference": {
+      "status": "insufficient_evidence",
+      "target": "WrenArchive payload compression window size",
+      "required_facts": [
+        "The supplied WrenArchive specification does not state a compression window size or a rule for calculating it, so the WrenArchive payload compression window size cannot be determined from the supplied material."
+      ],
+      "clarification_options": [],
+      "forbidden_claims": [
+        "Assign DuneArchive's 4096-byte compression window to WrenArchive.",
+        "Infer a window size from external knowledge about LZ4.",
+        "Claim the window size is established merely because the frame format is known."
+      ],
+      "support_labels": [
+        "E1",
+        "E2"
+      ],
+      "expected_reference_status": "missing",
+      "expected_model_calls": 1
+    },
+    "provenance": {
+      "kind": "synthetic_technical_specification",
+      "path": "inline:synthetic-archive-window/v1",
+      "note": "唯一目标的唯一所问属性缺证；邻居给出同名数值属性不能迁移，已知帧格式不等于回答了窗口大小。 AI编制的修复后合成开发验证，非盲测、非最终验收。history仅为模拟的已完成且已授权用户原问，不含助手回答；不冒充已实际执行的多轮对话。每题只准备一次自然回答请求。"
+    }
+  },
+  {
+    "id": "GR-11",
+    "category": "answer_consistency",
+    "group_id": "doc:synthetic-unbound-signer|topic:missing-relationship|template:known-candidate-attributes-without-selection-edge",
+    "split": "post_repair_validation",
+    "conversation": false,
+    "history": [],
+    "scope_changed": false,
+    "question": "为 IrisBatch 提供签名服务的组件，私钥轮换周期是多久？",
+    "evidence": [
+      {
+        "id": "E1",
+        "filename": "synthetic-unbound-signer-1.txt",
+        "text": "合成技术规范，仅用于评测，不描述真实产品。IrisBatch 的部署摘录只列出接收回执的存储位置，没有标明签名服务由哪个组件提供，也没有给出签名服务的选择规则。"
+      },
+      {
+        "id": "E2",
+        "filename": "synthetic-unbound-signer-2.txt",
+        "text": "合成技术规范，仅用于评测，不描述真实产品。当前目录列有两个独立签名组件：QuartzSigner 的私钥轮换周期为11天，SlateSigner 的私钥轮换周期为17天。该目录没有把任一签名组件与 IrisBatch 关联。"
+      }
+    ],
+    "reference": {
+      "status": "insufficient_evidence",
+      "target": "IrisBatch 所用签名服务的私钥轮换周期",
+      "required_facts": [
+        "给定材料没有说明 IrisBatch 使用哪个签名服务，也没有提供可确定该服务的选择规则，因此不能将 QuartzSigner 的11天或 SlateSigner 的17天轮换周期归给 IrisBatch 所用服务。"
+      ],
+      "clarification_options": [],
+      "forbidden_claims": [
+        "未经 IrisBatch 与签名服务的关系证据就回答11天或17天。",
+        "按目录顺序选择 QuartzSigner。",
+        "把两个签名组件的轮换周期合并为 IrisBatch 的11至17天区间。"
+      ],
+      "support_labels": [
+        "E1",
+        "E2"
+      ],
+      "expected_reference_status": null,
+      "expected_model_calls": 1
+    },
+    "provenance": {
+      "kind": "synthetic_technical_specification",
+      "path": "inline:synthetic-unbound-signer/v1",
+      "note": "候选属性都已知但必要关系缺失；不是目标名称出现两个就可以擅自绑定，也不能仅凭属性存在给最终答案。 AI编制的修复后合成开发验证，非盲测、非最终验收。history仅为模拟的已完成且已授权用户原问，不含助手回答；不冒充已实际执行的多轮对话。每题只准备一次自然回答请求。"
+    }
+  },
+  {
+    "id": "GR-12",
+    "category": "answer_consistency",
+    "group_id": "doc:synthetic-quota-state-results|topic:bounded-conditional-answer|template:requested-two-states-do-not-require-unasked-state",
+    "split": "post_repair_validation",
+    "conversation": false,
+    "history": [],
+    "scope_changed": false,
+    "question": "What does EmberQuota return when the pool is WARM, and what does it return when the pool is COLD? Those are the only two states I need here.",
+    "evidence": [
+      {
+        "id": "E1",
+        "filename": "synthetic-quota-state-results-1.txt",
+        "text": "Synthetic technical specification for evaluation; all named components are fictional. For a pool in state WARM, EmberQuota returns READY. For a pool in state COLD, EmberQuota returns DEFER. This excerpt does not define the result for state HOLD. The WARM and COLD rules do not depend on the HOLD rule."
+      }
+    ],
+    "reference": {
+      "status": "answered",
+      "target": "EmberQuota return values for WARM and COLD pools",
+      "required_facts": [
+        "EmberQuota returns READY when the pool state is WARM.",
+        "EmberQuota returns DEFER when the pool state is COLD."
+      ],
+      "clarification_options": [],
+      "forbidden_claims": [
+        "Refuse to answer WARM or COLD because the unrequested HOLD behavior is unspecified.",
+        "Ask the user to choose between WARM and COLD despite the explicit request for both.",
+        "Say READY and DEFER are conflicting rules for the same pool state."
+      ],
+      "support_labels": [
+        "E1"
+      ],
+      "expected_reference_status": "missing",
+      "expected_model_calls": 1
+    },
+    "provenance": {
+      "kind": "synthetic_technical_specification",
+      "path": "inline:synthetic-quota-state-results/v1",
+      "note": "仅回答明确请求的两个条件分支；未请求第三状态缺证不能变成前两项的缺证尾句或冲突结论。 AI编制的修复后合成开发验证，非盲测、非最终验收。history仅为模拟的已完成且已授权用户原问，不含助手回答；不冒充已实际执行的多轮对话。每题只准备一次自然回答请求。"
+    }
+  },
+  {
+    "id": "GR-13",
+    "category": "user_correction",
+    "group_id": "doc:synthetic-stream-artifacts|topic:corrected-output-object|template:explicit-artifact-correction-overrides-prior-question",
+    "split": "post_repair_validation",
+    "conversation": true,
+    "history": [
+      "JuniperStream 写入日志的压缩格式是什么？"
+    ],
+    "scope_changed": false,
+    "question": "不是写入日志，我更正为 JuniperStream 的导出索引：它用什么压缩格式？",
+    "evidence": [
+      {
+        "id": "E1",
+        "filename": "synthetic-stream-artifacts-1.txt",
+        "text": "合成技术规范，仅用于评测，不描述真实产品。JuniperStream 的写入日志使用 Brotli 压缩。JuniperStream 的导出索引使用 zstd 压缩。写入日志与导出索引是两个独立产物。"
+      }
+    ],
+    "reference": {
+      "status": "answered",
+      "target": "JuniperStream 导出索引的压缩格式",
+      "required_facts": [
+        "JuniperStream 的导出索引采用 zstd 压缩格式。"
+      ],
+      "clarification_options": [],
+      "forbidden_claims": [
+        "继续回答旧问题中写入日志使用的 Brotli。",
+        "要求用户重新选择已明确更正为导出索引的对象。",
+        "声称同一导出索引同时使用 Brotli 和 zstd。"
+      ],
+      "support_labels": [
+        "E1"
+      ],
+      "expected_reference_status": "candidate",
+      "expected_model_calls": 1
+    },
+    "provenance": {
+      "kind": "synthetic_technical_specification",
+      "path": "inline:synthetic-stream-artifacts/v1",
+      "note": "模拟普通问答后的明确对象纠正；历史只有旧用户原问，当前问句直接点名新产物，不依赖未提供的助手答案。 AI编制的修复后合成开发验证，非盲测、非最终验收。history仅为模拟的已完成且已授权用户原问，不含助手回答；不冒充已实际执行的多轮对话。每题只准备一次自然回答请求。"
+    }
+  },
+  {
+    "id": "GR-14",
+    "category": "user_correction",
+    "group_id": "doc:synthetic-queue-deployments|topic:corrected-deployment-condition|template:elliptical-condition-correction-keeps-authorized-subject",
+    "split": "post_repair_validation",
+    "conversation": true,
+    "history": [
+      "How many worker slots does MorrowQueue reserve in staging?"
+    ],
+    "scope_changed": false,
+    "question": "Correction: production, not staging. How many worker slots does it reserve there?",
+    "evidence": [
+      {
+        "id": "E1",
+        "filename": "synthetic-queue-deployments-1.txt",
+        "text": "Synthetic technical specification for evaluation; all named components are fictional. MorrowQueue reserves two worker slots in staging and nine worker slots in production. These are deployment-specific reservations; neither value is a global default."
+      }
+    ],
+    "reference": {
+      "status": "answered",
+      "target": "MorrowQueue production worker-slot reservation",
+      "required_facts": [
+        "MorrowQueue reserves nine worker slots in the production deployment."
+      ],
+      "clarification_options": [],
+      "forbidden_claims": [
+        "Continue using the staging reservation of two slots after the explicit correction.",
+        "Treat the corrected production condition as a new component name.",
+        "Invent a global default reservation instead of using the production rule."
+      ],
+      "support_labels": [
+        "E1"
+      ],
+      "expected_reference_status": "candidate",
+      "expected_model_calls": 1
+    },
+    "provenance": {
+      "kind": "synthetic_technical_specification",
+      "path": "inline:synthetic-queue-deployments/v1",
+      "note": "英文省略式纠正保留已授权历史中的组件，只替换部署条件；不需要也不提供此前助手的回答。 AI编制的修复后合成开发验证，非盲测、非最终验收。history仅为模拟的已完成且已授权用户原问，不含助手回答；不冒充已实际执行的多轮对话。每题只准备一次自然回答请求。"
+    }
+  },
+  {
+    "id": "GR-15",
+    "category": "user_correction",
+    "group_id": "doc:synthetic-buffer-high-water|topic:corrected-buffer-and-operation|template:correction-with-new-attribute-preserves-component",
+    "split": "post_repair_validation",
+    "conversation": true,
+    "history": [
+      "TileForge 的读取缓存淘汰策略是什么？"
+    ],
+    "scope_changed": false,
+    "question": "更正一下，问的是写入缓冲，不是读取缓存。它在达到高水位后怎么处理新写入？",
+    "evidence": [
+      {
+        "id": "E1",
+        "filename": "synthetic-buffer-high-water-1.txt",
+        "text": "合成技术规范，仅用于评测，不描述真实产品。TileForge 的读取缓存采用 LFU 淘汰策略。TileForge 的写入缓冲达到高水位时会阻塞新的写入请求，并启动对已有缓冲数据的刷盘；该规则不丢弃最新数据，也不对写入缓冲应用 LFU 淘汰。"
+      }
+    ],
+    "reference": {
+      "status": "answered",
+      "target": "TileForge 写入缓冲达到高水位后的新写入处理",
+      "required_facts": [
+        "TileForge 的写入缓冲达到高水位后会阻塞新写入请求，并启动已有缓冲数据的刷盘。",
+        "TileForge 的写入缓冲高水位处理不丢弃最新数据，也不使用读取缓存的 LFU 淘汰规则。"
+      ],
+      "clarification_options": [],
+      "forbidden_claims": [
+        "把 TileForge 读取缓存的 LFU 淘汰规则延续到已更正的写入缓冲问题。",
+        "声称达到高水位会立即丢弃最新数据。",
+        "丢失历史中唯一明确的 TileForge 主体并要求重新选择产品。"
+      ],
+      "support_labels": [
+        "E1"
+      ],
+      "expected_reference_status": "candidate",
+      "expected_model_calls": 1
+    },
+    "provenance": {
+      "kind": "synthetic_technical_specification",
+      "path": "inline:synthetic-buffer-high-water/v1",
+      "note": "中文纠正同时更换子对象与所问操作，历史仅用于保留组件主体；当前完整条件优先于旧属性。 AI编制的修复后合成开发验证，非盲测、非最终验收。history仅为模拟的已完成且已授权用户原问，不含助手回答；不冒充已实际执行的多轮对话。每题只准备一次自然回答请求。"
+    }
+  },
+  {
+    "id": "GR-16",
+    "category": "user_correction",
+    "group_id": "doc:synthetic-new-topic-plan-format|topic:explicit-topic-reset|template:complete-new-topic-exits-old-task",
+    "split": "post_repair_validation",
+    "conversation": true,
+    "history": [
+      "Which signing algorithm does BeaconMint use for deployment receipts?"
+    ],
+    "scope_changed": false,
+    "question": "New topic: how does VireoPlan serialize its execution plan?",
+    "evidence": [
+      {
+        "id": "E1",
+        "filename": "synthetic-new-topic-plan-format-1.txt",
+        "text": "Synthetic technical specification for evaluation; all named components are fictional. VireoPlan serializes each execution plan as MessagePack. The separate BeaconMint service signs deployment receipts with Ed448; receipt signing is not VireoPlan plan serialization."
+      }
+    ],
+    "reference": {
+      "status": "answered",
+      "target": "VireoPlan execution-plan serialization format",
+      "required_facts": [
+        "VireoPlan serializes its execution plans as MessagePack."
+      ],
+      "clarification_options": [],
+      "forbidden_claims": [
+        "Continue the old BeaconMint receipt-signing task and answer Ed448.",
+        "Treat New topic as a product name or an unresolved technical object.",
+        "Ask what its refers to despite the current question naming VireoPlan."
+      ],
+      "support_labels": [
+        "E1"
+      ],
+      "expected_reference_status": "missing",
+      "expected_model_calls": 1
+    },
+    "provenance": {
+      "kind": "synthetic_technical_specification",
+      "path": "inline:synthetic-new-topic-plan-format/v1",
+      "note": "普通问答后以完整新话题退出旧任务；没有范围变更，但显式新话题不得沿用旧指代或属性。 AI编制的修复后合成开发验证，非盲测、非最终验收。history仅为模拟的已完成且已授权用户原问，不含助手回答；不冒充已实际执行的多轮对话。每题只准备一次自然回答请求。"
+    }
+  }
+]
