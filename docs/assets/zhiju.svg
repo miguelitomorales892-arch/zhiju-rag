@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="226" viewBox="0 0 1200 226" role="img" aria-labelledby="title desc">
+  <title id="title">知据 · ZhiJu RAG</title>
+  <desc id="desc">技术文档与项目知识库。右侧的引用标记指向手册中的高亮原文。</desc>
+  <defs>
+    <linearGradient id="background" x2="1" y2="0.35">
+      <stop stop-color="#073d36"/>
+      <stop offset="1" stop-color="#106554"/>
+    </linearGradient>
+    <linearGradient id="paper" x2="0.5" y2="1">
+      <stop stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#deefe8"/>
+    </linearGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.3" fill="#b4e9c9" opacity=".23"/>
+    </pattern>
+    <clipPath id="panel"><rect width="1200" height="226" rx="22"/></clipPath>
+  </defs>
+  <g clip-path="url(#panel)">
+    <rect width="1200" height="226" fill="url(#background)"/>
+    <rect x="669" width="531" height="226" fill="url(#dots)"/>
+    <g fill="none" stroke="#c1f2ce" opacity=".12">
+      <circle cx="934" cy="124" r="193"/>
+      <circle cx="934" cy="124" r="247"/>
+      <circle cx="934" cy="124" r="301"/>
+    </g>
+
+    <!-- 工作区使用的书页与新芽标志 -->
+    <g transform="translate(45 48) scale(3.5)">
+      <rect width="36" height="36" rx="10" fill="#17735f" stroke="#5eaa90" stroke-width=".32"/>
+      <path d="M7 9.5c4.1 0 7.6 1.4 10 3.6v15c-2.7-2-6.4-3.4-10-3.4z" fill="#fff"/>
+      <path d="M19 13c2.4-2.3 6-3.5 10-3.5v15.2c-3.5 0-7.3 1.4-10 3.4z" fill="#a1dfc3"/>
+      <path d="M19 10C20 6 23 5 26 5c-.9 3-3.3 5-7 5Z" fill="#fff"/>
+    </g>
+    <g font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+      <text x="206" y="108" font-size="65" font-weight="700" fill="white" letter-spacing="4">知据</text>
+      <text x="369" y="106" font-family="Arial,Helvetica,sans-serif" font-weight="600" font-size="45" fill="#b5ebcf">ZhiJu RAG</text>
+      <text x="209" y="162" font-size="28" fill="#e3f6ec" letter-spacing="4">技术文档与项目知识库</text>
+    </g>
+
+    <g transform="translate(790 35)">
+      <rect width="200" height="160" rx="13" transform="rotate(-12 100 80)" fill="#54b899"/>
+      <rect width="200" height="160" rx="13" transform="rotate(-6 100 80)" fill="#a9dfc2"/>
+      <rect width="200" height="160" rx="13" fill="url(#paper)"/>
+      <path d="M24 28h75" stroke="#175f4c" stroke-width="10" stroke-linecap="round"/>
+      <g stroke="#9abfb2" fill="none" stroke-linecap="round" stroke-width="5">
+        <path d="M23 52h149M23 65h86M23 122h148M23 135h103"/>
+      </g>
+      <rect x="15" y="78" width="169" height="29" rx="5" fill="#c6ed99"/>
+      <path d="M25 93h129" stroke="#24674f" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="179" cy="93" r="6" fill="#155b4d" stroke="#fff" stroke-width="3"/>
+      <path d="M187 93h23q17 0 17-17V61q0-16 16-16h15" stroke="#d0f6ad" stroke-width="3" fill="none"/>
+      <rect x="255" y="19" rx="12" width="84" height="52" fill="#c6ed99"/>
+      <text x="297" y="53" text-anchor="middle" font-family="Consolas,monospace" font-weight="bold" font-size="25" fill="#114738">[E1]</text>
+    </g>
+  </g>
+</svg>
