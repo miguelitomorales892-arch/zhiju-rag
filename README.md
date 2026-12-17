@@ -1,105 +1,138 @@
-![知据 · ZhiJu RAG｜技术文档与项目知识库](docs/assets/zhiju.svg)
+<div align="center">
 
-<p align="center">
-  <a href="https://github.com/miguelitomorales892-arch/zhiju-rag/archive/refs/heads/main.zip"><strong>下载 ZIP</strong></a>
-  &nbsp; · &nbsp; <a href="#快速开始">快速开始</a>
-  &nbsp; · &nbsp; <a href="docs/getting-started.pdf">指南 PDF</a>
-  &nbsp; · &nbsp; <a href="docs/architecture.md">系统架构</a>
-  &nbsp; · &nbsp; <a href="docs/rag.md">检索原理</a>
-  &nbsp; · &nbsp; <a href="docs/reliability.md">故障处理</a>
-  &nbsp; · &nbsp; <a href="docs/validation.md">实测结果</a>
-</p>
+![ZhiJu RAG · 跨库检索、多轮问答、原文回查](docs/assets/zhiju.svg)
 
-**知据（ZhiJu RAG）** 是一套可在本机部署的技术文档与项目知识库。用关键词或自然语言同时查多个项目，在对话里追问，再点开引用，核对回答依据的版本、段落和原文。
+# 知据
+
+**可在本机部署的技术文档与项目知识库**
+
+从多个项目的手册中找答案，点开引用，核对当时的文档版本和原文。
+
+[![Vue 3、TypeScript 6、Python 3.14、FastAPI 0.161、PostgreSQL 18、Qdrant 1.20、Redis 8、Celery 5](docs/assets/stack.svg)](docs/environment.md)
+
+[**下载源码 ZIP**](https://github.com/miguelitomorales892-arch/zhiju-rag/archive/refs/heads/main.zip)　·　[**快速开始**](#快速开始)　·　[**新手指南 PDF**](docs/getting-started.pdf)
+
+[演示](#界面演示) · [功能](#项目功能) · [架构](#系统架构) · [容错](#故障处理) · [实测](#实测结果) · [文档](#文档与源码)
+
+</div>
+
+## 界面演示
+
+**网关遇到 401 和 503，都能重试吗？**
+
+先问 401，手册要求[检查令牌，不自动重试](docs/examples/星桥网关运维手册.md?plain=1#L12)。再追问「那遇到 HTTP 503 呢？」点开回答中的 `[E1]`，右侧高亮的[手册第 9 行](docs/examples/星桥网关运维手册.md?plain=1#L9)写明，最多重试 **3 次**，每次等待 **5 秒**，首次请求另计。
+
+[![知据问答界面，左侧保留历史会话，中间连续提问，右侧定位到星桥网关手册第 9 行](docs/assets/qa.png)](docs/assets/qa.png)
+
+<details>
+<summary><strong>跨库检索截图 · 3 次和 2 次分别出自哪份手册？</strong></summary>
+
+一起选中「星桥网关」和「Nova SDK」。结果会标出库名、文档和行号，可以分别打开[网关手册](docs/examples/星桥网关运维手册.md?plain=1#L9)与 [SDK 说明](backend/evaluation/examples/smoke/corpus/nova.md?plain=1#L2)。SDK 只写了重试上限，不能照搬网关的 5 秒间隔。
+
+[![跨库资料检索，同时选中两个知识库，分别查看星桥网关与 Nova SDK 的重试规则](docs/assets/search.png)](docs/assets/search.png)
+
+</details>
+
+两张截图使用仓库里的公开示例和本地模拟接口。点击图片放大，或[在本机复现演示 →](docs/demo.md)
+
+## 快速开始
+
+准备一台 **x86-64** 电脑，安装支持 Linux 容器的 [Docker](https://docs.docker.com/compose/install/) 和 **Compose v2.20.2+**。[下载源码](https://github.com/miguelitomorales892-arch/zhiju-rag/archive/refs/heads/main.zip)并完整解压。首次构建需要联网，无需另装 Python 或 Node.js。
+
+| 系统 | 在源码根目录启动 |
+| --- | --- |
+| **Windows** | 启动 Docker Desktop，使用 Linux 容器，双击 **`启动知据.bat`** |
+| **Linux** | 启动 Docker Engine，执行 **`./start.sh`**。解压后没有执行权限时用 `bash start.sh` |
+
+1. **配置模型**　启动向导自动生成 `.env` 和存储凭据。按提示填入回答和向量服务的密钥。只想看界面，可在第一个密钥提示处按回车，稍后再[接入模型](docs/deployment.md#3-接入模型)。
+2. **登录本机**　按终端提示创建首位管理员。服务就绪后打开 [127.0.0.1:8080](http://127.0.0.1:8080/) 登录。下次使用同一个启动文件即可。
+3. **发布第一份手册**　在「文档管理」新建知识库，上传 [星桥网关运维手册](docs/examples/星桥网关运维手册.md)。进入「上传与审批」点「批准并入库」，发布后试问「HTTP 503 时最多重试几次？」
+
+> [!NOTE]
+> 账号、原件和索引保存在本机。入库、语义检索和问答会向配置的模型服务发送相关资料或问题，可能产生费用。建议先用公开示例体验。
+
+[图解安装与使用](docs/getting-started.pdf) · [手动部署](docs/deployment.md#手动部署) · [备份与恢复](docs/deployment.md#备份)
+
+## 项目功能
+
+| 使用场景 | 能做什么 |
+| --- | --- |
+| **找资料** | 用关键词查错误码和配置项，用语义检索查现象，或混合两路结果。可同时选多个知识库，按产品版本筛选。 |
+| **连续提问** | 默认多轮对话，逐段显示回答。切回历史会话时恢复检索范围，也可单独发起临时问答。 |
+| **核对出处** | 从回答跳到文档原文，检查库名、版本和行号。手册更新后，旧引用仍指向当时保留的版本。 |
+| **比较文档** | 指定资料做版本比较或范围摘要。选「深入检索」可查看分步查询和仍未查明的事项。 |
+| **管理知识库** | 上传 TXT、Markdown、PDF、DOCX 或 HTML。管理员可审批入库、复核 OCR、查看任务、知识库统计和操作审计。 |
+
+**共享范围**　新账号注册后即可阅读所有开放库的已发布资料。会话和个人记忆按账号隔离，普通成员上传的文件需管理员批准后才能发布。[团队使用前先了解访问范围](docs/deployment.md#让其他人访问)
+
+## 系统架构
+
+后台负责建索引，用户提问时只查**已发布的版本**。新手册构建成功后才切换版本，更新失败时旧手册仍可查。下图以混合检索为例。
+
+[![后台入库与在线问答通过已发布版本衔接。PostgreSQL 保存版本和正文，Qdrant 提供向量与全文检索。](docs/assets/pipeline.svg)](docs/architecture.md#单机部署拓扑)
+
+- **文档入库**　Celery Beat 定时派发任务，Redis 负责排队。worker 解析文件、切分原文、生成向量并构建索引。扫描件可启用 RapidOCR，识别后需复核。[发布与回退](docs/architecture.md#一份手册怎样发布)
+- **跨库检索**　服务先确定可读范围，再从 Qdrant 检索。混合模式用 RRF 合并 BM25 与向量排名，回 PostgreSQL 核对原文和位置后，可选用外部服务重排。[召回与排序](docs/rag.md#三种检索方式如何选)
+- **流式问答**　应用组织对话历史和证据，通过 LangChain 接入 DeepSeek。Vue 3 与 TypeScript 前端通过 Nginx 接收 SSE 事件，展示回答、引用和来源。[从回答回到原文](docs/rag.md#从流式输出回到原文)
+
+<details>
+<summary><strong>展开部署组件与代码入口</strong></summary>
+
+[Docker Compose](compose.yaml) 启动 7 个服务。模型服务单独配置，原件使用共享目录保存。
+
+| 服务 | 职责 | 实现 |
+| --- | --- | --- |
+| `web` | Nginx 托管 Vite 构建的前端，代理 API 和流式响应 | [Vue 入口](frontend/src/App.vue) · [代理配置](deploy/nginx.conf) |
+| `api` | FastAPI 校验会话和权限，提供检索、问答与管理接口 | [路由](backend/src/zhiju/api/routes/) · [模型网关](backend/src/zhiju/model_gateway/) |
+| `scheduler` · `redis` · `worker` | 定时调度、排队、异步解析、建索引与清理 | [后台任务](backend/src/zhiju/tasks/worker.py) · [文档解析](backend/src/zhiju/file_rag/format_parsers.py) |
+| `postgres` | 通过 SQLAlchemy 管理账号、会话、版本、审批与审计 | [数据模型](backend/src/zhiju/db/models.py) · [数据库迁移](backend/migrations/versions/) |
+| `qdrant` | 保存稠密向量与全文字段，限定检索范围 | [索引查询](backend/src/zhiju/file_rag/vector_store.py) · [排名融合](backend/src/zhiju/file_rag/fusion.py) |
+
+</details>
+
+## 故障处理
+
+模型服务不可用时，可以在「资料检索」选**关键词检索**并关闭重排，继续查已发布的原文。新文档入库仍需要向量服务。
+
+<details>
+<summary><strong>展开默认限流、熔断与降级策略</strong></summary>
+
+| 情况 | 系统行为 |
+| --- | --- |
+| 请求超额 | 每个 API 进程给问答和独立检索各 5 个并发名额，每类每账号 1 个。满额返回 HTTP 429。 |
+| 回答服务限流或异常 | 上游返回 429 时暂停该模型 15 秒。连续 3 次超时或服务异常时暂停 30 秒，冷却后由下一次实际调用试探恢复。 |
+| 重排超时 | 保留原检索顺序，提示已降级。 |
+| 证据不足 | 显示缺证、澄清或引用异常状态。引用可打开只说明编号有效，仍应核对原文是否支持结论。 |
+
+</details>
+
+[并发与限流](docs/reliability.md#并发与限流) · [回答模型熔断](docs/reliability.md#回答模型熔断) · [模型预算](docs/reliability.md#模型预算) · [入库排障](docs/reliability.md#入库卡住时怎么查)
+
+## 实测结果
+
+问答配置 v23.1 在**单库 1,000 份文档、5 个并发账号**下测试，采用 AI 辅助评阅。100 道独立新题中，**88 道答对，84 道完整通过**。下图每格代表一道题。
+
+[![独立新题中 84 道完整通过，4 道答对但引用不足，12 道未答对](docs/assets/evaluation.svg)](docs/validation.md#问答质量)
+
+- **引用支持率 98.25%**　独立新题中，399 条带引用的事实有 392 条得到原文支持。
+- **8 秒内收到首字的比例为 94.83%**　合并新题和回归组，计入上游失败，232 轮中有 220 轮在 8 秒内收到首字，低于 95% 目标。
+
+跨库界面已有交互测试，多库回答质量和负载尚未按同一规模测量。[查看样本、失败原因与 26 项能力清单 →](docs/validation.md)
+
+## 文档与源码
+
+- **使用与部署**　[使用手册](docs/README.md) · [项目演示](docs/demo.md) · [部署与恢复](docs/deployment.md) · [配置样例](.env.example)
+- **技术设计**　[系统架构](docs/architecture.md) · [检索与问答](docs/rag.md) · [故障处理](docs/reliability.md) · [能力与实测](docs/validation.md)
+- **本地开发**　[开发指南](docs/development.md) · [环境与依赖](docs/environment.md) · [前端](frontend/src/) · [后端](backend/README.md) · [部署文件](deploy/)
+- **评测复现**　[评测协议、公开样例与零费用演练](backend/evaluation/README.md)
 
 [![前端检查](https://github.com/miguelitomorales892-arch/zhiju-rag/actions/workflows/frontend-ci.yml/badge.svg?branch=main)](https://github.com/miguelitomorales892-arch/zhiju-rag/actions/workflows/frontend-ci.yml)
 [![后端检查](https://github.com/miguelitomorales892-arch/zhiju-rag/actions/workflows/backend-ci.yml/badge.svg?branch=main)](https://github.com/miguelitomorales892-arch/zhiju-rag/actions/workflows/backend-ci.yml)
 
-[![知据问答界面，左侧是历史对话，中间追问 HTTP 503 的处理方式，右侧高亮手册第 9 行](docs/assets/qa.png)](docs/assets/qa.png)
+知据（ZhiJu RAG）独立开发，模块职责划分参考了 [Langchain-Chatchat](https://github.com/chatchat-space/Langchain-Chatchat)。[参考版本与实现归属](docs/architecture.md#参考实现与归属)
 
-示例中，HTTP 401 和 503 的重试规则不同。点击第二条回答的 `[E1]`，就能核对[手册第 9 行](docs/examples/星桥网关运维手册.md?plain=1#L9)。也可以试试[两份手册、两个不同的重试上限](docs/demo.md)。
+<div align="center">
 
-## 快速开始
+[返回顶部 ↑](#知据)
 
-下载并完整解压[源码包](https://github.com/miguelitomorales892-arch/zhiju-rag/archive/refs/heads/main.zip)，在自己的电脑上运行。首次启动需要联网下载镜像和依赖，无需另装 Python 或 Node.js。
-
-- **Windows x64**　启动 Docker Desktop，使用 Linux 容器，双击项目根目录的 **`启动知据.bat`**。
-- **Linux x86-64**　准备 Docker Engine 和 Compose 插件，在项目根目录执行 **`./start.sh`**。无执行权限时用 `bash start.sh`。
-
-### 第一次使用
-
-1. **配置模型**　向导自动生成存储凭据。按提示填写回答和向量服务的密钥。想先看界面，可以在第一个密钥提示处按回车跳过，之后再[补齐配置](docs/deployment.md#3-接入模型)。
-2. **创建管理员**　按终端提示设置用户名和密码。服务启动后，在浏览器打开的[本机页面](http://127.0.0.1:8080/)登录。再次启动仍使用同一个启动文件。
-3. **试问第一份文档**　配置好模型后，在「文档管理」新建知识库，上传 [星桥网关运维手册](docs/examples/星桥网关运维手册.md)。在「上传与审批」点「批准并入库」，等发布后试问「HTTP 503 时最多重试几次？」
-
-> [!NOTE]
-> 账号、原件和索引保存在本机。入库、语义检索和问答会向配置的模型服务发送相关资料或问题，可能计费。请先用公开示例体验。
-
-## 从资料到答案
-
-| 想做什么 | 在知据里怎么做 |
-| --- | --- |
-| 查一条错误码或配置项 | 在「资料检索」选择关键词检索。只记得大意时可用语义检索或混合检索。 |
-| 同时查多个项目 | 展开「跨库检索与问答」，勾选相关知识库。结果和引用会标出资料来自哪个库。 |
-| 连续排查同一问题 | 在「知识问答」查看流式回答，沿用历史对话追问。只问一次时可切换到临时问答。 |
-| 查证多个条件 | 选「深入检索」查看分步查询和未查明事项，或指定文档做版本比较和范围摘要。 |
-| 核对某一版手册 | 按版本筛选文档，点击引用查看原文。文档更新后，历史引用仍指向当时保留的版本。 |
-| 维护项目资料 | 上传 TXT、Markdown、PDF、DOCX 或 HTML。管理员可审批入库、复核 OCR、查看任务进度和操作审计。 |
-
-文档在开放库中共享，**会话和个人记忆按账号隔离**。注册后即可阅读所有开放库的已发布内容，普通成员上传文件仍需管理员批准。请在[确定访问范围](docs/deployment.md#让其他人访问)后再让他人接入。
-
-## 架构与技术栈
-
-知据把建索引放到后台，把检索和生成留在用户请求里。两条路径通过**已发布的文档版本**衔接，更新失败时仍能查询上一次成功发布的资料。
-
-```mermaid
-flowchart LR
-    A["上传与审批"] --> B["解析与建索引"]
-    B --> C[("已发布的文档版本")]
-    D["选库与提问"] --> E["检索与重排"]
-    C --> E
-    E --> F["流式回答与引用"]
-```
-
-| 组件 | 负责什么 | 设计与实现 |
-| --- | --- | --- |
-| Vue 3 · TypeScript · Vite · Nginx | 多库选择、历史会话、SSE 流式交互与来源面板 | [前端入口](frontend/src/App.vue) · [代理配置](deploy/nginx.conf) |
-| FastAPI · PostgreSQL · SQLAlchemy | 会话校验、文档版本、审批与审计，控制哪些证据可见 | [系统拓扑与数据模型](docs/architecture.md) |
-| Celery · Redis · RapidOCR | 定时派发后台任务，处理文件、可选 OCR、索引构建和清理 | [入库和更新](docs/architecture.md#一份手册怎样发布) |
-| Qdrant · BM25 · RRF | 支持语义、关键词和混合检索，两路按排名融合，可选外部重排 | [召回与排序](docs/rag.md#三种检索方式如何选) |
-| LangChain · DeepSeek · 独立嵌入服务 | 生成回答、组织多轮上下文和受限的多步检索 | [问答与证据](docs/rag.md) · [配置模型](docs/deployment.md#3-接入模型) |
-
-## 故障时怎么处理
-
-| 遇到的问题 | 默认行为 |
-| --- | --- |
-| 请求太多 | 问答和独立检索各有 5 个并发名额，每类每账号 1 个，均按 API 进程计。超出时返回 HTTP 429。 |
-| 回答服务限流或故障 | 上游返回 429 时暂停该模型 15 秒，连续 3 次超时或服务不可用时暂停 30 秒。冷却后由下一次实际调用试探恢复。 |
-| 重排超时 | 保留原检索顺序，向用户提示降级。向量服务失败时，可主动切换到关键词检索并关闭重排，继续查已发布的原文。 |
-| 答案缺少证据 | 显示缺证、澄清或引用异常状态。引用可点击仅说明编号有效，仍需对照原文判断结论。 |
-
-详细策略见[并发与限流](docs/reliability.md#并发与限流)、[熔断与降级](docs/reliability.md#回答模型熔断)、[预算与超时](docs/reliability.md#模型预算)和[入库排障](docs/reliability.md#入库卡住时怎么查)。
-
-## 实测结果与限制
-
-固定问答配置 v23.1 在**单库 1,000 份文档、5 个并发账号**下测量。独立新题与开发回归题分开统计，采用 AI 辅助评阅。
-
-| 独立新题答对 | 含引用完整通过 | 引用支持率 | 全部请求中 8 秒内收到首字 |
-| ---: | ---: | ---: | ---: |
-| 88 / 100 | 84 / 100 | 392 / 399（98.25%） | 220 / 232（94.83%） |
-
-最后一项合并两组正式请求，计入上游失败，低于 95% 目标。跨库界面已有交互测试，多库回答质量和负载尚未按同一规模测量。[查看样本、分母、失败原因与 26 项能力清单](docs/validation.md)。
-
-## 文档与源码
-
-| 入口 | 内容 |
-| --- | --- |
-| [使用手册](docs/README.md) · [图解指南](docs/getting-started.pdf) · [项目演示](docs/demo.md) | 账号、跨库检索、追问、引用与文档管理 |
-| [系统架构](docs/architecture.md) · [问答设计](docs/rag.md) | 七个服务的分工、索引发布、记忆与证据处理 |
-| [故障处理](docs/reliability.md) · [能力与实测](docs/validation.md) | 限流、熔断、费用预算、恢复样本与未达项 |
-| [部署与恢复](docs/deployment.md) · [配置样例](.env.example) | 手动部署、模型接入、备份、升级与恢复 |
-| [本地开发](docs/development.md) · [环境与依赖](docs/environment.md) | 前后端热重载、依赖清单和测试命令 |
-| [前端](frontend/src/) · [后端](backend/README.md) · [部署文件](deploy/) | Vue 与 TypeScript 页面、FastAPI 接口、后台任务和 Docker 镜像 |
-| [检索与问答评测](backend/evaluation/README.md) | 评测协议、公开示例与零费用演练 |
-
-知据独立开发，模块职责划分参考了 [Langchain-Chatchat](https://github.com/chatchat-space/Langchain-Chatchat)。[参考版本与实现归属](docs/architecture.md#参考实现与归属)
+</div>

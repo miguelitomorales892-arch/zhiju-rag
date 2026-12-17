@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="164" viewBox="0 0 1000 164" role="img" aria-labelledby="title desc" font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+  <title id="title">单库独立新题的 100 道题中，88 道答对</title>
+  <desc id="desc">每格代表一道题。84 道题完整通过，4 道题答对但引用不足，12 道题未答对。</desc>
+  <defs>
+    <pattern id="marks" width="9" height="32" patternUnits="userSpaceOnUse">
+      <rect width="7" height="32" rx="2" fill="white"/>
+    </pattern>
+    <mask id="cells"><rect width="900" height="32" fill="url(#marks)"/></mask>
+  </defs>
+  <rect x="1" y="1" width="998" height="162" rx="22" fill="#f5f9f8" stroke="#c9dfd9" stroke-width="2"/>
+  <g font-size="27" font-weight="600" fill="#173443">
+    <text x="50" y="70"><tspan fill="#08735e" font-size="48" font-weight="bold">84</tspan><tspan dx="14" dy="-4">完整通过</tspan></text>
+    <text x="369" y="70"><tspan fill="#9b5805" font-size="48" font-weight="bold">4</tspan><tspan dx="14" dy="-4">答对但引用不足</tspan></text>
+    <text x="760" y="70"><tspan fill="#5b687e" font-size="48" font-weight="bold">12</tspan><tspan dx="14" dy="-4">未答对</tspan></text>
+  </g>
+  <path d="M305 32v42M696 32v42" stroke="#c9dfd9" stroke-width="2"/>
+  <!-- Each nine-unit interval represents one question. -->
+  <g transform="translate(51 98)" mask="url(#cells)">
+    <rect width="756" height="32" fill="#0c896f"/>
+    <rect x="756" width="36" height="32" fill="#e49a2d"/>
+    <rect x="792" width="108" height="32" fill="#6f7d92"/>
+  </g>
+</svg>
