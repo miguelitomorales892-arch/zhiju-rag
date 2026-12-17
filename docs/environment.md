@@ -34,7 +34,7 @@
 | 队列服务 | Redis 8.10.2-trixie（服务端） | deploy/images.env，含 sha256 摘要 | S-03 与 Celery 联调；与 Python redis 包分别管理 |
 | 向量与全文检索服务 | Qdrant v1.20.0 | deploy/images.env，含 sha256 摘要 | S-04 向量、S-06 BM25；S-01 可先做隔离探测 |
 | 应用构建基础镜像 | Python 3.14.9-slim-bookworm；Node 24.22.1-bookworm-slim | deploy/images.env，含 sha256 摘要 | worker / 应用容器构建时使用 |
-| Web 交付与代理 | Nginx 1.30.6-trixie；部署域名及 HTTPS 证书待部署方案确定 | deploy/images.env；后续 deploy/ 真实配置 | S-16；本地开发先用 Vite 代理 |
+| Web 交付与代理 | Nginx 1.30.6-trixie，默认回环地址 | deploy/images.env、deploy/nginx.conf | 单机容器同源转发与 SSE，前端开发使用 Vite 代理 |
 | 回答模型服务 | DeepSeek 官方 API，当前开发基线使用 deepseek-flash | 第 6 节配置契约；真实凭据在不提交的根 .env 或部署环境 | S-05 已验证公开文本生成、流式及问答样例；不预填密钥 |
 | Embedding / Reranker | 当前千问 qwen3.7-text-embedding-flash / 1024维；Reranker 尚待选择 | 第 6 节；模型空间、维度和切分版本随代次保存 | S-04 向量化已验证，S-07 再接重排 |
 | OCR 资源与系统依赖 | Docling / RapidOCR 模型修订、哈希、缓存；解析库所需 Linux 动态库待目标镜像导入验证 | 后续文档 worker Dockerfile 与模型资源配置 | S-09/12 逐项确定；当前没有下载模型或安装系统库 |
@@ -52,7 +52,7 @@
 | [.node-version](../frontend/.node-version)、[pnpm-workspace.yaml](../frontend/pnpm-workspace.yaml) | Node 目标版本、依赖解析约束；当前仅一个前端包 | 不自动建立 Node 环境 |
 | [根 environment.yml](../environment.yml) | Conda 的 Python 解释器与 pip；从 app/ 根目录创建环境 | 不安装前端或 Python 业务包 |
 | [后端依赖说明](../backend/README.md) | Python 声明、五种平台/进程清单和 Conda 解释器 | Vue、Node、数据库服务端 |
-| [images.env](../deploy/images.env) | 六个镜像的版本和不可变摘要 | 根 compose.yaml 已消费 PostgreSQL 镜像；其余服务尚未接入 |
+| [images.env](../deploy/images.env) | 六个镜像的版本和不可变摘要 | 根 compose.yaml 用于数据服务以及 API、worker 与 Web 构建 |
 | [根 .env.example](../.env.example) / 本机根 .env | 全项目开发配置入口；密码、模型地址/ID 等由用户填写 | 已读取 API、开发代理及 PostgreSQL 配置；其余按功能接入 |
 | [根 requirements.txt](../requirements.txt) 及同级分组入口 | 完整 Python 锁文件直接保存在 app/ 根目录，按用途选择一份安装 | 不安装前端包、数据库服务或模型权重 |
 | 本说明 | 全项目总表、准备顺序、启用时机、待确认配置和验收 | 不保存真实凭据 |
@@ -148,9 +148,9 @@ Celery 使用同一后端 Python 包，不另建独立业务项目。文档清�
 | Node 构建镜像 | 24.22.1-bookworm-slim | 前端容器构建时使用，与本地目标版本一致 |
 | Nginx | 1.30.6-trixie（stable 分支） | S-16 静态页面、同源 API 与 SSE 代理；本地先使用 Vite 开发代理 |
 
-当前 PostgreSQL、Redis 与 Linux Celery 已完成文本上传链路联调，Qdrant 已验证基础向量操作与重启持久化；中文 BM25、术语分词和业务索引一致性仍须随检索实现验收。Nginx stable 与 mainline 是不同发行分支，这里明确采用 stable 的新补丁。
+使用 Compose 的 `app` 配置组可启动 PostgreSQL、Redis、Qdrant、worker、scheduler、API 和 Web。Nginx 提供前端构建产物，代理同源请求并关闭 SSE 缓冲。详见[单机部署与恢复](deployment.md)。
 
-根 compose.yaml 已从 images.env 读取 PostgreSQL 引用，启动方式见[根 README](../README.md#本机-postgresql)。后续服务也从 images.env 读取对应引用，不能另抄一套浮动版本。修改镜像标签时同时重新获取摘要和核对平台，旧摘要不会自动跟随标签更新。
+根 compose.yaml 从 images.env 读取基础镜像引用。修改镜像标签时同时重新获取摘要和核对平台，旧摘要不会自动跟随标签更新。
 
 配套服务运行配置在对应阶段实现，必须落实：
 

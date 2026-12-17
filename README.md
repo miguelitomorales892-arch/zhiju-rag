@@ -2,6 +2,16 @@
 
 面向技术文档与项目知识的 RAG 应用，采用 Vue 3、FastAPI 和 LangChain。
 
+## 启动整套服务
+
+首次安装请先按[单机部署与恢复](docs/deployment.md)准备配置、构建镜像、迁移数据库并创建首个管理员。已有镜像和已初始化数据的用户，从仓库根目录启动 Docker Compose 即可。
+
+```powershell
+docker compose --env-file deploy/images.env --env-file .env --profile app up -d --wait
+```
+
+浏览器打开 [知据](http://127.0.0.1:8080/)。默认只在本机提供服务。Nginx 托管页面并转发同源 `/api/` 请求，无需另开前后端开发服务器。管理员在「文档管理」建库、审批文件，解析完成后选择建立索引。索引发布后即可检索、提问和查看引用。
+
 ## 当前交付范围
 
 登录后默认进入「知识问答」。在桌面左侧或手机顶部选择知识库，切换以下三个页面时保留当前知识库、问题草稿和检索结果。
@@ -21,6 +31,8 @@
 首批账号与公共知识库 ORM 定义在 [db/models.py](backend/src/zhiju/db/models.py)，连接管理在 [db/session.py](backend/src/zhiju/db/session.py)。Alembic 迁移需手动执行，命令及验证边界见[后端说明](backend/README.md#数据库迁移)。应用启动不会自动建表。迁移完成后可在本地终端[初始化第一个管理员](backend/README.md#初始化第一个管理员)，登录与权限接口见后端说明。
 
 ## 本地运行
+
+以下为需要热重载时的开发模式。整套容器已经启动时可跳过本节。
 
 后端使用已准备好的 Python 环境，从 `backend/src` 执行：
 

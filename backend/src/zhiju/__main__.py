@@ -17,6 +17,9 @@ def main() -> None:
         required=True,
         help=".env 配置文件的路径",
     )
+    parser.add_argument(
+        "--no-reload", action="store_true", help="容器运行时关闭开发环境的热重载"
+    )
     args = parser.parse_args()
 
     env_file = args.env_file.resolve()
@@ -36,7 +39,9 @@ def main() -> None:
         factory=True,
         host=settings.api_host,
         port=settings.api_port,
-        reload=settings.app_env == "development",
+        reload=settings.app_env == "development" and not args.no_reload,
+        # RequestTrace 已按路由模板记录访问，不再由 Uvicorn 重复输出原始 URL。
+        access_log=False,
     )
 
 
