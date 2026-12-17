@@ -13,6 +13,7 @@ import { emptyRange, statusLabels, type Conversation, type SavedScope } from '..
 import { clickedCitation, renderAnswer } from '../api/markdown'
 const props = defineProps<{
   client: ApiClient
+  sidebar?: HTMLElement | null
   knowledgeBase: string
   libraryName: string
   invalidation: number
@@ -20,9 +21,11 @@ const props = defineProps<{
   searchOptions?: SearchOptions
 }>()
 const emit = defineEmits<{ source: [citation: Citation]; clear: []; filters: []; manage: [] }>()
-const showConversations = ref(false)
+// 空白新对话和临时问答都没有 ID，只有前者会在首次发送时创建会话。
+const temporary = ref(false)
 const showMemories = ref(false)
-const conversationId = ref('')
+const conversation = ref<Conversation>()
+const conversationId = computed(() => conversation.value?.id ?? '')
 const range = ref(emptyRange())
 const rangeReady = ref(true)
 const selectedGenerations = ref<string[]>([])
@@ -64,6 +67,7 @@ const firstTextMs = ref<number>()
 const execution = ref<Record<string, unknown> | null>(null)
 let active: AbortController | undefined
 const stages: Record<string, string> = {
+  creating: '正在创建对话',
   resolving: '正在整理会话上下文',
   retrieving: '正在查找证据',
   deep_search: '正在深入检索',
@@ -123,11 +127,15 @@ const labels: Record<string, string> = {
 function choose(item?: Conversation): void {
   clearTurn()
   scopeNotice.value = ''
-  conversationId.value = item?.id ?? ''
+  temporary.value = false
+  conversation.value = item
   const scope = item?.scope
   restoring = true
   range.value = emptyRange()
-  void nextTick().then(() => { restoring = false })
+  void nextTick().then(() => {
+    restoring = false
+    if (!item) focusQuestion()
+  })
   if (!scope?.knowledge_base_ids?.length) return
   const restored = props.restoreScope ? props.restoreScope(scope) : scope.knowledge_base_ids[0] === props.knowledgeBase
   if (!restored) {
@@ -141,9 +149,23 @@ function choose(item?: Conversation): void {
   }
   scopeNotice.value = '已恢复该会话上次使用的范围。'
 }
-function toggleConversations(): void {
-  showConversations.value = !showConversations.value
-  if (!showConversations.value && conversationId.value) choose()
+function toggleTemporary(): void {
+  // 切换模式保留尚未发送的输入，不带入上一轮的回答和会话 ID。
+  if (question.value === submitted.value) question.value = ''
+  reset()
+  scopeNotice.value = ''
+  conversation.value = undefined
+  temporary.value = !temporary.value
+  focusQuestion()
+}
+async function createConversation(text: string, signal: AbortSignal): Promise<Conversation> {
+  const line = text.replace(/[\s\x00-\x1f\x7f]+/gu, ' ').trim()
+  const title = Array.from(line).slice(0, 32).join('') || '新对话'
+  const item = await props.client.json<Conversation>('/conversations', {
+    method: 'POST', body: JSON.stringify({ title }), signal,
+  })
+  if (!item.id) throw new Error('创建对话失败，请重新发送。')
+  return item
 }
 function stop(): void {
   active?.abort()
@@ -184,6 +206,13 @@ async function submit(): Promise<void> {
   submittedOptions.value = range.value.task === 'qa' ? props.searchOptions : undefined
   requestId.value = ''
   try {
+    if (!temporary.value && !conversationId.value) {
+      state.value = 'creating'
+      const item = await createConversation(submitted.value, controller.signal)
+      if (active !== controller || controller.signal.aborted) return
+      conversation.value = item
+      state.value = 'retrieving'
+    }
     for await (const event of ask(
       props.client,
       submitted.value,
@@ -239,7 +268,6 @@ async function submit(): Promise<void> {
         state.value = 'done'
         // 普通问答成功后留空给下一个问题。需要补充条件、失败或停止时仍可直接改写。
         if (conversationId.value || resultStatus.value === 'answered') question.value = ''
-        if (conversationId.value) refreshHistory()
       }
       // 只记录浏览器收到正文的时刻，状态和证据不算。整段返回时正文可能仅在 done 中。
       if (firstTextMs.value === undefined && answer.value.trim())
@@ -260,7 +288,7 @@ async function submit(): Promise<void> {
     }
   } catch (cause) {
     if (active === controller && !controller.signal.aborted) {
-      if (cause instanceof ApiError && [401, 403, 404].includes(cause.status)) clearTurn()
+      if (state.value !== 'creating' && cause instanceof ApiError && [401, 403, 404].includes(cause.status)) clearTurn()
       state.value = 'error'
       error.value = errorMessage(cause)
       deepProgress.value = null
@@ -290,7 +318,7 @@ watch(() => props.searchOptions, (_, previous) => {
 })
 watch(range, () => {
   // 临时问答切换任务后可用同一个问题重查，不覆盖已输入的新问题。
-  if (!conversationId.value && !question.value) question.value = submitted.value
+  if (temporary.value && !question.value) question.value = submitted.value
   reset()
   if (!restoring) scopeNotice.value = ''
 })
@@ -315,9 +343,9 @@ onBeforeUnmount(() => active?.abort())
         <p v-if="libraryName" class="muted">当前范围：<strong>{{ libraryName }}</strong></p>
       </div>
       <div class="chat-tools">
-        <button :aria-expanded="showConversations" @click="toggleConversations">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2"/></svg>
-          {{ showConversations ? '收起并返回单轮' : '我的会话' }}
+        <button class="temporary-toggle" :aria-pressed="temporary" :disabled="busy" @click="toggleTemporary">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-dasharray="3 4" d="M21 11a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1.5-5A9 9 0 1 1 21 11Z"/><path d="M12 7v5l3 1.5"/></svg>
+          {{ temporary ? '退出临时问答' : '临时问答' }}
         </button>
         <button :aria-expanded="showMemories" @click="showMemories = !showMemories">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4-7 4Z"/></svg>
@@ -326,8 +354,9 @@ onBeforeUnmount(() => active?.abort())
       </div>
     </div>
     <MemoryPanel v-if="showMemories" :client="client"/>
-    <ConversationPanel v-if="showConversations" :client="client" :id="conversationId" :live-turn="liveTurn"
-      :revision="historyRevision" @select="choose" @source="emit('source', $event)" @unavailable="clearTurn"/>
+    <ConversationPanel :client="client" :sidebar="sidebar" :selected="conversation" :live-turn="liveTurn"
+      :completed="state === 'done'" :revision="historyRevision"
+      @select="choose" @source="emit('source', $event)" @unavailable="clearTurn"/>
     <p v-if="!knowledgeBase" class="notice">
       请先选择知识库。
       <button class="text-button" @click="emit('manage')">打开文档管理</button>
@@ -366,7 +395,7 @@ onBeforeUnmount(() => active?.abort())
       </div>
       <p v-if="!busy" class="fine-print" role="status">
         {{ labels[state === 'done' && resultStatus === 'search_incomplete' ? resultStatus : state] }} · 用时 {{ (elapsed / 1000).toFixed(1) }} 秒
-        <button v-if="!conversationId && !question && state === 'done'" class="text-button edit-question"
+        <button v-if="temporary && !question && state === 'done'" class="text-button edit-question"
           type="button" @click="question = submitted; focusQuestion()">修改原问题</button>
       </p>
     </div>
@@ -396,7 +425,7 @@ onBeforeUnmount(() => active?.abort())
         required
       ></textarea>
       <div class="composer-footer">
-        <span class="fine-print">{{ range.task !== 'qa' ? '按所选文档版本核对内容' : conversationId ? '连续对话' : '临时问答' }}</span>
+        <span class="fine-print">{{ temporary ? '临时问答' : '连续对话' }}</span>
         <span v-if="!busy" class="shortcut">Ctrl / ⌘ + Enter</span>
         <button v-if="busy" type="button" class="secondary" @click="stop">
           停止生成</button
@@ -411,8 +440,8 @@ onBeforeUnmount(() => active?.abort())
       </div>
     </form>
     <p class="chat-privacy">
-      <span>{{ conversationId ? '已选择持久会话，问答会保存到当前会话。' : '临时单轮问答。新建或选择会话后可保存记录并追问。' }}</span>
-      <span v-if="range.task === 'qa'">{{ conversationId ? '问题、相关记忆和资料会发送到 DeepSeek。' : '问题和相关资料会发送到 DeepSeek。' }}</span>
+      <span>{{ temporary ? '仅本次提问，不保存到历史对话。' : '对话自动保存，可随时追问。' }}</span>
+      <span v-if="range.task === 'qa'">{{ temporary ? '问题和相关资料会发送到 DeepSeek。' : '问题、相关记忆和资料会发送到 DeepSeek。' }}</span>
     </p>
     <div v-if="knowledgeBase && !submitted && !conversationId && !question && range.task === 'qa'" class="example-questions">
       <h2>试试这样问</h2>

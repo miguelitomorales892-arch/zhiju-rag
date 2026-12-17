@@ -11,6 +11,13 @@ const chatProps = {
   client: new ApiClient('test', () => undefined), knowledgeBase: 'kb',
   libraryName: '技术库', invalidation: 0,
 }
+
+async function mountTemporaryChat() {
+  const wrapper = mount(ChatPanel, { props: chatProps, global: { stubs: { ConversationPanel: true } } })
+  await wrapper.get('.temporary-toggle').trigger('click')
+  return wrapper
+}
+
 const evidence = {
   id: 'E1',
   document_id: 'doc',
@@ -32,7 +39,7 @@ it('默认筛选不显示范围变更，输入法选词和普通换行不发送�
     answer: '没有相关证据', citation_ids: [], status: 'insufficient_evidence',
   })))
   vi.stubGlobal('fetch', fetch)
-  const wrapper = mount(ChatPanel, { props: chatProps })
+  const wrapper = await mountTemporaryChat()
   await wrapper.setProps({ searchOptions: { unknown_version: false, document_types: [] } })
   expect(wrapper.text()).not.toContain('筛选条件已变更')
   await wrapper.setProps({ searchOptions: { project_tag: '新项目' } })
@@ -55,7 +62,7 @@ it('按实际阶段和等待时间更新进度，完成前可见正文，完成�
   vi.stubGlobal('fetch', vi.fn(async () => new Response(new ReadableStream({
     start(controller) { stream = controller },
   }))))
-  const wrapper = mount(ChatPanel, { props: chatProps })
+  const wrapper = await mountTemporaryChat()
   await wrapper.get('#question').setValue('重试时间？')
   await wrapper.get('.question-form').trigger('submit')
   await vi.advanceTimersByTimeAsync(2000)
@@ -113,7 +120,6 @@ it('持久会话限流、流内失败或停止均保留可编辑问题，仅手�
     .mockResolvedValueOnce(new Response(event('done', { status: 'answered', answer: '成功', citation_ids: [] })))
   vi.stubGlobal('fetch', fetchMock)
   const wrapper = mount(ChatPanel, { props: chatProps, global: { stubs: { ConversationPanel: true } } })
-  await wrapper.get('.chat-tools button').trigger('click')
   wrapper.getComponent({ name: 'ConversationPanel' }).vm.$emit('select', { id: 'c1' })
   await flushPromises()
   const input = wrapper.get<HTMLTextAreaElement>('#question')
@@ -146,7 +152,7 @@ it('来源失效清空问题和不完整回答，切换知识库也会清除重�
       event('error', { code: 'source_unavailable', clear_evidence: true, message: '来源不可用' }),
     ))
     .mockResolvedValueOnce(new Response(null, { status: 429 })))
-  const wrapper = mount(ChatPanel, { props: chatProps })
+  const wrapper = await mountTemporaryChat()
   const input = wrapper.get<HTMLTextAreaElement>('#question')
   await input.setValue('原问题')
   await wrapper.get('form').trigger('submit')
@@ -169,11 +175,8 @@ it('问答发送重排选项并展示降级状态', async () => {
     event('done', { status: 'answered', answer: '重试5秒[E1]', citation_ids: ['E1'] }),
   ))
   vi.stubGlobal('fetch', fetchMock)
-  const wrapper = mount(ChatPanel, { props: {
-    client: new ApiClient('test', () => undefined), knowledgeBase: 'kb',
-    libraryName: '技术库', invalidation: 0,
-    searchOptions: { rerank: true, expand_context: true },
-  } })
+  const wrapper = await mountTemporaryChat()
+  await wrapper.setProps({ searchOptions: { rerank: true, expand_context: true } })
   await wrapper.get('textarea').setValue('问题')
   await wrapper.get('form').trigger('submit')
   await flushPromises()
@@ -198,14 +201,7 @@ it('有效引用可打开对应原文，未知引用不是按钮', async () => {
         ),
       ),
   )
-  const wrapper = mount(ChatPanel, {
-    props: {
-      client: new ApiClient('test-token', () => undefined),
-      knowledgeBase: 'kb',
-      libraryName: '技术库',
-      invalidation: 0,
-    },
-  })
+  const wrapper = await mountTemporaryChat()
   await wrapper.get('textarea').setValue('间隔？')
   await wrapper.get('form').trigger('submit')
   await flushPromises()
@@ -234,14 +230,7 @@ it('停止生成会中止请求，保留部分回答并标记未完成', async (
       )
     }),
   )
-  const wrapper = mount(ChatPanel, {
-    props: {
-      client: new ApiClient('test-token', () => undefined),
-      knowledgeBase: 'kb',
-      libraryName: '技术库',
-      invalidation: 0,
-    },
-  })
+  const wrapper = await mountTemporaryChat()
   await wrapper.get('textarea').setValue('问题')
   await wrapper.get('form').trigger('submit')
   await flushPromises()

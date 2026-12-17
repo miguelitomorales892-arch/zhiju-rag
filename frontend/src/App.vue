@@ -18,6 +18,7 @@ const account = ref<Account | null>(null)
 const knowledgePanel = ref<InstanceType<typeof KnowledgePanel> | null>(null)
 const retrievalPanel = ref<InstanceType<typeof RetrievalPanel> | null>(null)
 const chatPanel = ref<InstanceType<typeof ChatPanel> | null>(null)
+const chatSidebar = ref<HTMLElement | null>(null)
 type Workspace = 'chat' | 'search' | 'documents' | 'admin'
 const view = ref<Workspace>('chat')
 const management = computed(() => view.value === 'admin')
@@ -188,7 +189,9 @@ onBeforeUnmount(() => healthRequest?.abort())
             @preview="openSource"
             @select="selectLibrary"
             @changed="invalidate"
-          />
+          >
+            <div v-show="view === 'chat'" ref="chatSidebar" class="chat-sidebar" />
+          </KnowledgePanel>
           <div v-show="view !== 'documents'" class="work-panels">
             <RetrievalPanel
               v-show="view === 'search'"
@@ -206,6 +209,7 @@ onBeforeUnmount(() => healthRequest?.abort())
             <ChatPanel
               v-show="view === 'chat'"
               ref="chatPanel"
+              :sidebar="chatSidebar"
               :restore-scope="restoreScope"
               :search-options="searchOptions"
               :client="client"

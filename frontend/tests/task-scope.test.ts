@@ -19,7 +19,8 @@ it('版本组跨目录分页完整选择，比较和摘要均发送明确的代�
     requests.push(JSON.parse(String(init.body)))
     return new Response('event: done\ndata: {"status":"needs_clarification","answer":"请缩小范围","citation_ids":[]}\n\n')
   }))
-  const wrapper = mount(ChatPanel, { props })
+  const wrapper = mount(ChatPanel, { props, global: { stubs: { ConversationPanel: true } } })
+  await wrapper.get('.temporary-toggle').trigger('click')
   const task = wrapper.get('[aria-label="任务类型"]')
   await task.setValue('compare'); await flushPromises()
   await wrapper.get('textarea').setValue('比较重试步骤')
@@ -50,7 +51,7 @@ it('切换知识库时取消旧目录请求并清空旧范围', async () => {
     }
     return Response.json([source('B文档')])
   }))
-  const wrapper = mount(ChatPanel, { props })
+  const wrapper = mount(ChatPanel, { props, global: { stubs: { ConversationPanel: true } } })
   await wrapper.get('[aria-label="任务类型"]').setValue('summary')
   await flushPromises()
   await wrapper.setProps({ knowledgeBase: 'B', libraryName: 'B' })
@@ -69,6 +70,7 @@ it('注销后旧账号的记忆响应到达时不会出现在新账号界面', a
   let finish: (res: Response) => void = () => {}
   let abandoned: AbortSignal | undefined
   vi.stubGlobal('fetch', vi.fn(async (url: string, init: RequestInit) => {
+    if (url.endsWith('/conversations')) return Response.json([])
     if (url.endsWith('/memories')) {
       if (new Headers(init.headers).get('Authorization') === 'Bearer alice') {
         abandoned = init.signal as AbortSignal
@@ -116,17 +118,15 @@ it('恢复会话同步侧栏、检索筛选和文档版本，原库不可访问�
   const wrapper = mount(App, { global: { stubs: { LoginPanel: true, SourcePanel: true } } })
   wrapper.getComponent(LoginPanel).vm.$emit('login', 'alice', { id: 'a', username: 'a', is_admin: false })
   await flushPromises()
-  await wrapper.findAll('button').find(b => b.text() === '我的会话')!.trigger('click')
-  await flushPromises()
-  const list = wrapper.get('[aria-label="选择会话"]')
-  await list.setValue('scopeChat'); await flushPromises()
+  const conversation = (title: string) => wrapper.findAll('.knowledge-panel button').find(b => b.text() === title)!
+  await conversation('版本摘要').trigger('click'); await flushPromises()
   expect((wrapper.get('#knowledge-scope').element as HTMLSelectElement).value).toBe('B')
   expect((wrapper.get('[aria-label="产品版本筛选"]').element as HTMLInputElement).value).toBe('v1')
   expect(wrapper.text()).toContain('已选 1 项')
   await wrapper.get('#question').setValue('请总结')
   await wrapper.get('.question-form').trigger('submit'); await flushPromises()
   expect(post).toHaveBeenCalledWith({ question: '请总结', knowledge_base_ids: ['B'], conversation_id: 'scopeChat', task: 'summary', generation_ids: ['target'] })
-  await list.setValue('archived'); await flushPromises()
+  await conversation('已归档库').trigger('click'); await flushPromises()
   expect(wrapper.text()).toContain('原知识库范围已不可用')
   expect(wrapper.get('#question').attributes('disabled')).toBeDefined()
   wrapper.unmount()

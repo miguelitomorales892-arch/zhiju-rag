@@ -340,6 +340,7 @@ onBeforeUnmount(() => {
       </option>
     </select>
     <p v-if="!managing && error" class="error" role="alert">{{ error }}</p>
+    <slot />
     <div v-if="!managing" class="published">
       <div class="scope-heading">
         <h3>已发布文档 <span>{{ published.length }}</span></h3>

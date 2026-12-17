@@ -26,27 +26,100 @@ const history = { id: 't1', question: '原问题', retrieval_question: '旧版�
   answer: '曾经的回答[E1]', citations: [cite] }
 const created = { id: 'c2', title: '新会话', scope: {} }
 
-it('会话创建、改名、删除与临时模式通过同一入口操作', async () => {
+it('默认首发才创建对话，追问复用 ID，切换临时问答后独立发送', async () => {
+  const posts: object[] = []
+  const turns: typeof history[] = []
+  const item = { ...created, title: '服务 超时' }
+  vi.stubGlobal('fetch', vi.fn(async (url: string, init: RequestInit) => {
+    if (url.endsWith('/conversations') && !init.method) return json([saved])
+    if (url.includes('/c2?')) return json({ ...item, turns })
+    const body = JSON.parse(String(init.body))
+    posts.push(body)
+    if (url.endsWith('/conversations')) return json(item)
+    const id = 't' + (turns.length + 1)
+    if (body.conversation_id) turns.push({ ...history, id, question: body.question })
+    return new Response(frame('status', { stage: 'resolving', turn_id: id })
+      + frame('done', { status: 'answered', answer: '回答', citation_ids: [] }))
+  }))
+  const wrapper = mount(ChatPanel, { props })
+  await flushPromises()
+  const input = wrapper.get<HTMLTextAreaElement>('#question')
+  const send = async (question: string) => {
+    await input.setValue(question)
+    await wrapper.get('.question-form').trigger('submit')
+    await flushPromises()
+  }
+  expect(wrapper.get('.temporary-toggle').attributes('aria-pressed')).toBe('false')
+  expect(posts).toHaveLength(0)
+  await send('服务\n超时')
+  expect(wrapper.get('.history-title[aria-current="true"]').text()).toBe(item.title)
+  expect(wrapper.findAll('.question-bubble')).toHaveLength(1)
+  await send('该如何排查？')
+  expect(wrapper.findAll('.question-bubble')).toHaveLength(2)
+  await input.setValue('另一个问题')
+  await click(wrapper, '临时问答')
+  expect(wrapper.find('.question-bubble').exists()).toBe(false)
+  expect(input.element.value).toBe('另一个问题')
+  await wrapper.get('.question-form').trigger('submit')
+  await flushPromises()
+  await click(wrapper, '新对话')
+  await click(wrapper, '新对话')
+  expect(wrapper.text()).toContain('连续对话')
+  expect(posts).toEqual([
+    { title: '服务 超时' },
+    { question: '服务\n超时', knowledge_base_ids: ['kb'], conversation_id: 'c2' },
+    { question: '该如何排查？', knowledge_base_ids: ['kb'], conversation_id: 'c2' },
+    { question: '另一个问题', knowledge_base_ids: ['kb'] },
+  ])
+  wrapper.unmount()
+})
+
+it('建会话失败保留输入，手动重试后取消不会降级为单轮或继续发送', async () => {
+  let finish!: (response: Response) => void
+  const requests = vi.fn()
+    .mockResolvedValueOnce(json([]))
+    .mockResolvedValueOnce(Response.json({ detail: '暂时无法创建对话' }, { status: 503 }))
+    .mockImplementationOnce(() => new Promise<Response>(resolve => { finish = resolve }))
+  vi.stubGlobal('fetch', requests)
+  const wrapper = mount(ChatPanel, { props })
+  const input = wrapper.get<HTMLTextAreaElement>('#question')
+  await input.setValue('能保留这句话吗')
+  await wrapper.get('.question-form').trigger('submit')
+  await flushPromises()
+  expect(input.element.value).toBe('能保留这句话吗')
+  expect(wrapper.text()).toContain('暂时无法创建对话')
+  await wrapper.get('.question-form').trigger('submit')
+  await click(wrapper, '停止生成')
+  finish(json(created))
+  await flushPromises()
+  expect(requests.mock.calls.map(call => call[0])).toEqual(Array(3).fill('/api/conversations'))
+  expect(wrapper.find('.history-title').exists()).toBe(false)
+  wrapper.unmount()
+})
+
+it('侧栏可重命名和删除当前会话，删除后回到空白多轮对话', async () => {
   vi.spyOn(window, 'confirm').mockReturnValue(true)
   const requests: string[] = []
   vi.stubGlobal('fetch', vi.fn(async (url: string, init: RequestInit) => {
     requests.push((init.method ?? 'GET') + ' ' + url)
     if (init.method === 'DELETE') return new Response(null, { status: 204 })
     if (init.method === 'PATCH') return json({ ...created, title: JSON.parse(String(init.body)).title })
-    if (init.method === 'POST') return json(created)
     if (url.includes('?offset=')) return json({ ...created, turns: [] })
-    return json([])
+    return json([created])
   }))
   const wrapper = mount(ChatPanel, { props })
-  await click(wrapper, '我的会话')
-  await click(wrapper, '新建会话')
-  expect(wrapper.text()).toContain('已选择持久会话')
+  await flushPromises()
+  await click(wrapper, created.title)
+  await wrapper.get('.history-actions').trigger('click')
   await wrapper.get('[aria-label="会话名称"]').setValue('新的标题')
-  await click(wrapper, '重命名')
-  expect(wrapper.get('[aria-label="选择会话"]').text()).toContain('新的标题')
+  await wrapper.get('.edit-title').trigger('submit')
+  await flushPromises()
+  expect(wrapper.get('.history-title').text()).toBe('新的标题')
+  await wrapper.get('.history-actions').trigger('click')
   await click(wrapper, '删除会话')
-  expect(wrapper.text()).toContain('临时单轮问答。新建或选择会话后')
-  expect(requests).toEqual(expect.arrayContaining(['POST /api/conversations', 'PATCH /api/conversations/c2', 'DELETE /api/conversations/c2']))
+  expect(wrapper.text()).toContain('连续对话')
+  expect(wrapper.find('.history-title').exists()).toBe(false)
+  expect(requests).toEqual(expect.arrayContaining(['PATCH /api/conversations/c2', 'DELETE /api/conversations/c2']))
   wrapper.unmount()
 })
 
@@ -69,9 +142,8 @@ it('恢复会话范围、授权历史引用与改写诊断，切换期间的迟�
   })
   vi.stubGlobal('fetch', fetchMock)
   const wrapper = mount(ChatPanel, { props: { ...props, restoreScope: restores } })
-  await click(wrapper, '我的会话')
-  const select = wrapper.get('[aria-label="选择会话"]')
-  await select.setValue('c1'); await flushPromises()
+  await flushPromises()
+  await click(wrapper, saved.title)
   expect(restores).toHaveBeenCalledWith(saved.scope)
   await wrapper.get('[data-citation="E1"]').trigger('click')
   expect(wrapper.emitted('source')?.at(-1)?.[0]).toEqual(cite)
@@ -84,7 +156,7 @@ it('恢复会话范围、授权历史引用与改写诊断，切换期间的迟�
   expect(wrapper.text()).not.toContain('曾经的回答')
   delay = true
   await wrapper.setProps({ invalidation: 2 }); await flushPromises()
-  await select.setValue('c2'); await flushPromises()
+  await click(wrapper, created.title)
   finish(json({ ...saved, turns: [history] }))
   await flushPromises()
   expect(wrapper.text()).not.toContain('旧版重试间隔')
@@ -132,8 +204,8 @@ it('同库无引用轮次分别显示当轮产品版本、未知版本及项目�
   vi.stubGlobal('fetch', vi.fn(async (url: string) =>
     url.endsWith('/conversations') ? json([saved]) : json({ ...saved, turns })))
   const wrapper = mount(ChatPanel, { props })
-  await click(wrapper, '我的会话')
-  await wrapper.get('[aria-label="选择会话"]').setValue('c1'); await flushPromises()
+  await flushPromises()
+  await click(wrapper, saved.title)
   const details = wrapper.findAll('.history-turn .request-detail').map(detail => detail.text())
   expect(details[0]).toContain('产品版本：1.0')
   expect(details[0]).toContain('项目标签：网关')

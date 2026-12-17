@@ -109,9 +109,7 @@ it("归档其他知识库后隐藏失效历史，不取消当前库正在生成�
   };
   wrapper.getComponent(LoginPanel).vm.$emit("login", "test", { id: "1", username: "admin", is_admin: true });
   await flushPromises();
-  await click("我的会话");
-  await wrapper.get('[aria-label="选择会话"]').setValue("c");
-  await flushPromises();
+  await click("跨库会话");
   expect(wrapper.text()).toContain("旧库中的答案");
   await wrapper.get("#question").setValue("当前库的问题");
   await wrapper.get(".question-form").trigger("submit");
@@ -158,6 +156,7 @@ it("窄屏可往返原文，临时读取失败保留回答，权限失效则清�
   vi.stubGlobal("matchMedia", () => ({ matches: true }));
   vi.stubGlobal("fetch", vi.fn(async (url: string) => {
     if (url.includes("/source?")) return readSource();
+    if (url.endsWith("/conversations")) return Response.json([]);
     if (url.endsWith("/chat/stream")) return new Response(
       'event: evidence\ndata: ' + JSON.stringify({ citations: [citation] }) + '\n\n' +
       'event: done\ndata: {"status":"answered","answer":"已完成的回答[E1]","citation_ids":["E1"]}\n\n'
@@ -169,6 +168,7 @@ it("窄屏可往返原文，临时读取失败保留回答，权限失效则清�
   await flushPromises();
   wrapper.getComponent(KnowledgePanel).vm.$emit("select", "kb", "资料库");
   await flushPromises();
+  await wrapper.get(".temporary-toggle").trigger("click");
   await wrapper.get("#question").setValue("如何配置？");
   await wrapper.get(".question-form").trigger("submit");
   await flushPromises();

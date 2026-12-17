@@ -25,6 +25,12 @@ const done = frame('done', {
 })
 afterEach(() => vi.unstubAllGlobals())
 
+async function mountTemporaryChat() {
+  const wrapper = mount(ChatPanel, { props, global: { stubs: { ConversationPanel: true } } })
+  await wrapper.get('.temporary-toggle').trigger('click')
+  return wrapper
+}
+
 it('模型决定进入综合回答时，规划用量与工具调用次数分别展示', async () => {
   const planned = frame('status', {
     stage: 'deep_search', rounds: 1, tool_calls: 2, stop_reason: 'synthesize',
@@ -34,7 +40,7 @@ it('模型决定进入综合回答时，规划用量与工具调用次数分别�
   })
   vi.stubGlobal('fetch', vi.fn(async () => new Response(planned +
     frame('done', { status: 'answered', answer: '已查证', citation_ids: [] }))))
-  const wrapper = mount(ChatPanel, { props })
+  const wrapper = await mountTemporaryChat()
   await wrapper.get('select').setValue('deep_search')
   await wrapper.get('#question').setValue('如何重试')
   await wrapper.get('form').trigger('submit')
@@ -48,7 +54,7 @@ it('模型决定进入综合回答时，规划用量与工具调用次数分别�
 it('显式深入模式传递原筛选并显示检索范围、轮数、来源和未查明事项', async () => {
   const fetchMock = vi.fn(async () => new Response(progress + done))
   vi.stubGlobal('fetch', fetchMock)
-  const wrapper = mount(ChatPanel, { props })
+  const wrapper = await mountTemporaryChat()
   const mode = wrapper.get('select[aria-label="任务类型"]')
   await mode.setValue('deep_search')
   await wrapper.get('#question').setValue('怎样重试？')
@@ -88,9 +94,8 @@ it('恢复深入检索会话，并允许核对预算耗尽时查到的来源', a
     }))
   }))
   const wrapper = mount(ChatPanel, { props })
-  await wrapper.findAll('button').find(b => b.text() === '我的会话')!.trigger('click')
   await flushPromises()
-  await wrapper.get('[aria-label="选择会话"]').setValue('s')
+  await wrapper.findAll('button').find(b => b.text() === '查证')!.trigger('click')
   await flushPromises()
   const mode = wrapper.get<HTMLSelectElement>('[aria-label="任务类型"]')
   expect(mode.element.value).toBe('deep_search')
@@ -101,7 +106,7 @@ it('恢复深入检索会话，并允许核对预算耗尽时查到的来源', a
   expect(wrapper.text()).toContain('深入检索未完成')
   await wrapper.get('[data-citation="E1"]').trigger('click')
   expect(wrapper.emitted('source')?.at(-1)).toEqual([citation])
-  await wrapper.get('[aria-label="选择会话"]').setValue('')
+  await wrapper.findAll('button').find(b => b.text() === '新对话')!.trigger('click')
   expect(mode.element.value).toBe('qa')
   expect(wrapper.text()).not.toContain(citation.text)
   wrapper.unmount()
@@ -117,7 +122,7 @@ it('主动停止会撤下轨迹，迟到的证据和完成事件不会重建来�
       controller.enqueue(new TextEncoder().encode(progress))
     } }))
   }))
-  const wrapper = mount(ChatPanel, { props })
+  const wrapper = await mountTemporaryChat()
   await wrapper.get('select').setValue('deep_search')
   await wrapper.get('#question').setValue('问题')
   await wrapper.get('form').trigger('submit')
@@ -138,7 +143,7 @@ it.each([false, true])('深入检索超时后按 clear_evidence=%s 决定是否�
   vi.stubGlobal('fetch', vi.fn(async () => new Response(progress + frame('error', {
     code: 'deep_timeout', message: '深入检索已超时', clear_evidence: clear,
   }))))
-  const wrapper = mount(ChatPanel, { props })
+  const wrapper = await mountTemporaryChat()
   await wrapper.get('select').setValue('deep_search')
   await wrapper.get('#question').setValue('问题')
   await wrapper.get('form').trigger('submit')
@@ -158,7 +163,7 @@ it('超时后可立即重问，429 错误显示在新轮且不再展示旧来源
       code: 'deep_timeout', message: '深入检索已超时', clear_evidence: false,
     })))
     .mockResolvedValueOnce(Response.json({ detail: '上一轮正在释放资源，请稍后重试。' }, { status: 429 })))
-  const wrapper = mount(ChatPanel, { props })
+  const wrapper = await mountTemporaryChat()
   await wrapper.get('select').setValue('deep_search')
   await wrapper.get('#question').setValue('第一问')
   await wrapper.get('form').trigger('submit')

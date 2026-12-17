@@ -104,6 +104,7 @@ h3 { font-size: 15px; margin: 20px 0 12px; }
   scroll-margin-top: calc(var(--head) + 8px);
 }
 .knowledge-panel { grid-column: 1; grid-row: 1; background: #f6f9f7; border-right: 1px solid var(--line); }
+.chat-sidebar { grid-column: 1 / -1; min-width: 0; }
 .work-panels, .document-workspace { min-width: 0; grid-row: 1; grid-column: 2; align-self: start; padding: clamp(32px, 5vh, 64px) clamp(26px, 4vw, 76px) 64px; }
 .work-panels { width: 100%; max-width: 946px; margin-inline: auto; }
 .document-workspace { width: 100%; max-width: 1250px; margin-inline: auto; }
@@ -133,7 +134,7 @@ h3 { font-size: 15px; margin: 20px 0 12px; }
 .chat-heading .muted { margin: 8px 0 0; }
 .chat-heading strong { font-weight: 500; color: #314f45; }
 .chat-tools button, .filter-link { font-size: 14px; padding: 8px 12px; border-color: var(--line); }
-.chat-tools [aria-expanded=true], .filter-link.applied { background: var(--tint); color: var(--accent); }
+.chat-tools [aria-expanded=true], .chat-tools [aria-pressed=true], .filter-link.applied { background: var(--tint); color: var(--accent); }
 .task-selector { justify-content: space-between; margin-block: 20px 12px; }
 .task-selector select { width: auto; max-width: 100%; font-weight: 600; color: var(--accent); background-color: var(--tint); border-color: transparent; }
 .filter-link { border-color: transparent; }
