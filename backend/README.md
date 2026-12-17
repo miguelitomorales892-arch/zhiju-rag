@@ -1,6 +1,8 @@
 # 知据后端 · 接口与依赖
 
-[本地开发](../docs/development.md) · [一键启动](../docs/deployment.md) · [数据库迁移](#数据库迁移) · [账号与权限](#登录会话与公共知识库-api) · [文档入库](#文档上传审批与后台解析) · [检索](#文本向量索引与独立检索) · [问答](#单轮问答与网页) · [评测](evaluation/README.md)
+[本地开发](../docs/development.md) · [一键启动](../docs/deployment.md) · [数据库迁移](#数据库迁移) · [账号与权限](#登录会话与公共知识库-api) · [文档入库](#文档上传审批与后台解析) · [检索](#文本向量索引与独立检索) · [问答](#流式问答与网页) · [评测](evaluation/README.md)
+
+[系统架构与索引发布](../docs/architecture.md) · [检索与证据选择](../docs/rag.md) · [并发、熔断与故障处理](../docs/reliability.md) · [测试结果与边界](../docs/validation.md)
 
 ## 选择安装清单
 
@@ -89,7 +91,7 @@ python -m pytest ../tests/test_migrations_postgres.py ../tests/test_access_postg
 
 ### 文档上传、审批与后台解析
 
-当前接受 UTF-8 的 `.txt`、`.md`、`.markdown`，保留换行、代码缩进等文本内容。默认每文件 20 MiB、每批 20 个文件，可用 `UPLOAD_MAX_BYTES`（最大 100 MiB）及 `UPLOAD_BATCH_LIMIT`（最大 20）调整，Compose 同时传给 worker。总请求另有流式大小限制；文本上传会拒绝空白文件、路径穿越文件名、二进制或无效 UTF-8。PDF、DOCX、HTML 及扫描识别见下文。
+支持 TXT、Markdown、PDF、DOCX 和 HTML。文本文件使用 UTF-8，保留换行与代码缩进。默认每文件 20 MiB、每批 20 个文件，可通过 `UPLOAD_MAX_BYTES`（最大 100 MiB）与 `UPLOAD_BATCH_LIMIT`（最大 20）调整。总请求另有大小限制。文本上传会拒绝空白文件、路径穿越文件名、二进制或无效 UTF-8。详见[原生格式](#原生-pdf--docx--html)和[扫描识别](#扫描-pdf-与质量复核)。
 
 | 方法与路径 | 行为 |
 | --- | --- |
@@ -130,7 +132,7 @@ Windows 上仍从 `backend/src/` 启动 API。worker 和 scheduler 在 Linux 容
 
 ### 业务表模型
 
-数据库职责集中在 `src/zhiju/db/`：`session.py` 管理引擎与连接；`models.py` 定义账号、知识库、登录会话、限流和上传申请。模型导入不会连接数据库或创建表，实际结构由 Alembic 迁移管理。文档、索引代次与片段也由关系数据库保存，向量检索和单轮问答已接入。
+[数据库模型](src/zhiju/db/models.py)覆盖账号、会话、审批、索引代次、片段、个人记忆、用量、配置、审计和反馈。`db/session.py` 管理引擎与连接。模型导入不会连接数据库或创建表，实际结构由 Alembic 迁移管理。各表如何配合发布文档见[入库流程](../docs/architecture.md#一份手册怎样发布)。
 
 模型导入使用 `from zhiju.db.models import Base, User, KnowledgeBase`，连接管理使用 `zhiju.db.session`；`db/__init__.py` 只标识包，不隐式创建引擎或批量导入模型。配置读取仍由 `zhiju.settings` 负责，HTTP 路由仍位于 `zhiju.api.routes`。
 
@@ -195,7 +197,7 @@ python -m zhiju.cli.init_admin --env-file ../../.env
 
 先配置独立的 `EMBEDDING_BASE_URL/API_KEY/MODEL/DIMENSIONS` 与 `QDRANT_URL/API_KEY`，并启动 `tasks`、`search` profile。Embedding 默认直连，不读取系统代理。需要代理时显式设置 `EMBEDDING_PROXY_URL`。API、worker 必须使用相同模型与切分配置。
 
-Docker Desktop 的容器出站代理与应用代理是两层设置。如果宿主直连成功、容器却在 TLS 握手失败，检查 Settings → Proxies → Containers proxy；`Same as host proxy` 可能继续把请求送入宿主代理。当前本地环境使用 `No proxy` 让容器直连，同时保留 Windows 系统代理和 Docker Desktop 自身的代理。该设置影响 Docker 中所有容器的出站网络，需要代理的环境应单独配置合适路径，不能关闭 TLS 证书校验来消除错误。参见 [Docker 代理设置](https://docs.docker.com/desktop/settings-and-maintenance/settings/)。
+Docker Desktop 的容器出站代理与应用代理分别配置。若宿主直连成功、容器 TLS 握手失败，可核对容器是否继承了宿主代理，再按部署网络决定直连或显式设置代理。容器代理配置会影响其他容器，请保留 TLS 证书校验。参见 [Docker 代理设置](https://docs.docker.com/desktop/settings-and-maintenance/settings/)。
 
 | 接口 | 权限及结果 |
 | --- | --- |
@@ -237,13 +239,13 @@ API 响应使用 `Cache-Control: no-store`，当前不缓存检索结果或原�
 
 ### 混合检索与筛选
 
-搜索和 `/chat/stream` 均接受可选 `options`：例如 `{"mode":"hybrid","project_tag":"项目名","product_version":"2.0","document_types":["markdown"]}`。mode 支持 vector、keyword、hybrid，省略时使用 `RETRIEVAL_MODE`（默认 vector）。`unknown_version:true` 只查未标注产品版本的资料，与 product_version 互斥；类型仅 txt/markdown。状态只接受 active，不能通过筛选读取归档、删除或旧代次。项目标签为知识库的精确标签，版本为入库时管理员填写的精确值，均不自动推断。
+独立检索与 `/chat/stream` 均接受可选的 `options`，例如 `{"mode":"hybrid","project_tag":"项目名","product_version":"2.0","document_types":["markdown","pdf"]}`。`mode` 支持 `vector`、`keyword`、`hybrid`，省略时使用 `RETRIEVAL_MODE`（默认 `vector`）。`unknown_version: true` 只查未标注产品版本的资料，与 `product_version` 互斥。`document_types` 支持 `txt`、`markdown`、`pdf`、`docx`、`html`。状态只接受 `active`，普通检索不能通过筛选读取归档、删除或旧代次。项目标签与产品版本精确匹配。
 
 Qdrant 1.20 原生 BM25 使用应用规范化的中文相邻双字及英文完整标识符/子词；原文不受影响。单字中文查询不保证命中多字正文。混合模式每路取至少20个候选，按 RRF（k=60、两路等权）融合；任何一路故障返回错误，不静默降级。keyword 查询不调用 Embedding，索引构建仍需要 Embedding。BM25 统计包含集合/分片中的待发布和待清理点，可能影响打分；实际返回始终只允许当前授权的已发布代次。
 
 迁移不会自动重新发送旧资料到模型：旧代次可继续向量检索，选关键词/混合时返回409提示重建。管理员在已解析的旧上传条目点击“重建关键词索引”，新代次双路完整后才替换当前版本。迁移前排队/失败的旧格式任务由新 worker 拒绝，需重建代次，重试旧格式不会修复。API 支持同一逻辑文档切回曾用过的产品版本，会新建代次，不能让退役代次冒充当前版本。
 
-网页“检索资料与筛选”可独立查询、查看来源；同一组选项也用于提问，切换库或筛选会取消在途请求并清除旧回答/来源。管理员调试展示两路名次及耗时，普通成员无调试权限。默认保留纯向量，按资料特点显式尝试混合；小型开发集的排序改善不等同于生产质量结论。
+网页「资料检索」和「知识问答」共用 `knowledge_base_ids` 与筛选条件。勾选多个库后，一次请求带上所有已选 ID，结果和引用通过 `knowledge_base_id` 区分同名资料。切换知识库范围会取消在途请求并清除旧结果。仅调整检索筛选会清空独立检索结果，新条件在下次问答时生效，当前问答可继续。管理员诊断可查看两路名次及耗时。[跨库请求示例与排序原理](../docs/rag.md#先确定问题的范围)
 
 从 backend 执行 `python -m evaluation.run_retrieval --help` 查看对照评测入口，参数包括 API URL、测试管理员用户名、库 ID 和仓库外输出路径，密码交互输入。公开样本 `tests/fixtures/hybrid_cases.json` 保留20题基线并增加14题，新增文档与 `retrieval_cases.json` 的原始文档共同构成语料；只导入 documents，不导入问题/预期答案。三模式交错调用同一语料，逐题保存排名、Hit@5、MRR@5、分类和耗时；费用及人工语义质量缺少可靠数据时标为 unknown/not_scored。仅用于开发对比，不作为独立盲测结论。
 
@@ -267,7 +269,7 @@ API 服务在应用生命周期内复用直连 HTTP 连接。同步嵌入和重�
 
 对比入口：从 backend 执行 `python -m evaluation.run_retrieval --comparison rerank --help`。公开 `tests/fixtures/rerank_cases.json` 保留原34题并新增6题，与 `retrieval_cases.json` 的原始 documents 和本文件 additional_documents 合并导入；另有 `rerank_acceptance.json` 的6题独立验收样本。禁止导入问题/答案文件作为语料。报告分别比较 hybrid、hybrid+rerank、再加扩展，保存排名、上下文要点存在性、耗时、重排 usage、配置指纹；HTTP失败按失败保留。要点存在性不代表回答正确率，费用和人工质量没有可靠依据时仍标为 unknown/not_scored。
 
-### 单轮问答与网页
+### 流式问答与网页
 
 回答模型采用 LangChain 的 `langchain-deepseek` 集成。官方服务设置 `LLM_BASE_URL=https://api.deepseek.com`，密钥与模型名由部署环境提供；示例可用模型名应按 [DeepSeek 官方文档](https://api-docs.deepseek.com/) 核对。`LLM_TIMEOUT_SECONDS` 默认 60 秒。思考与正文共用输出额度。未显式设置 `LLM_MAX_OUTPUT_TOKENS` 时，`off`、`low`、`high` 分别默认 1,024、2,048、4,096 token。环境中显式设置或管理员已发布的上限优先，窗口检查与请求预留均使用生效值。默认直连，需要代理时显式填写 `LLM_PROXY_URL`。通过 `LLM_REASONING_EFFORT` 设置最终问答的[思考模式](https://api-docs.deepseek.com/zh-cn/guides/thinking_mode/)，支持 `off`（默认）、`low`、`high`。检索规划、结构提取和连通性探测始终关闭思考。网关只交付答案正文及用量，不保存思考内容，默认关闭外部 tracing。回答模型与 Embedding 配置独立，切换回答模型不会重建向量索引。
 
@@ -296,7 +298,7 @@ RERANK_ENABLED=true
 
 冷却期间新问答在检索前收到 `circuit_open`，避免继续消耗查询嵌入和重排额度。冷却结束后只允许一个实际生成请求试探恢复，成功后放行，服务仍故障则再次暂停。等待上游流时触发的生成总时限也计入模型超时。用户取消、深入检索总时限、下游队列阻塞、空回答和长度截断不会触发服务熔断。独立检索、无需生成模型的版本比较和范围摘要、管理员连接测试仍可使用。已在途的请求可能继续执行或产生费用。
 
-`POST /chat/stream` 使用 Bearer 会话，请求示例：`{"question":"如何配置？","knowledge_base_ids":["知识库UUID"]}`。问题最多4096字符，范围列表1～100项；禁止请求覆盖模型、服务地址或提交证据。先召回候选再按上节规则组织最多5段证据，同时约束字符与估算 token 预算。`GET /knowledge-bases/{id}/index-generations` 仅管理员可读，返回最近100项任务供页面恢复状态。
+`POST /chat/stream` 接受浏览器会话或脚本的 Bearer 令牌。最小请求示例为 `{"question":"如何配置？","knowledge_base_ids":["知识库UUID"]}`。问题最多 4,096 字符，范围列表 1～100 项。禁止请求覆盖模型、服务地址或提交证据。先召回候选再按上节规则组织最多 5 段证据，同时约束字符与估算 token 预算。`GET /knowledge-bases/{id}/index-generations` 仅管理员可读，返回最近 100 项任务供页面恢复状态。
 
 响应为 `text/event-stream`：start（request_id）、status、evidence、delta，最后为 done 或 error。done 包含最终正文、经过归属校验的引用ID、结果状态、可获得的 usage 和耗时。answered、insufficient_evidence、needs_clarification、conflicting_evidence、citation_invalid 分别表示有依据、缺少依据、需澄清、证据冲突、引用未通过；ID合法不等于语义支持。流式中正文视为草稿，未知引用不能生成可点击假链接。无指代线索且检索为空时直接提示无证据，不调用回答模型；有潜在指代时可进入同一次自然回答，由模型结合原问决定具体澄清或说明缺证，仍计入调用和 token 预算。空证据不能产生通过引用检查的 answered。存储或模型故障不能伪装成无证据。
 
@@ -375,7 +377,9 @@ GET /documents/{document_id}/source/tables?generation_id={generation_id}&start_o
 
 ### 私人会话、个人记忆与版本比较
 
-页面初始为临时单轮问答。打开“我的会话”并新建或选择会话后，后续轮次按账号保存。可以改名、切换、分页查看和删除。完整轮次保留原问题、检索问句、所选范围、状态、最终答案和证据。读取历史时复核来源，文档删除或库归档后隐藏相应的检索改写、答案及引用。失败和取消的轮次也只展示原问及状态。管理员使用相同的本人范围。切换知识库、版本或任务后，界面会提示范围变化。
+网页默认开启多轮对话，首次发送时创建会话，后续请求携带 `conversation_id`。选择「临时问答」时不带会话 ID，不写入历史对话。用户可切换、改名、分页查看和删除自己的会话。完整轮次保留原问题、检索问句、选择范围、状态、最终答案和证据。读取历史时重新检查来源，文档删除或库归档后隐藏相应的检索改写、答案及引用。失败和取消的轮次只展示原问及状态。管理员也只能读取本人的会话。
+
+恢复历史对话时，网页重新选择上次使用的整组知识库，并恢复筛选项和任务范围。如果目录中缺少所选库，页面会要求重新选库。用户主动更换范围后，后续提问按新范围检索。版本比较和限定摘要使用选定的 `generation_ids`。
 
 更新条件时，检索背景按完整版本号或明确标为版本的日期处理，保留参与比较的原条件和普通日历日期。多轮检索只使用同范围内最近的本人原问作为指代候选，最多 6 条、1200 字符；不完整或超预算的历史链整体不传入，当前问题不截断。代词、多个名称或没有历史都不会在检索前直接触发通用澄清，无会话与空会话采用相同规则。自然回答优先理解当前完整问题，再按需结合候选历史和本轮证据；检索改写不代表所指对象已经确认。历史与检索问句一起计入完整提示词预算，词法判断和提示词不能保证模型语义正确。切换范围或明确换话题不继承旧历史。技术结论仍须来自当轮授权证据；相关的个人偏好或工作环境也可随本轮提问送给已配置的回答模型。可以在会话中查看本轮原问和检索问句。
 

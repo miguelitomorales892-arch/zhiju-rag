@@ -1,6 +1,6 @@
 # 环境与依赖
 
-[使用手册](README.md) · [一键本地启动](deployment.md#一键本地启动) · [本地开发](development.md) · [后端接口](../backend/README.md)
+[使用手册](README.md) · [一键本地启动](deployment.md#一键本地启动) · [技术选型](architecture.md) · [配置与超时](reliability.md#超时与配置生效) · [本地开发](development.md) · [后端接口](../backend/README.md)
 
 ## 先选运行方式
 

@@ -1,5 +1,7 @@
 # 本地开发
 
+[系统架构与源码导航](architecture.md#从代码追踪一次操作) · [检索与问答](rag.md) · [运行限制](reliability.md) · [能力与测试](validation.md)
+
 在 Windows 上运行支持热重载的 FastAPI 和 Vue，使用 Docker 的 Linux 容器运行 PostgreSQL、Redis、Qdrant 和后台任务。只想体验应用可直接[一键启动](deployment.md#一键本地启动)。
 
 下列 PowerShell 命令从仓库根目录执行，即包含 `compose.yaml` 的目录。已经跑过整套容器的开发实例，可以沿用其配置和配套服务，直接跳到[运行前后端](#运行前后端)。

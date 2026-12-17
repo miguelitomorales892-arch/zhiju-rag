@@ -1,5 +1,7 @@
 # 单机部署与恢复
 
+[七个服务的分工](architecture.md#单机部署拓扑) · [并发与故障排查](reliability.md) · [备份](#备份) · [隔离恢复](#恢复到隔离位置) · [小样本恢复结果](validation.md#跨库与恢复测试)
+
 ## 一键本地启动
 
 拿到源码后可以在自己的电脑独立部署。准备一台 x86-64 电脑和运行 Linux 容器的 [Docker](https://docs.docker.com/compose/install/)，Compose 版本需为 v2.20.2 或更高。完整解压到可写位置，首次构建需要联网。图示见[新手指南](getting-started.pdf)第 6 页。
