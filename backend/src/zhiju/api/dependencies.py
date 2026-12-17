@@ -16,6 +16,7 @@ from zhiju.model_gateway.retrieval_http import current_chat_transport, current_t
 from zhiju.settings import Settings
 
 bearer = HTTPBearer(auto_error=False)
+SESSION_COOKIE = "zhiju_session"
 
 
 def get_database_engine(request: Request) -> Engine:
@@ -34,13 +35,27 @@ def get_settings(request: Request) -> Settings:
     return settings
 
 
+def require_browser_request(request: Request) -> None:
+    """仅接受网页同源请求，禁止跨站表单用浏览器自动携带的身份操作。"""
+    if (
+        request.headers.get("x-zhiju-client") != "web"
+        or request.headers.get("sec-fetch-site", "same-origin") != "same-origin"
+    ):
+        raise ForbiddenError("请从知据页面操作")
+
+
 def get_token(
+    request: Request,
     credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer)],
 ) -> str:
-    """只接受 Authorization Bearer，不从 URL 或 Cookie 读取凭据。"""
-    if credentials is None:
+    """脚本继续使用 Bearer，有显式认证头时不回退到浏览器会话。"""
+    if credentials is not None:
+        return credentials.credentials
+    cookie = request.cookies.get(SESSION_COOKIE)
+    if not cookie or "authorization" in request.headers:
         raise UnauthenticatedError("请先登录")
-    return credentials.credentials
+    require_browser_request(request)
+    return cookie
 
 
 Database = Annotated[Engine, Depends(get_database_engine)]
@@ -48,10 +63,17 @@ Token = Annotated[str, Depends(get_token)]
 AppSettings = Annotated[Settings, Depends(get_settings)]
 
 
-def get_current_user(engine: Database, token: Token, response: Response) -> User:
+def get_current_user(
+    engine: Database, token: Token, request: Request, response: Response
+) -> User:
     """解析有效会话并检查账号当前仍启用。"""
     response.headers["Cache-Control"] = "no-store"
-    return resolve_session(engine, token)
+    user = resolve_session(engine, token)
+    # 同一浏览器换号后，旧标签页不能用新账号的 Cookie 继续读写。
+    expected = request.headers.get("x-zhiju-account")
+    if expected is not None and expected != str(user.id):
+        raise UnauthenticatedError("登录账号已切换，请刷新页面")
+    return user
 
 
 CurrentUser = Annotated[User, Depends(get_current_user)]

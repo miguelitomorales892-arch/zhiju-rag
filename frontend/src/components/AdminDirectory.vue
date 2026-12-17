@@ -1,12 +1,9 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue'
-import { ApiClient, errorMessage } from '../api/client'
-const props = defineProps<{ client: ApiClient }>()
+import { ApiClient, errorMessage, passwordError, type Account } from '../api/client'
+const props = defineProps<{ client: ApiClient; currentUserId: string }>()
 const emit = defineEmits<{ visibilityChange: [] }>()
-interface User {
-  id: string
-  username: string
-  is_admin: boolean
+interface User extends Account {
   is_active: boolean
 }
 interface Library {
@@ -27,6 +24,7 @@ const users = ref<User[]>([]),
   notice = ref(''),
   offset = ref(0),
   libraryOffset = ref(0)
+const resetDraft = ref<{ id: string; password: string; confirmation: string; error: string }>()
 const controller = new AbortController(),
   signal = controller.signal
 async function action(fn: () => Promise<void>): Promise<void> {
@@ -53,6 +51,7 @@ async function load(): Promise<void> {
     ),
   ])
   if (!signal.aborted) {
+    resetDraft.value = undefined
     users.value = u
     libraries.value = k
   }
@@ -72,8 +71,30 @@ async function create(): Promise<void> {
   await load()
   if (!signal.aborted) {
     username.value = ''
+    administrator.value = false
     notice.value = '账号已创建。'
   }
+}
+function toggleReset(id: string): void {
+  resetDraft.value = resetDraft.value?.id === id
+    ? undefined
+    : { id, password: '', confirmation: '', error: '' }
+}
+async function resetPassword(user: User): Promise<void> {
+  const draft = resetDraft.value
+  if (!draft || draft.id !== user.id || user.id === props.currentUserId) return
+  draft.error = passwordError(draft.password, draft.confirmation)
+  if (draft.error) return
+  const body = JSON.stringify({ new_password: draft.password })
+  draft.password = ''
+  draft.confirmation = ''
+  await props.client.open(`/users/${user.id}/reset-password`, {
+    method: 'POST',
+    signal,
+    body,
+  })
+  resetDraft.value = undefined
+  notice.value = `已重置「${user.username}」的密码，对方需要重新登录。`
 }
 async function changeUser(user: User, changes: Partial<User>): Promise<void> {
   await props.client.json(`/users/${user.id}`, {
@@ -114,6 +135,9 @@ onBeforeUnmount(() => controller.abort())
       <h2>账号与知识库</h2>
       <button :disabled="busy" @click="action(load)">刷新目录</button>
     </div>
+    <p v-if="notice" role="status" class="notice">{{ notice }}</p>
+    <p v-if="error" role="alert" class="error">{{ error }}</p>
+    <h3>账号管理</h3>
     <details>
       <summary>创建账号</summary>
       <form @submit.prevent="action(create)">
@@ -142,7 +166,7 @@ onBeforeUnmount(() => controller.abort())
         </fieldset>
       </form>
     </details>
-    <ul class="operation-list">
+    <ul class="operation-list" aria-label="账号列表">
       <li v-for="user in users" :key="user.id">
         <span
           >{{ user.username }} · {{ user.is_admin ? '管理员' : '成员' }} ·
@@ -164,7 +188,34 @@ onBeforeUnmount(() => controller.abort())
           >
             {{ user.is_admin ? '设为成员' : '设为管理员' }}
           </button>
+          <button
+            v-if="user.id !== currentUserId"
+            :disabled="busy"
+            :aria-expanded="resetDraft?.id === user.id"
+            @click="toggleReset(user.id)"
+          >重置密码</button>
         </div>
+        <form v-if="resetDraft?.id === user.id" class="wide" @submit.prevent="action(() => resetPassword(user))">
+          <fieldset :disabled="busy">
+            <legend>重置「{{ user.username }}」的密码</legend>
+            <div class="config-grid">
+              <label>新密码
+                <input v-model="resetDraft.password" type="password" autocomplete="new-password"
+                  minlength="6" maxlength="128" required placeholder="6～128 个字符">
+              </label>
+              <label>确认新密码
+                <input v-model="resetDraft.confirmation" type="password" autocomplete="new-password"
+                  minlength="6" maxlength="128" required>
+              </label>
+            </div>
+            <p class="fine-print">重置将使该账号在所有设备上退出登录。</p>
+            <p v-if="resetDraft.error" role="alert" class="error">{{ resetDraft.error }}</p>
+            <div class="actions">
+              <button class="primary">确认重置</button>
+              <button type="button" @click="resetDraft = undefined">取消</button>
+            </div>
+          </fieldset>
+        </form>
       </li>
     </ul>
     <p class="fine-print">
@@ -245,7 +296,9 @@ onBeforeUnmount(() => controller.abort())
       </button>
     </div>
     <p v-if="busy" role="status">正在处理…</p>
-    <p v-if="notice" role="status">{{ notice }}</p>
-    <p v-if="error" role="alert" class="error">{{ error }}</p>
   </section>
 </template>
+
+<style scoped>
+.operation-list span, legend { overflow-wrap: anywhere; }
+</style>

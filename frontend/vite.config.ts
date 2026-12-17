@@ -26,6 +26,7 @@ export default defineConfig((): UserConfig => {
         // 由调用方分别控制健康检查、网页抓取和模型请求的超时，避免代理提前断开。
         [`^${settings.apiBasePath}(?:/|$)`]: {
           target: settings.apiTarget,
+          cookiePathRewrite: settings.apiBasePath + '/',
           changeOrigin: true,
           rewrite: (path: string) => path.slice(settings.apiBasePath.length) || '/',
         },

@@ -79,7 +79,9 @@ h3 { font-size: 15px; margin: 20px 0 12px; }
 .connection-button { display: flex; align-items: center; gap: 7px; border: none; padding: 6px; color: var(--muted); font-size: 12px; }
 .connection-dot { width: 7px; height: 7px; border-radius: 50%; background: #cd843b; }
 .online .connection-dot { background: #28956a; box-shadow: 0 0 0 3px #e3f4ec; }
-.account-label { border-left: 1px solid var(--line); padding-left: 17px; max-width: 16vw; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.account-label { display: flex; align-items: center; gap: 7px; background: transparent; border: 0; padding: 8px 5px; font-size: 13px; white-space: nowrap; }
+.account-label svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+.account-label span { color: var(--muted); max-width: 13vw; overflow: hidden; text-overflow: ellipsis; }
 .workspace-nav { display: flex; align-self: stretch; gap: clamp(12px, 2vw, 34px); margin-left: 24px; }
 .workspace-nav button, .chat-tools button, .filter-link, .question-form button, .example-questions button {
   display: inline-flex;
@@ -210,7 +212,7 @@ h3 { font-size: 15px; margin: 20px 0 12px; }
   .brand { padding-left: 18px; width: auto; }
   .brand-en, .signed-in .connection-button span + span { display: none; }
   .header-right { gap: 10px; }
-  .account-label { padding-left: 10px; }
+  .account-label span { display: none; }
   /* 原文异步到达前先留足滚动高度，避免初次定位落在页底的加载提示上。 */
   .source-panel { position: static; grid-column: 2; grid-row: 2; height: auto; min-height: calc(100dvh - var(--head) - 36px); border: 1px solid var(--line); border-radius: 12px; margin: 0 26px 40px; }
   .with-source :is(.work-panels, .document-workspace) { padding-bottom: 18px; }
@@ -229,7 +231,7 @@ h3 { font-size: 15px; margin: 20px 0 12px; }
   .brand { padding: 0; gap: 7px; font-size: 20px; }
   .brand svg { width: 30px; height: 30px; }
   .header-right { gap: 6px; }
-  .account-label { max-width: 35vw; font-size: 12px; }
+  .account-label { gap: 4px; font-size: 13px; }
   .workspace-nav { grid-row: 2; grid-column: 1 / -1; justify-content: space-around; gap: 4px; margin: 0; height: 47px; }
   .workspace-nav button { padding: 0 2px; font-size: clamp(12px, 3.6vw, 15px); }
   .rag-layout { display: block; }

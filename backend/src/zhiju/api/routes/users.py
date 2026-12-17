@@ -1,4 +1,4 @@
-"""管理员账号维护接口；不开放自助注册。"""
+"""管理员创建账号、管理角色与状态、重置密码。"""
 
 from typing import Annotated
 from uuid import UUID
@@ -6,7 +6,12 @@ from uuid import UUID
 from fastapi import APIRouter, HTTPException, Query
 
 from zhiju.api.dependencies import AdminUser, Database
-from zhiju.api.schemas.accounts import UserCreate, UserUpdate, UserView
+from zhiju.api.schemas.accounts import (
+    ResetPasswordRequest,
+    UserCreate,
+    UserUpdate,
+    UserView,
+)
 from zhiju.auth import service
 
 router = APIRouter(prefix="/users", tags=["账号管理"])
@@ -19,7 +24,7 @@ def list_users(
     offset: Annotated[int, Query(ge=0)] = 0,
     limit: Annotated[int, Query(ge=1, le=100)] = 50,
 ) -> list[UserView]:
-    """管理员分页查看账号状态。"""
+    """管理员分页查看账号。"""
     return [
         UserView.model_validate(user)
         for user in service.list_users(engine, offset, limit)
@@ -40,6 +45,19 @@ def create_user(body: UserCreate, admin: AdminUser, engine: Database) -> UserVie
     except ValueError:
         raise HTTPException(status_code=422, detail="账号或密码不符合规则") from None
     return UserView.model_validate(user)
+
+
+@router.post("/{user_id}/reset-password", status_code=204)
+def reset_password(
+    user_id: UUID, body: ResetPasswordRequest, admin: AdminUser, engine: Database
+) -> None:
+    """管理员重置其他账号的密码，撤销该账号全部登录会话。"""
+    try:
+        service.reset_password(
+            engine, admin.id, user_id, body.new_password.get_secret_value()
+        )
+    except ValueError:
+        raise HTTPException(status_code=422, detail="新密码不符合规则") from None
 
 
 @router.patch("/{user_id}")

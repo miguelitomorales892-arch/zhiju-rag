@@ -10,6 +10,7 @@ afterEach(() => vi.unstubAllGlobals());
 
 it("检索和问答共享筛选，带回检索词前确认替换草稿，保留检索结果且不自动发送", async () => {
   const fetchMock = vi.fn(async (url: string) => {
+    if (url.endsWith("/auth/me")) return Response.json({ id: "1", username: "reader", is_admin: false });
     if (url.endsWith("/health")) return Response.json({ status: "ok" });
     if (url.includes("/knowledge-bases?")) return Response.json([{ id: "kb", name: "项目文档", status: "active" }]);
     if (url.endsWith("/retrieval/search")) return Response.json({ results: [] });
@@ -18,7 +19,6 @@ it("检索和问答共享筛选，带回检索词前确认替换草稿，保留�
   vi.stubGlobal("fetch", fetchMock);
   vi.stubGlobal("confirm", vi.fn().mockReturnValueOnce(false).mockReturnValueOnce(true));
   const wrapper = mount(App, { global: { stubs: { LoginPanel: true } } });
-  wrapper.getComponent(LoginPanel).vm.$emit("login", "test", { id: "1", username: "reader", is_admin: false });
   await flushPromises();
   const tabs = wrapper.findAll(".workspace-nav button");
   expect(tabs.map(tab => tab.text())).toEqual(["知识问答", "资料检索", "文档管理"]);
@@ -50,6 +50,7 @@ it("检索和问答共享筛选，带回检索词前确认替换草稿，保留�
 it("从管理页返回时更新目录，保留仍可访问的知识库和问题草稿", async () => {
   const library = { id: "kb", name: "旧库名", status: "active" };
   vi.stubGlobal("fetch", vi.fn(async (url: string) => {
+    if (url.endsWith("/auth/me")) return Response.json({ id: "1", username: "admin", is_admin: true });
     if (url.endsWith("/health")) return Response.json({ status: "ok" });
     if (url.includes("/knowledge-bases?")) return Response.json([library, { id: "other", name: "其他库", status: "active" }]);
     return Response.json([]);
@@ -57,7 +58,6 @@ it("从管理页返回时更新目录，保留仍可访问的知识库和问题�
   const wrapper = mount(App, {
     global: { stubs: { LoginPanel: true, AdminDirectory: true, OperationsPanel: true, ModelConfigPanel: true } },
   });
-  wrapper.getComponent(LoginPanel).vm.$emit("login", "test", { id: "1", username: "admin", is_admin: true });
   await flushPromises();
   await wrapper.get("#question").setValue("保留这条草稿");
   await wrapper.get("nav button:last-child").trigger("click");
@@ -80,6 +80,7 @@ it("归档其他知识库后隐藏失效历史，不取消当前库正在生成�
   const conversation = { id: "c", title: "跨库会话", scope: { knowledge_base_ids: ["current"] } };
   let stream: AbortSignal | undefined;
   vi.stubGlobal("fetch", vi.fn(async (url: string, init: RequestInit) => {
+    if (url.endsWith("/auth/me")) return Response.json({ id: "1", username: "admin", is_admin: true });
     if (url.endsWith("/health")) return Response.json({ status: "ok" });
     if (url.includes("/knowledge-bases?")) return Response.json([oldLibrary, { id: "current", name: "当前库", status: "active" }]);
     if (url.endsWith("/knowledge-bases/old") && init.method === "PATCH") {
@@ -107,7 +108,6 @@ it("归档其他知识库后隐藏失效历史，不取消当前库正在生成�
     await wrapper.findAll("button").find(button => button.text() === label)!.trigger("click");
     await flushPromises();
   };
-  wrapper.getComponent(LoginPanel).vm.$emit("login", "test", { id: "1", username: "admin", is_admin: true });
   await flushPromises();
   await click("跨库会话");
   expect(wrapper.text()).toContain("旧库中的答案");
@@ -126,6 +126,7 @@ it("归档其他知识库后隐藏失效历史，不取消当前库正在生成�
 it("再次点击同一引用也重新授权，不复用已删除来源", async () => {
   let reads = 0;
   vi.stubGlobal("fetch", vi.fn((url: string) => {
+    if (url.endsWith("/auth/me")) return Response.json({ id: "1", username: "admin", is_admin: true });
     if (url.includes("/source?")) {
       reads += 1;
       return Promise.resolve(reads === 1 ? new Response("原文") : new Response('{"detail":"来源已删除或不可用"}', { status: 404 }));
@@ -133,7 +134,6 @@ it("再次点击同一引用也重新授权，不复用已删除来源", async (
     return Promise.resolve(new Response('{"status":"ok"}'));
   }));
   const wrapper = mount(App, { global: { stubs: { LoginPanel: true, KnowledgePanel: true, ChatPanel: true, RetrievalPanel: true } } });
-  wrapper.findComponent(LoginPanel).vm.$emit("login", "test-token", { id: "1", username: "admin", is_admin: true });
   await flushPromises();
   const citation = { id: "E1", document_id: "doc", generation_id: "old", upload_id: "u", filename: "guide.md", text: "原文", start_line: 1, end_line: 1, title_path: [], product_version: null };
   wrapper.findComponent(ChatPanel).vm.$emit("source", citation);
@@ -155,6 +155,7 @@ it("窄屏可往返原文，临时读取失败保留回答，权限失效则清�
     .mockResolvedValueOnce(Response.json({ detail: "禁止访问" }, { status: 403 }));
   vi.stubGlobal("matchMedia", () => ({ matches: true }));
   vi.stubGlobal("fetch", vi.fn(async (url: string) => {
+    if (url.endsWith("/auth/me")) return Response.json({ id: "1", username: "member", is_admin: false });
     if (url.includes("/source?")) return readSource();
     if (url.endsWith("/conversations")) return Response.json([]);
     if (url.endsWith("/chat/stream")) return new Response(
@@ -164,7 +165,6 @@ it("窄屏可往返原文，临时读取失败保留回答，权限失效则清�
     return Response.json({ status: "ok" });
   }));
   const wrapper = mount(App, { attachTo: document.body, global: { stubs: { LoginPanel: true, KnowledgePanel: true, RetrievalPanel: true } } });
-  wrapper.getComponent(LoginPanel).vm.$emit("login", "test", { id: "1", username: "member", is_admin: false });
   await flushPromises();
   wrapper.getComponent(KnowledgePanel).vm.$emit("select", "kb", "资料库");
   await flushPromises();
@@ -205,7 +205,7 @@ it("窄屏可往返原文，临时读取失败保留回答，权限失效则清�
 it("首次加载时检查服务并显示真实成功状态", async () => {
   vi.stubGlobal(
     "fetch",
-    vi.fn().mockResolvedValue(new Response('{"status":"ok"}')),
+    vi.fn(async (url: string) => url.endsWith("/health") ? Response.json({ status: "ok" }) : new Response(null, { status: 401 })),
   );
   const wrapper = mount(App);
   expect(wrapper.text()).toContain("正在检查");
@@ -220,6 +220,7 @@ it("失败时提供重试，恢复后清除错误", async () => {
   const fetchMock = vi
     .fn()
     .mockRejectedValueOnce(new TypeError("Failed to fetch"))
+    .mockResolvedValueOnce(new Response(null, { status: 401 }))
     .mockResolvedValueOnce(new Response('{"status":"ok"}'));
   vi.stubGlobal("fetch", fetchMock);
   const wrapper = mount(App);
@@ -229,7 +230,7 @@ it("失败时提供重试，恢复后清除错误", async () => {
   await flushPromises();
   expect(wrapper.text()).toContain("连接正常");
   expect(wrapper.text()).not.toContain("暂时无法连接");
-  expect(fetchMock).toHaveBeenCalledTimes(2);
+  expect(fetchMock).toHaveBeenCalledTimes(3);
   wrapper.unmount();
 });
 
@@ -238,6 +239,7 @@ it("旧账号迟到的401不会清除重新登录的新会话", async () => {
   vi.stubGlobal(
     "fetch",
     vi.fn((url: string) => {
+      if (url.endsWith("/auth/me")) return Promise.resolve(new Response(null, { status: 401 }));
       if (url.endsWith("/pending"))
         return new Promise<Response>((resolve) => {
           finishOld = resolve;
@@ -257,9 +259,10 @@ it("旧账号迟到的401不会清除重新登录的新会话", async () => {
       },
     },
   });
+  await flushPromises();
   wrapper
     .findComponent(LoginPanel)
-    .vm.$emit("login", "first-token", {
+    .vm.$emit("login", {
       id: "1",
       username: "first",
       is_admin: true,
@@ -276,7 +279,7 @@ it("旧账号迟到的401不会清除重新登录的新会话", async () => {
   await flushPromises();
   wrapper
     .findComponent(LoginPanel)
-    .vm.$emit("login", "second-token", {
+    .vm.$emit("login", {
       id: "2",
       username: "second",
       is_admin: false,

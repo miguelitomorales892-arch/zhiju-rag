@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
-import { ApiClient, type Account } from './api/client'
+import { ApiClient, ApiError, type Account } from './api/client'
 import { checkHealth } from './api/health'
 import type { SavedScope } from './api/conversations'
 import type { SourceTarget } from './api/chat'
 import LoginPanel from './components/LoginPanel.vue'
+import ProfilePanel from './components/ProfilePanel.vue'
 import KnowledgePanel from './components/KnowledgePanel.vue'
 import ChatPanel from './components/ChatPanel.vue'
 import SourcePanel from './components/SourcePanel.vue'
@@ -15,6 +16,9 @@ import AdminDirectory from './components/AdminDirectory.vue'
 import type { SearchOptions } from './api/retrieval'
 const client = shallowRef<ApiClient | null>(null)
 const account = ref<Account | null>(null)
+const profileOpen = ref(false)
+const sessionPending = ref(true)
+const restoreRequest = new AbortController()
 const knowledgePanel = ref<InstanceType<typeof KnowledgePanel> | null>(null)
 const retrievalPanel = ref<InstanceType<typeof RetrievalPanel> | null>(null)
 const chatPanel = ref<InstanceType<typeof ChatPanel> | null>(null)
@@ -30,7 +34,8 @@ const searchOptions = ref<SearchOptions>()
 const sessionNotice = ref('')
 const connection = ref('正在检查连接')
 let healthRequest: AbortController | undefined
-function clearSession(): void {
+function clearSession(message = '登录已失效，请重新登录。'): void {
+  profileOpen.value = false
   view.value = 'chat'
   client.value = null
   account.value = null
@@ -38,26 +43,42 @@ function clearSession(): void {
   library.value = ''
   libraryName.value = ''
   searchOptions.value = undefined
-  sessionNotice.value = '登录已失效，请重新登录。'
+  sessionNotice.value = message
 }
-function login(token: string, user: Account): void {
+function login(user: Account): void {
   // 旧请求可能在切换账号后才返回401，只能清除发起它的那一份会话。
-  const next = new ApiClient(token, () => {
+  const next = new ApiClient(user.id, () => {
     if (client.value === next) clearSession()
   })
   client.value = next
   account.value = user
   sessionNotice.value = ''
 }
+async function restoreSession(): Promise<void> {
+  const signal = restoreRequest.signal
+  try {
+    const user = await new ApiClient('', () => undefined).json<Account>('/auth/me', { signal }, 5000)
+    if (!signal.aborted) login(user)
+  } catch (cause) {
+    if (!signal.aborted && !(cause instanceof ApiError && cause.status === 401))
+      sessionNotice.value = '暂时无法恢复登录，请检查连接或重新登录。'
+  } finally {
+    sessionPending.value = false
+  }
+}
 async function logout(): Promise<void> {
   const current = client.value
-  clearSession()
-  sessionNotice.value = '已退出。'
+  sessionPending.value = true
+  clearSession('正在退出…')
   try {
     await current?.open('/auth/logout', { method: 'POST' })
-  } catch {
-    if (!client.value)
-      sessionNotice.value = '已清除当前页面会话；服务器退出请求未完成。'
+    sessionNotice.value = '已退出。'
+  } catch (cause) {
+    sessionNotice.value = cause instanceof ApiError && cause.status === 401
+      ? '登录已失效，请重新登录。'
+      : '服务器未确认退出，刷新后可能仍然登录。请恢复连接后再次退出。'
+  } finally {
+    sessionPending.value = false
   }
 }
 function selectLibrary(id: string, name: string): void {
@@ -115,7 +136,11 @@ async function health(): Promise<void> {
   }
 }
 onMounted(health)
-onBeforeUnmount(() => healthRequest?.abort())
+onMounted(restoreSession)
+onBeforeUnmount(() => {
+  healthRequest?.abort()
+  restoreRequest.abort()
+})
 </script>
 
 <template>
@@ -158,25 +183,31 @@ onBeforeUnmount(() => healthRequest?.abort())
           :disabled="connection === '正在检查连接'"
           @click="health"
         >
-          <span class="connection-dot" aria-hidden="true"></span><span>{{ connection }}</span></button
-        ><template v-if="account"
-          ><span class="account-label"
-            >{{ account.username }} ·
-            {{ account.is_admin ? '管理员' : '成员' }}</span
-          ><button class="text-button" @click="logout">退出</button></template
-        >
+          <span class="connection-dot" aria-hidden="true"></span><span>{{ connection }}</span>
+        </button>
+        <template v-if="account">
+          <button class="account-label" title="个人中心" aria-haspopup="dialog" @click="profileOpen = true">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+            <span>{{ account.username }} · {{ account.is_admin ? '管理员' : '成员' }}</span>
+            个人中心
+          </button>
+          <button class="text-button" @click="logout">退出</button>
+        </template>
       </div>
     </header>
     <main>
-      <p v-if="sessionNotice" class="session-notice" role="status">
-        {{ sessionNotice }}
+      <p v-if="sessionNotice || sessionPending" class="session-notice" role="status">
+        {{ sessionNotice || '正在恢复登录…' }}
       </p>
-      <LoginPanel v-if="!client || !account" @login="login" />
-      <template v-else>
+      <LoginPanel v-if="!client && !sessionPending" @login="login" />
+      <template v-else-if="client && account">
+        <ProfilePanel v-if="profileOpen" :account="account" :client="client"
+          @close="profileOpen = false" @logout="logout"
+          @password-changed="clearSession('密码已修改，所有设备已退出。请使用新密码登录。')" />
         <div v-if="management && account.is_admin" :key="account.id" class="management-layout">
+          <AdminDirectory :client="client" :current-user-id="account.id" @visibility-change="recheckHistory" />
           <ModelConfigPanel :client="client" />
           <OperationsPanel :client="client" />
-          <AdminDirectory :client="client" @visibility-change="recheckHistory" />
         </div>
         <div v-show="!management" :key="'workspace-' + account.id" class="rag-layout" :class="{ 'with-source': source }">
           <KnowledgePanel

@@ -70,9 +70,10 @@ it('注销后旧账号的记忆响应到达时不会出现在新账号界面', a
   let finish: (res: Response) => void = () => {}
   let abandoned: AbortSignal | undefined
   vi.stubGlobal('fetch', vi.fn(async (url: string, init: RequestInit) => {
+    if (url.endsWith('/auth/me')) return new Response(null, { status: 401 })
     if (url.endsWith('/conversations')) return Response.json([])
     if (url.endsWith('/memories')) {
-      if (new Headers(init.headers).get('Authorization') === 'Bearer alice') {
+      if (new Headers(init.headers).get('X-Zhiju-Account') === 'alice') {
         abandoned = init.signal as AbortSignal
         return new Promise<Response>(resolve => { finish = resolve })
       }
@@ -83,7 +84,8 @@ it('注销后旧账号的记忆响应到达时不会出现在新账号界面', a
   const wrapper = mount(App, { global: { stubs: { KnowledgePanel: true, LoginPanel: true, RetrievalPanel: true, SourcePanel: true } } })
   const button = (name: string) => wrapper.findAll('button').find(b => b.text() === name)!
   const login = async (id: string) => {
-    wrapper.getComponent(LoginPanel).vm.$emit('login', id, { id, username: id, is_admin: false })
+    await flushPromises()
+    wrapper.getComponent(LoginPanel).vm.$emit('login', { id, username: id, is_admin: false })
     await flushPromises()
     await button('个人记忆').trigger('click'); await flushPromises()
   }
@@ -106,6 +108,7 @@ it('恢复会话同步侧栏、检索筛选和文档版本，原库不可访问�
   const archived = { id: 'archived', title: '已归档库', scope: { knowledge_base_ids: ['archived'], task: 'qa' } }
   vi.stubGlobal('fetch', vi.fn(async (url: string, init: RequestInit) => {
     if (url.includes('/knowledge-bases?')) return Response.json(['A', 'B'].map(id => ({ id, name: id, status: 'active' })))
+    if (url.endsWith('/auth/me')) return Response.json({ id: 'a', username: 'a', is_admin: false })
     if (url.endsWith('/conversations')) return Response.json([scoped, archived])
     if (url.includes('/conversations/')) return Response.json({ ...(url.includes('archived') ? archived : scoped), turns: [] })
     if (url.includes('comparison-sources')) return Response.json([source('target', 'v1')])
@@ -116,7 +119,6 @@ it('恢复会话同步侧栏、检索筛选和文档版本，原库不可访问�
     return Response.json(url.endsWith('/health') ? { status: 'ok' } : [])
   }))
   const wrapper = mount(App, { global: { stubs: { LoginPanel: true, SourcePanel: true } } })
-  wrapper.getComponent(LoginPanel).vm.$emit('login', 'alice', { id: 'a', username: 'a', is_admin: false })
   await flushPromises()
   const conversation = (title: string) => wrapper.findAll('.knowledge-panel button').find(b => b.text() === title)!
   await conversation('版本摘要').trigger('click'); await flushPromises()

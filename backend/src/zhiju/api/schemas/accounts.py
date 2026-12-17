@@ -21,6 +21,15 @@ class UserCreate(LoginRequest):
     is_admin: bool = False
 
 
+class ResetPasswordRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    new_password: SecretStr = Field(min_length=6, max_length=128)
+
+
+class ChangePasswordRequest(ResetPasswordRequest):
+    current_password: SecretStr = Field(min_length=6, max_length=128)
+
+
 class UserUpdate(BaseModel):
     model_config = ConfigDict(extra="forbid")
     is_admin: bool | None = None

@@ -48,24 +48,30 @@ uv pip compile pyproject.toml --extra worker --extra documents -c ../requirement
 
 ### 登录、会话与公共知识库 API
 
-先将数据库迁移至 `0002`，然后按根 README 启动 API。Swagger 位于 `/docs`。接口路径以下端口上的 API 为准；前端开发代理会在浏览器路径前加 `/api`。
+先将数据库迁移至 `head`，然后按根 README 启动 API。Swagger 位于 `/docs`。下表是 API 直接提供的路径，浏览器经同源代理访问时默认加 `/api`。
 
 | 方法与路径 | 身份 | 行为 |
 | --- | --- | --- |
-| `POST /auth/login` | 无需登录 | JSON 提交 username/password，成功返回 access_token、token_type、expires_in |
+| `POST /auth/register` | 无需登录 | 提交 username/password，返回 201。账号立即启用，角色固定为普通成员，网页随后自动登录 |
+| `POST /auth/login` | 无需登录 | 脚本提交 username/password，成功返回 access_token、token_type、expires_in |
+| `POST /auth/session` | 同源网页 | 提交 username/password，成功返回 204 并设置 HttpOnly Cookie |
 | `GET /auth/me` | 启用账号 | 返回本账号 ID、用户名、角色、启用状态和创建时间 |
 | `POST /auth/logout` | 启用账号 | 撤销当前会话，返回 204 |
+| `POST /auth/change-password` | 启用账号 | 提交 current_password、new_password，成功后所有设备需重新登录 |
 | `GET /users` | 管理员 | 分页查看账号，不含密码哈希 |
 | `POST /users` | 管理员 | 提交 username/password/is_admin，创建启用账号，返回 201 |
-| `PATCH /users/{id}` | 管理员 | 修改 is_admin/is_active；不能撤销最后一个启用管理员 |
+| `POST /users/{id}/reset-password` | 管理员 | 提交 new_password，重置其他账号密码并撤销其全部会话 |
+| `PATCH /users/{id}` | 管理员 | 修改账号的 is_admin/is_active，不能撤销最后一个启用管理员 |
 | `GET /knowledge-bases`、`GET /knowledge-bases/{id}` | 启用账号 | 普通账号只读 active，管理员可查看非 deleted 的库 |
 | `POST /knowledge-bases` | 管理员 | 创建库，支持 name、description、project_tag、default_product_version |
 | `PATCH /knowledge-bases/{id}` | 管理员 | 更新上述元数据，或将 status 切换为 active/archived |
 | `DELETE /knowledge-bases/{id}` | 管理员 | 先隐藏并停止任务，再清理原件和解析文本；成功 204，清理失败 409，可再次删除 |
 
-除登录外的请求用 `Authorization: Bearer <access_token>`。Swagger 可以先调用登录，再把返回的 access_token 填入 Authorize；不要把令牌放在 URL、日志、截图或浏览器持久化存储中。Vue 页面已接入登录、知识库、上传审批、索引、单轮和多轮问答；账号创建/停用仍使用管理员 API 或命令行。
+脚本和 Swagger 通过 `Authorization: Bearer <access_token>` 发送凭据，显式认证头无效时不会回退至 Cookie。网页登录及使用 Cookie 的请求都需要 `X-Zhiju-Client: web`，浏览器发送的 `Sec-Fetch-Site` 须为 `same-origin`。网页端在恢复登录后还发送 `X-Zhiju-Account`，防止旧标签页误用切换后的账号。身份和权限始终由后端根据会话决定。
 
-会话令牌由安全随机数生成，数据库只保存 SHA-256 摘要。`SESSION_TTL_SECONDS` 默认 28800（8 小时），范围 60～604800；会话绝对到期后需重新登录。退出撤销当前会话；停用账号删除其全部会话，重新启用不会恢复旧令牌。角色在每次请求查询，修改角色影响后续请求。受保护响应和认证错误使用 `Cache-Control: no-store`。当前采用 Bearer 而非自动发送的 Cookie，不启用跨域授权；生产必须使用 HTTPS，并正确配置可信代理边界。
+会话令牌由安全随机数生成，数据库只保存 SHA-256 摘要。`SESSION_TTL_SECONDS` 默认 28800（8 小时），范围 60～604800。网页使用 HttpOnly、SameSite=Strict Cookie，通过 `GET /auth/me` 恢复登录，刷新不延长到期时间。用户退出仅撤销当前会话，停用账号、改密或重置密码会撤销该账号全部会话。每次请求复核角色。响应使用 `Cache-Control: no-store`。生产模式设置 Secure，部署须使用 HTTPS 并配置可信代理。不要将令牌写入 URL、日志、截图或 Web Storage。
+
+注册成功后即可登录，普通成员可访问所有开放知识库的已发布内容。重复注册返回 409，不能借此覆盖密码或重新启用停用账号。注册每来源每分钟最多 5 次，本人改密每账号每分钟最多 5 次，分别计数。
 
 登录未知账号、错密码和停用账号统一返回 401；无登录为 401，普通账号管理操作为 403，隐藏/不存在资源为 404，状态/名称冲突为 409，参数不合法为 422，数据库暂不可用为 503。数据库共享计数按每分钟每账号 5 次、每来源 20 次限制登录请求（包括成功登录），超过返回 429 和 `Retry-After: 60`。来源取请求连接地址，不直接信任任意转发头；代理部署需配置可信转发来源，不能让所有客户端无限伪造 IP。
 
@@ -267,7 +273,7 @@ RETRIEVAL_MODE=hybrid
 RERANK_ENABLED=true
 ```
 
-启动 tasks/search 配套服务后，从 frontend 执行 `pnpm dev`，登录已创建账号。管理员可创建库、审批上传并显式建立索引。普通成员可提交上传和查询已发布文档。上传仅 parsed 时还不可检索。页面刷新后重新登录，任务状态从服务器重新读取。临时单轮模式只展示本轮回答，选择私人会话后会保存问答和来源。问答并发数由 `CHAT_MAX_CONCURRENT` 控制，按 API 进程计算，默认 5 个，每账号最多 1 个。多进程部署若要求全局上限，需要共享并发控制。
+启动 tasks/search 配套服务后，从 frontend 执行 `pnpm dev`，登录已启用账号。管理员可创建库、审批上传并显式建立索引。普通成员可提交上传和查询已发布文档。上传仅 parsed 时还不可检索。页面刷新后恢复有效会话，任务状态从服务器重新读取。默认多轮对话保存问答和来源，临时单轮模式只展示本轮回答。问答并发数由 `CHAT_MAX_CONCURRENT` 控制，按 API 进程计算，默认 5 个，每账号最多 1 个。多进程部署若要求全局上限，需要共享并发控制。
 
 同一账号已有问答在执行或收尾、进程名额已满时，服务分别提示账号忙或服务繁忙，直接返回 HTTP 429。此时尚未打开事件流，拒绝记录可在 HTTP 日志中按请求 ID 查找。客户端不会自动重发。
 

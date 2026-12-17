@@ -2,6 +2,15 @@ export interface Account {
   id: string
   username: string
   is_admin: boolean
+  created_at?: string
+}
+
+export function passwordError(password: string, confirmation: string): string {
+  const length = Array.from(password).length
+  if (length < 6 || length > 128) return '密码长度应为 6 至 128 个字符。'
+  if (!password.trim() || /[\p{C}\p{Z}]/u.test(password.replaceAll(' ', '')))
+    return '密码不能全为空格或包含不可见字符。'
+  return password === confirmation ? '' : '两次输入的密码不一致。'
 }
 
 export class ApiError extends Error {
@@ -12,7 +21,7 @@ export class ApiError extends Error {
 
 export class ApiClient {
   constructor(
-    private readonly token: string,
+    private readonly accountId: string,
     private readonly expired: () => void,
   ) {}
 
@@ -22,12 +31,15 @@ export class ApiClient {
 
   async open(path: string, init: RequestInit = {}, timeoutMs = 20000): Promise<Response> {
     const headers = new Headers(init.headers)
-    if (this.token) headers.set('Authorization', `Bearer ${this.token}`)
+    // 登录凭据由浏览器通过 HttpOnly Cookie 携带，账号 ID 仅用于识别旧标签页。
+    headers.set('X-Zhiju-Client', 'web')
+    if (this.accountId) headers.set('X-Zhiju-Account', this.accountId)
     if (typeof init.body === 'string') headers.set('Content-Type', 'application/json')
     const signals = [AbortSignal.timeout(timeoutMs)]
     if (init.signal) signals.push(init.signal)
     const response = await fetch(`${__API_BASE_PATH__}${path}`, {
       ...init,
+      credentials: 'same-origin',
       headers,
       signal: AbortSignal.any(signals),
       cache: 'no-store',
@@ -47,8 +59,8 @@ export class ApiClient {
     return response
   }
 
-  async json<T>(path: string, init: RequestInit = {}): Promise<T> {
-    const response = await this.open(path, init)
+  async json<T>(path: string, init: RequestInit = {}, timeoutMs?: number): Promise<T> {
+    const response = await this.open(path, init, timeoutMs)
     return response.status === 204 ? (undefined as T) : (response.json() as Promise<T>)
   }
 
