@@ -6,7 +6,7 @@ import { ApiClient } from '../src/api/client'
 
 afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks() })
 const client = new ApiClient('test-user', () => undefined)
-const props = { client, knowledgeBase: 'kb', libraryName: '资料库', invalidation: 0 }
+const props = { client, scope: { ids: ['kb'], names: { kb: '资料库' } }, invalidation: 0 }
 function json(value: unknown): Response { return Response.json(value) }
 function frame(event: string, data: object): string {
   return 'event: ' + event + '\ndata: ' + JSON.stringify(data) + '\n\n'

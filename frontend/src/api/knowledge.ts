@@ -3,6 +3,23 @@ export interface KnowledgeBase {
   name: string
   status: string
 }
+
+/** 只向服务端发送选中的 ID。名称目录也用于标识历史会话中其他库的引用。 */
+export interface LibraryScope {
+  ids: string[]
+  names: Record<string, string>
+}
+
+export function scopeLabel(scope: LibraryScope, ids = scope.ids): string {
+  return ids.map(id => scope.names[id] ?? id).join('、')
+}
+
+export function sourceLabel(scope: LibraryScope, file: { knowledge_base_id?: string; filename: string }): string {
+  const id = file.knowledge_base_id
+  if (!id || (scope.ids.length === 1 && id === scope.ids[0])) return file.filename
+  return `${scope.names[id] ?? id} · ${file.filename}`
+}
+
 export interface KnowledgeBaseStats {
   document_count: number
   searchable_count: number

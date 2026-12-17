@@ -263,7 +263,7 @@ it('管理员刷新后恢复申请与索引状态，并按 pending 状态显示�
   await wrapper.get('[aria-controls="upload-records"]').trigger('click')
   expect(wrapper.text()).toContain('批准并入库')
   expect(wrapper.text()).toContain('已就绪，可提问')
-  expect(wrapper.emitted('select')?.[0]?.[0]).toBe('kb')
+  expect(wrapper.emitted('select')?.[0]?.[0]).toEqual({ ids: ['kb'], names: { kb: '技术库' } })
   wrapper.unmount()
 })
 

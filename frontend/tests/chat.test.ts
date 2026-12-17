@@ -8,8 +8,8 @@ afterEach(() => {
   vi.useRealTimers()
 })
 const chatProps = {
-  client: new ApiClient('test', () => undefined), knowledgeBase: 'kb',
-  libraryName: '技术库', invalidation: 0,
+  client: new ApiClient('test', () => undefined), scope: { ids: ['kb'], names: { kb: '技术库' } },
+  invalidation: 0,
 }
 
 async function mountTemporaryChat() {
@@ -163,7 +163,7 @@ it('来源失效清空问题和不完整回答，切换知识库也会清除重�
   await input.setValue('另一个问题')
   await wrapper.get('form').trigger('submit')
   await flushPromises()
-  await wrapper.setProps({ knowledgeBase: 'other' })
+  await wrapper.setProps({ scope: { ids: ['other'], names: { other: '新库' } } })
   expect(input.element.value).toBe('')
   expect(wrapper.text()).not.toContain('另一个问题')
   wrapper.unmount()

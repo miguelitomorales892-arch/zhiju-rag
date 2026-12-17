@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import type { Citation, DeepProgress } from '../api/chat'
+import { scopeLabel, sourceLabel, type LibraryScope } from '../api/knowledge'
 import type { SearchOptions } from '../api/retrieval'
 
 defineProps<{
   progress: DeepProgress | null
   citations: Citation[]
-  libraryName: string
+  scope: LibraryScope
   options?: SearchOptions
   timedOut: boolean
 }>()
@@ -22,7 +23,7 @@ const reasons = new Map(Object.entries({
 <template>
   <section class="private-panel deep-trace" aria-label="深入检索记录">
     <h3>深入检索记录</h3>
-    <p>范围：{{ libraryName }} · 项目：{{ options?.project_tag || '不限' }} ·
+    <p>范围：{{ scopeLabel(scope) }} · 项目：{{ options?.project_tag || '不限' }} ·
       版本：{{ options?.unknown_version ? '仅未知版本' : options?.product_version || '不限' }} ·
       类型：{{ options?.document_types?.map(t => t.toUpperCase()).join('、') || '不限' }}</p>
     <p role="status">
@@ -45,7 +46,7 @@ const reasons = new Map(Object.entries({
     <details v-if="citations.length">
       <summary>已取得的片段（{{ citations.length }}）</summary>
       <ul><li v-for="item in citations" :key="item.id">
-        {{ item.filename }} · 第 {{ item.start_line }}–{{ item.end_line }} 行
+        {{ sourceLabel(scope, item) }} · 第 {{ item.start_line }}–{{ item.end_line }} 行
         <p>{{ item.text }}</p>
       </li></ul>
     </details>

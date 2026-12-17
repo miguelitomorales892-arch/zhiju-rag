@@ -7,6 +7,7 @@ import UrlImportPanel from './UrlImportPanel.vue'
 import {
   stateLabel,
   type KnowledgeBase,
+  type LibraryScope,
   type KnowledgeBaseStats,
   type Upload,
   type Generation,
@@ -15,19 +16,25 @@ import {
 } from '../api/knowledge'
 const props = defineProps<{ client: ApiClient; admin: boolean; paused?: boolean; managing?: boolean }>()
 const emit = defineEmits<{
-  select: [id: string, name: string]
+  select: [scope: LibraryScope]
   changed: []
   manage: []
   preview: [target: SourceTarget]
 }>()
 const libraries = ref<KnowledgeBase[]>([])
 const stats = ref<KnowledgeBaseStats | null>(null)
+// 上传、预览和管理只操作当前库，附加库只加入检索和问答。
 const selected = ref('')
+const additional = ref<string[]>([])
+const scopeIds = computed(() => selected.value ? [selected.value, ...additional.value] : [])
+const names = computed(() => Object.fromEntries(libraries.value.map(item => [item.id, item.name])))
+const otherLibraries = computed(() => libraries.value.filter(item => item.id !== selected.value))
+watch([scopeIds, names], ([ids, directoryNames]) => emit('select', { ids, names: directoryNames }))
 const section = ref<'documents' | 'uploads' | 'tasks'>('documents')
 const uploadsLabel = computed(() => props.admin ? '上传与审批' : '上传记录')
 const tool = ref<'create' | 'url' | null>(null)
-// 会话恢复可能早于知识库目录返回；此时不能随后自动改选第一项。
-let restoredSelection = false
+// 初次进站默认选第一项，历史范围失效后必须等用户手动重选。
+let requireSelection = false
 const name = ref('')
 const uploads = ref<Upload[]>([])
 const documents = ref<DocumentRecord[]>([])
@@ -101,7 +108,8 @@ async function refresh(): Promise<void> {
     if (pendingRefresh.value === controller) pendingRefresh.value = undefined
   }
 }
-function select(): void {
+function select(others: string[] = []): void {
+  additional.value = others
   selection.abort()
   selection = new AbortController()
   cancelRefresh()
@@ -114,21 +122,16 @@ function select(): void {
   tool.value = null
   notice.value = ''
   error.value = ''
-  emit(
-    'select',
-    selected.value,
-    libraries.value.find((item) => item.id === selected.value)?.name ?? '',
-  )
   void refresh()
 }
-function restoreLibrary(id: string): boolean {
-  restoredSelection = true
-  const exists = libraries.value.some(library => library.id === id)
-  selected.value = exists ? id : ''
-  select()
-  return exists
+function restoreLibraries(ids: string[]): boolean {
+  requireSelection = !ids.every(id => Object.hasOwn(names.value, id))
+  if (!requireSelection && ids.join() === scopeIds.value.join()) return true
+  selected.value = requireSelection ? '' : ids[0]
+  select(requireSelection ? [] : ids.slice(1))
+  return !requireSelection
 }
-defineExpose({ restoreLibrary })
+defineExpose({ restoreLibraries })
 async function loadLibraries(createdId?: string): Promise<void> {
   if (selection.signal.aborted) return
   directory.value?.abort()
@@ -137,17 +140,21 @@ async function loadLibraries(createdId?: string): Promise<void> {
   try {
     const all = await props.client.listAll<KnowledgeBase>('/knowledge-bases', controller.signal)
     if (controller.signal.aborted) return
-    const previousName = libraries.value.find(item => item.id === selected.value)?.name
     libraries.value = all.filter(item => item.status === 'active')
-    const id = createdId ?? selected.value
-    const current = libraries.value.find(item => item.id === id)
-    if (!createdId && current) {
-      if (current.name !== previousName) emit('select', current.id, current.name)
+    if (!createdId && selected.value) {
+      // 归档任一已选库后要求重新选择，避免静默缩小范围或改用第一个库。
+      if (!scopeIds.value.every(id => Object.hasOwn(names.value, id))) {
+        requireSelection = true
+        selected.value = ''
+        select()
+        error.value = '所选知识库已不可用，请重新选择检索范围。'
+        return
+      }
       await refresh()
       return
     }
-    // 管理页可能归档了当前库，不能自动把原问题发往另一个库。
-    const choice = !id && !restoredSelection ? libraries.value[0] : current
+    const choice = createdId ? libraries.value.find(item => item.id === createdId)
+      : requireSelection ? undefined : libraries.value[0]
     selected.value = choice?.id ?? ''
     select()
   } catch (cause) {
@@ -354,14 +361,14 @@ onBeforeUnmount(() => {
 <template>
   <aside class="knowledge-panel" aria-label="知识库与文档">
     <div class="scope-heading">
-      <label for="knowledge-scope">检索范围</label>
+      <label for="knowledge-scope">{{ managing ? '管理知识库' : '检索范围' }}</label>
       <button type="button" class="text-button" :disabled="loading || !!directory" @click="loadLibraries()">
         <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <path d="M20 10a8 8 0 1 0-1.4 7M20 4v6h-6" />
         </svg>刷新
       </button>
     </div>
-    <select id="knowledge-scope" v-model="selected" aria-label="检索范围" @change="select">
+    <select id="knowledge-scope" v-model="selected" @change="select()">
       <option v-if="!selected" value="">{{ libraries.length ? '请选择知识库' : '暂无可用知识库' }}</option>
       <option
         v-for="library in libraries"
@@ -371,6 +378,20 @@ onBeforeUnmount(() => {
         {{ library.name }}
       </option>
     </select>
+    <details v-if="!managing && selected && otherLibraries.length" class="extra-libraries">
+      <summary>
+        {{ additional.length ? '已选 ' + scopeIds.length + ' 个知识库' : '跨库检索与问答' }}
+      </summary>
+      <p class="fine-print">勾选一起查询的库。切换上方知识库后恢复单库检索。</p>
+      <div class="library-options">
+        <label v-for="item in otherLibraries" :key="item.id" class="check-option">
+          <input v-model="additional" type="checkbox" :value="item.id"
+            :disabled="scopeIds.length >= 100 && !additional.includes(item.id)" />
+          {{ item.name }}
+        </label>
+      </div>
+      <p v-if="scopeIds.length >= 100" class="fine-print">一次最多查询 100 个知识库。</p>
+    </details>
     <p v-if="!managing && error" class="error" role="alert">{{ error }}</p>
     <slot />
     <div v-if="!managing" class="published">
@@ -378,6 +399,7 @@ onBeforeUnmount(() => {
         <h3>已发布文档 <span>{{ published.length }}</span></h3>
         <button type="button" class="text-button" @click="emit('manage')">管理文档</button>
       </div>
+      <p v-if="additional.length" class="fine-print">仅展示「{{ names[selected] }}」的文档</p>
       <ul v-if="published.length" class="published-files">
         <li v-for="doc in published" :key="doc.id">
           <button type="button" :title="doc.name" @click="preview(doc)">
@@ -572,6 +594,11 @@ onBeforeUnmount(() => {
 .scope-heading h3 span { margin-left: 4px; color: #66756f; font-size: 13px; font-weight: 400; }
 .scope-heading .text-button { display: inline-flex; align-items: center; gap: 4px; padding: 6px 2px; color: #146451; font-size: 13px; }
 #knowledge-scope { width: 100%; min-width: 0; margin-top: 8px; text-overflow: ellipsis; }
+.extra-libraries { grid-column: 1 / -1; margin-top: 10px; font-size: 14px; overflow-wrap: anywhere; }
+.extra-libraries summary { color: #146451; cursor: pointer; font-weight: 500; }
+.library-options { max-height: min(30vh, 220px); overflow-y: auto; }
+.library-options label { cursor: pointer; }
+.library-options input { flex: none; }
 .published,
 .library-totals { margin-top: 24px; padding-top: 14px; border-top: 1px solid #dfe7e3; }
 .library-totals { display: grid; grid-template-columns: 1fr auto; gap: 14px; font-size: 14px; color: #66756f; }

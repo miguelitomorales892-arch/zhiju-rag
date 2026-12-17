@@ -6,7 +6,7 @@ import LoginPanel from '../src/components/LoginPanel.vue'
 import { ApiClient } from '../src/api/client'
 
 afterEach(() => vi.unstubAllGlobals())
-const props = { client: new ApiClient('alice', () => undefined), knowledgeBase: 'A', libraryName: 'A', invalidation: 0 }
+const props = { client: new ApiClient('alice', () => undefined), scope: { ids: ['A'], names: { A: 'A' } }, invalidation: 0 }
 function source(id: string, version = 'v2', state = 'current') {
   return { document_id: 'd' + id, generation_id: id, filename: id + '.txt', product_version: version, chunk_count: 1, state }
 }
@@ -41,6 +41,34 @@ it('版本组跨目录分页完整选择，比较和摘要均发送明确的代�
   wrapper.unmount()
 })
 
+it('跨库比较按库标明同名资料，版本组提交两个库的明确代次', async () => {
+  const scope = { ids: ['A', 'B'], names: { A: '服务端', B: '客户端' } }
+  const submit = vi.fn()
+  vi.stubGlobal('fetch', vi.fn(async (url: string, init: RequestInit) => {
+    if (url.includes('/comparison-sources')) {
+      const id = url.includes('/A/') ? 'A' : 'B'
+      return Response.json([{ ...source(id), knowledge_base_id: id, filename: '参数.md' }])
+    }
+    submit(JSON.parse(String(init.body)))
+    return new Response('event: done\ndata: {"status":"answered","answer":"参数不同","citation_ids":[]}\n\n')
+  }))
+  const wrapper = mount(ChatPanel, { props: { ...props, scope }, global: { stubs: { ConversationPanel: true } } })
+  await wrapper.get('.temporary-toggle').trigger('click')
+  await wrapper.get('[aria-label="任务类型"]').setValue('compare')
+  await flushPromises()
+  const choices = wrapper.get('.scope-choices')
+  expect(choices.text()).toContain('服务端 · 参数.md')
+  expect(choices.text()).toContain('客户端 · 参数.md')
+  await choices.get('button').trigger('click')
+  await wrapper.get('#question').setValue('有什么不同？')
+  await wrapper.get('.question-form').trigger('submit')
+  await flushPromises()
+  expect(submit).toHaveBeenCalledWith(expect.objectContaining({
+    knowledge_base_ids: ['A', 'B'], task: 'compare', generation_ids: ['A', 'B'],
+  }))
+  wrapper.unmount()
+})
+
 it('切换知识库时取消旧目录请求并清空旧范围', async () => {
   let finish: (res: Response) => void = () => {}
   let signal: AbortSignal | undefined
@@ -54,7 +82,7 @@ it('切换知识库时取消旧目录请求并清空旧范围', async () => {
   const wrapper = mount(ChatPanel, { props, global: { stubs: { ConversationPanel: true } } })
   await wrapper.get('[aria-label="任务类型"]').setValue('summary')
   await flushPromises()
-  await wrapper.setProps({ knowledgeBase: 'B', libraryName: 'B' })
+  await wrapper.setProps({ scope: { ids: ['B'], names: { B: 'B' } } })
   expect(signal?.aborted).toBe(true)
   await wrapper.get('[aria-label="任务类型"]').setValue('summary')
   await flushPromises()
@@ -105,7 +133,7 @@ it('恢复会话同步侧栏、检索筛选和文档版本，原库不可访问�
   const scoped = { id: 'scopeChat', title: '版本摘要', scope: {
     knowledge_base_ids: ['B'], task: 'summary', product_versions: ['v1'], options: { product_version: 'v1', document_types: ['markdown', 'pdf'] },
   } }
-  const archived = { id: 'archived', title: '已归档库', scope: { knowledge_base_ids: ['archived'], task: 'qa' } }
+  const archived = { id: 'archived', title: '已归档库', scope: { knowledge_base_ids: ['B', 'archived'], task: 'qa' } }
   vi.stubGlobal('fetch', vi.fn(async (url: string, init: RequestInit) => {
     if (url.includes('/knowledge-bases?')) return Response.json(['A', 'B'].map(id => ({ id, name: id, status: 'active' })))
     if (url.endsWith('/auth/me')) return Response.json({ id: 'a', username: 'a', is_admin: false })

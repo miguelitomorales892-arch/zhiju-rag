@@ -3,11 +3,13 @@ import HistoryFeedback from './HistoryFeedback.vue'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { ApiClient, errorMessage } from '../api/client'
 import type { Citation } from '../api/chat'
+import { scopeLabel, sourceLabel, type LibraryScope } from '../api/knowledge'
 import { clickedCitation, renderAnswer } from '../api/markdown'
 import { statusLabels, type Conversation, type Turn } from '../api/conversations'
 
 const props = defineProps<{
   client: ApiClient
+  scope: LibraryScope
   sidebar?: HTMLElement | null
   selected?: Conversation
   completed: boolean
@@ -177,12 +179,12 @@ onBeforeUnmount(() => { lifecycle.abort(); reading?.abort() })
         <article class="answer-body" @click="openHistoryCitation($event, turn)" v-html="renderAnswer(turn.answer, turn.citations.map(c => c.id))"></article>
         <HistoryFeedback :key="turn.id" :client="client" :turn-id="turn.id"/>
         <div class="source-chips"><button v-for="cite in turn.citations.filter(c => turn.answer.includes('[' + c.id + ']'))" :key="cite.id" @click="emit('source', cite)">
-          [{{ cite.id }}] {{ cite.filename }} · {{ cite.product_version ?? '未知版本' }} · 第 {{ cite.start_line }}–{{ cite.end_line }} 行
+          [{{ cite.id }}] {{ sourceLabel(scope, cite) }} · {{ cite.product_version ?? '未知版本' }} · 第 {{ cite.start_line }}–{{ cite.end_line }} 行
         </button></div>
       </template>
       <details class="request-detail"><summary>本轮检索信息</summary><p>原问题：{{ turn.question }}</p>
         <p>检索问题：{{ turn.retrieval_question || '未执行' }}</p>
-        <p>知识库：{{ turn.scope.knowledge_base_ids?.join('、') || '未记录' }} · 任务：{{ turn.scope.deep_search ? '深入检索' : turn.scope.task ?? 'qa' }}</p>
+        <p>知识库：{{ scopeLabel(scope, turn.scope.knowledge_base_ids ?? []) || '未记录' }} · 任务：{{ turn.scope.deep_search ? '深入检索' : turn.scope.task ?? 'qa' }}</p>
         <template v-if="!turn.scope.task || turn.scope.task === 'qa'">
           <p>产品版本：{{ turn.scope.options?.unknown_version ? '仅未知版本' : turn.scope.options?.product_version || '不限' }}</p>
           <p>项目标签：{{ turn.scope.options?.project_tag || '不限' }}</p>

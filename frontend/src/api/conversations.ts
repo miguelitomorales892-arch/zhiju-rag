@@ -27,6 +27,7 @@ export interface Turn {
   scope: SavedScope
 }
 export interface ComparisonSource {
+  knowledge_base_id: string
   document_id: string
   generation_id: string
   filename: string

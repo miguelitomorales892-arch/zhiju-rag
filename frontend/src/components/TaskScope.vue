@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { ApiClient, errorMessage } from '../api/client'
+import { sourceLabel, type LibraryScope } from '../api/knowledge'
 import { type ComparisonSource, type TaskRange, type Task } from '../api/conversations'
 
-const props = defineProps<{ client: ApiClient; knowledgeBase: string; invalidation: number }>()
+const props = defineProps<{ client: ApiClient; scope: LibraryScope; invalidation: number }>()
 const range = defineModel<TaskRange>({ required: true })
 const emit = defineEmits<{ ready: [value: boolean, generationIds: string[]] }>()
 const sources = ref<ComparisonSource[]>([])
@@ -22,21 +23,27 @@ const generationIds = computed(() => range.value.product_versions.length
   : range.value.generation_ids)
 watch([ready, generationIds], ([canSubmit, ids]) => emit('ready', canSubmit, ids), { immediate: true })
 
-watch([() => props.client, () => props.knowledgeBase, () => range.value.task !== 'qa', () => props.invalidation, retry],
-  async ([client, kb, scoped], _, onCleanup) => {
+watch([() => props.client, () => props.scope.ids, () => range.value.task !== 'qa', () => props.invalidation, retry],
+  async ([client, ids, scoped], _, onCleanup) => {
     sources.value = []
     error.value = ''
     loading.value = false
-    if (!scoped || !kb) return
+    if (!scoped || !ids.length) return
     const controller = new AbortController()
     onCleanup(() => controller.abort())
     loading.value = true
     try {
-      const all = await client.listAll<ComparisonSource>(
-        `/knowledge-bases/${encodeURIComponent(kb)}/comparison-sources`,
-        controller.signal,
-      )
-      if (!controller.signal.aborted) sources.value = all
+      // 只在比较或摘要时逐库加载，避免并发请求过多或提供不完整的版本组。
+      const all: ComparisonSource[] = []
+      for (const id of ids) {
+        const items = await client.listAll<ComparisonSource>(
+          `/knowledge-bases/${encodeURIComponent(id)}/comparison-sources`,
+          controller.signal,
+        )
+        if (controller.signal.aborted) return
+        all.push(...items)
+      }
+      sources.value = all
     } catch (cause) {
       if (!controller.signal.aborted) error.value = errorMessage(cause)
     } finally {
@@ -89,7 +96,7 @@ function byVersion(version: string): string[] {
       <label v-for="s in sources" :key="s.generation_id" class="check-option">
         <input type="checkbox" :checked="selected.some(item => item.generation_id === s.generation_id)"
           @change="toggle([s.generation_id])">
-        {{ s.filename }} · {{ s.product_version ?? '未知版本' }} · {{ s.state === 'historical' ? '历史代次' : '当前代次' }}
+        {{ sourceLabel(scope, s) }} · {{ s.product_version ?? '未知版本' }} · {{ s.state === 'historical' ? '历史代次' : '当前代次' }}
         · {{ s.generation_id.slice(0, 8) }} · {{ s.chunk_count }} 段
       </label>
       <p class="fine-print" role="status">已选 {{ selected.length }} 项<span v-if="selected.length > 8">，请缩小至最多 8 项</span>。</p>

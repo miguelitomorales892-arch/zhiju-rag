@@ -6,7 +6,7 @@ import { ApiClient } from '../src/api/client'
 afterEach(() => vi.unstubAllGlobals())
 
 const props = {
-  client: new ApiClient('test', () => undefined), knowledgeBase: 'kb',
+  client: new ApiClient('test', () => undefined), scope: { ids: ['kb'], names: { kb: '资料库' } },
   admin: false, invalidation: 0,
 }
 
@@ -40,7 +40,7 @@ it('检索入口直接可用，原文定位与转到问答均使用本次结果�
   await results.get('.ask-button').trigger('click')
   expect(wrapper.emitted('ask')?.[0]).toEqual(['端口配置'])
   expect(fetchMock).toHaveBeenCalledTimes(1)
-  await wrapper.setProps({ knowledgeBase: 'another' })
+  await wrapper.setProps({ scope: { ids: ['another'], names: { another: '新库' } } })
   expect(input.element.value).toBe('')
   expect(wrapper.find('.retrieval-results').exists()).toBe(false)
   wrapper.unmount()
@@ -71,10 +71,7 @@ it('重排与扩展开关共享给问答，降级有明确提示', async () => {
     results: [], mode: 'hybrid', request_id: 'test', rerank_status: 'fallback_timeout',
   })))
   vi.stubGlobal('fetch', fetchMock)
-  const wrapper = mount(RetrievalPanel, { props: {
-    client: new ApiClient('test', () => undefined), knowledgeBase: 'kb',
-    admin: false, invalidation: 0,
-  } })
+  const wrapper = mount(RetrievalPanel, { props })
   await wrapper.get('[aria-label="重排优化"]').setValue('true')
   await wrapper.get('[aria-label="补充相邻上下文"]').setValue('true')
   expect(wrapper.emitted('options')?.at(-1)?.[0]).toMatchObject({ rerank: true, expand_context: true })
@@ -98,14 +95,7 @@ it('筛选改变中止旧检索，迟到结果不会覆盖当前界面', async (
       })
     }),
   )
-  const wrapper = mount(RetrievalPanel, {
-    props: {
-      client: new ApiClient('test', () => undefined),
-      knowledgeBase: 'kb',
-      admin: false,
-      invalidation: 0,
-    },
-  })
+  const wrapper = mount(RetrievalPanel, { props })
   await wrapper.get('input[aria-label="检索问题"]').setValue('ERR_AUTH_401')
   await wrapper.get('form').trigger('submit')
   await wrapper.get('select[aria-label="检索方式"]').setValue('keyword')
@@ -136,14 +126,7 @@ it('管理员可独立调试，未知版本条件不会发送具体版本', asyn
       ),
     )
   vi.stubGlobal('fetch', fetchMock)
-  const wrapper = mount(RetrievalPanel, {
-    props: {
-      client: new ApiClient('test', () => undefined),
-      knowledgeBase: 'kb',
-      admin: true,
-      invalidation: 0,
-    },
-  })
+  const wrapper = mount(RetrievalPanel, { props: { ...props, admin: true } })
   await wrapper.get('input[aria-label="检索问题"]').setValue('版本')
   await wrapper.get('input[aria-label="仅未知版本"]').setValue(true)
   await wrapper.get('input[aria-label="显示检索诊断"]').setValue(true)

@@ -3,7 +3,7 @@ import { computed, nextTick, onBeforeUnmount, ref, shallowRef, watch } from 'vue
 import { ApiClient, ApiError, errorMessage } from '../api/client'
 import type { SourceTarget } from '../api/chat'
 
-const props = defineProps<{ client: ApiClient; citation: SourceTarget | null }>()
+const props = defineProps<{ client: ApiClient; citation: SourceTarget | null; label?: string | null }>()
 const emit = defineEmits<{ unavailable: []; close: [] }>()
 const reference = computed(() => props.citation && 'start_line' in props.citation ? props.citation : null)
 const pageSize = 200
@@ -136,7 +136,7 @@ onBeforeUnmount(() => active?.abort())
         </button>
       </header>
 
-      <h3 class="source-filename">{{ citation.filename }}</h3>
+      <h3 class="source-filename">{{ label ?? citation.filename }}</h3>
       <p v-if="reference" class="source-location">
         <span v-if="reference.title_path.length">{{ reference.title_path.join(' / ') }}</span>
         第 {{ reference.start_line }}–{{ reference.end_line }} 行

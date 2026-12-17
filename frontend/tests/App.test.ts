@@ -8,6 +8,64 @@ import type { ApiClient } from "../src/api/client";
 
 afterEach(() => vi.unstubAllGlobals());
 
+it("跨库检索、带到问答和恢复历史共用范围，同名资料标明来源，缺库时停止发送", async () => {
+  const libraries = ["网关", "数据库", "其他"].map(name => ({ id: name, name, status: "active" }));
+  const scope = { knowledge_base_ids: ["网关", "数据库"] };
+  const saved = { id: "c", title: "排查超时", scope };
+  const hits = scope.knowledge_base_ids.map((id, index) => ({
+    knowledge_base_id: id, id: "E" + (index + 1), chunk_id: id, filename: "指南.md",
+    start_line: 1, end_line: 2, text: "连接超时",
+  }));
+  const request = vi.fn();
+  vi.stubGlobal("fetch", vi.fn(async (url: string, init: RequestInit) => {
+    if (url.endsWith("/auth/me")) return Response.json({ id: "1", username: "reader", is_admin: false });
+    if (url.includes("/knowledge-bases?")) return Response.json(libraries);
+    if (url.endsWith("/conversations")) return Response.json([saved]);
+    if (url.includes("/conversations/c?")) return Response.json({ ...saved, turns: [] });
+    if (url.endsWith("/retrieval/search") || url.endsWith("/chat/stream")) {
+      request(JSON.parse(String(init.body)));
+      if (url.endsWith("/retrieval/search")) return Response.json({ results: hits });
+      return new Response(
+        "event: evidence\ndata: " + JSON.stringify({ citations: hits }) + "\n\n" +
+        'event: done\ndata: {"status":"answered","answer":"检查连接[E2]","citation_ids":["E2"]}\n\n'
+      );
+    }
+    return Response.json(url.endsWith("/health") ? { status: "ok" } : []);
+  }));
+  const wrapper = mount(App);
+  await flushPromises();
+  await wrapper.get('.extra-libraries input[value="数据库"]').setValue(true);
+  await wrapper.get(".workspace-nav button:nth-child(2)").trigger("click");
+  await wrapper.get('[aria-label="检索问题"]').setValue("连接超时");
+  await wrapper.get(".search-form").trigger("submit");
+  await flushPromises();
+  expect(request).toHaveBeenLastCalledWith(expect.objectContaining({ ...scope, query: "连接超时" }));
+  expect(wrapper.findAll(".result-title").map(item => item.text())).toEqual([
+    expect.stringContaining("网关 · 指南.md"), expect.stringContaining("数据库 · 指南.md"),
+  ]);
+  await wrapper.get(".ask-button").trigger("click");
+  await wrapper.get(".temporary-toggle").trigger("click");
+  await wrapper.get(".question-form").trigger("submit");
+  await flushPromises();
+  expect(request).toHaveBeenLastCalledWith(expect.objectContaining({ ...scope, question: "连接超时" }));
+  expect(wrapper.get(".source-chips").text()).toContain("数据库 · 指南.md");
+  await wrapper.get("#knowledge-scope").setValue("其他");
+  expect(wrapper.find(".retrieval-results").exists()).toBe(false);
+  await wrapper.get(".history-title").trigger("click");
+  await flushPromises();
+  expect(wrapper.text()).toContain("当前范围：网关、数据库");
+  await wrapper.get("#question").setValue("为什么？");
+  await wrapper.get(".question-form").trigger("submit");
+  await flushPromises();
+  expect(request).toHaveBeenLastCalledWith(expect.objectContaining({ ...scope, conversation_id: "c" }));
+  libraries[1].status = "archived";
+  await wrapper.get(".scope-heading button").trigger("click");
+  await flushPromises();
+  expect(wrapper.get("#question").attributes("disabled")).toBeDefined();
+  expect(wrapper.get("#knowledge-scope").element).toHaveProperty("value", "");
+  wrapper.unmount();
+});
+
 it("检索和问答共享筛选，带回检索词前确认替换草稿，保留检索结果且不自动发送", async () => {
   const fetchMock = vi.fn(async (url: string) => {
     if (url.endsWith("/auth/me")) return Response.json({ id: "1", username: "reader", is_admin: false });
@@ -166,7 +224,7 @@ it("窄屏可往返原文，临时读取失败保留回答，权限失效则清�
   }));
   const wrapper = mount(App, { attachTo: document.body, global: { stubs: { LoginPanel: true, KnowledgePanel: true, RetrievalPanel: true } } });
   await flushPromises();
-  wrapper.getComponent(KnowledgePanel).vm.$emit("select", "kb", "资料库");
+  wrapper.getComponent(KnowledgePanel).vm.$emit("select", { ids: ["kb"], names: { kb: "资料库" } });
   await flushPromises();
   await wrapper.get(".temporary-toggle").trigger("click");
   await wrapper.get("#question").setValue("如何配置？");

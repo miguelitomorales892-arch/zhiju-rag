@@ -2,11 +2,12 @@
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { ApiClient, errorMessage } from '../api/client'
 import type { Citation } from '../api/chat'
+import { scopeLabel, sourceLabel, type LibraryScope } from '../api/knowledge'
 import { activeFilterCount, type SearchOptions, type SearchResponse, type SearchHit } from '../api/retrieval'
 
 const props = defineProps<{
   client: ApiClient
-  knowledgeBase: string
+  scope: LibraryScope
   admin: boolean
   invalidation: number
   chatBusy?: boolean
@@ -80,14 +81,14 @@ watch(
   },
   { immediate: true },
 )
-watch(() => props.knowledgeBase, () => {
+watch(() => props.scope.ids, (ids, previous) => {
   reset()
-  query.value = ''
+  if (ids[0] !== previous[0]) query.value = ''
 })
 watch(() => props.invalidation, reset)
 watch(debug, reset)
 async function search(): Promise<void> {
-  if (!props.knowledgeBase || !query.value.trim() || busy.value) return
+  if (!props.scope.ids.length || !query.value.trim() || busy.value) return
   reset()
   emit('clear')
   const controller = new AbortController()
@@ -103,7 +104,7 @@ async function search(): Promise<void> {
         signal: controller.signal,
         body: JSON.stringify({
           query: term,
-          knowledge_base_ids: [props.knowledgeBase],
+          knowledge_base_ids: props.scope.ids,
           options: options.value,
         }),
       },
@@ -130,6 +131,7 @@ onBeforeUnmount(reset)
   <section class="retrieval-panel" aria-labelledby="retrieval-title">
     <h1 id="retrieval-title">资料检索</h1>
     <p class="intro">在已发布的资料中查找原文，不会调用回答模型。</p>
+    <p v-if="scope.ids.length > 1" class="hint">当前范围：{{ scopeLabel(scope) }}</p>
     <form class="search-form" role="search" @submit.prevent="search">
       <div class="search-input">
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -139,7 +141,7 @@ onBeforeUnmount(reset)
         <input v-model="query" type="search" aria-label="检索问题" maxlength="4096"
           placeholder="输入关键词或问题" required />
       </div>
-      <button class="primary" :disabled="busy || !knowledgeBase || !query.trim()">
+      <button class="primary" :disabled="busy || !scope.ids.length || !query.trim()">
         {{ busy ? '检索中…' : '检索' }}
       </button>
     </form>
@@ -224,7 +226,7 @@ onBeforeUnmount(reset)
         <li v-for="(hit, index) in result.results" :key="hit.chunk_id">
           <h3>
             <button class="result-title" type="button" @click="showSource(hit, index)">
-              <span>{{ hit.filename }}</span>
+              <span>{{ sourceLabel(scope, hit) }}</span>
               <span>查看原文 <span aria-hidden="true">↗</span></span>
             </button>
           </h3>
@@ -253,20 +255,20 @@ onBeforeUnmount(reset)
           去重 {{ result.context.dropped_duplicates }} 段，截断 {{ result.context.truncated_fragments }} 段。</p>
         <ol>
           <li v-for="candidate in result.candidates" :key="candidate.chunk_id">
-            {{ candidate.filename }} · 召回第 {{ candidate.retrieval_rank }} 名 →
+            {{ sourceLabel(scope, candidate) }} · 召回第 {{ candidate.retrieval_rank }} 名 →
             重排第 {{ candidate.rerank_rank ?? '—' }} 名（{{ candidate.rerank_score ?? '—' }}）
           </li>
         </ol>
         <div v-for="citation in result.context_preview" :key="citation.id">
           <button class="text-button" type="button" @click="emit('source', citation)">
-            {{ citation.id }} · {{ citation.filename }} · 第 {{ citation.start_line }}–{{ citation.end_line }} 行
+            {{ citation.id }} · {{ sourceLabel(scope, citation) }} · 第 {{ citation.start_line }}–{{ citation.end_line }} 行
           </button>
           <p>{{ citation.text.slice(0, 240) }}</p>
         </div>
       </details>
     </div>
     <p v-else class="empty">
-      {{ knowledgeBase ? '检索后可在这里预览匹配片段，查看原文和行号。' : '请先选择一个知识库。' }}
+      {{ scope.ids.length ? '检索后可在这里预览匹配片段，查看原文和行号。' : '请先选择知识库。' }}
     </p>
   </section>
 </template>

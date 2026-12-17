@@ -4,6 +4,7 @@ import type { ApiClient } from './client'
 
 export interface Citation {
   id: string
+  knowledge_base_id: string
   document_id: string
   generation_id: string
   upload_id: string
@@ -129,7 +130,7 @@ export async function* readChatEvents(
 export async function* ask(
   client: ApiClient,
   question: string,
-  knowledgeBase: string,
+  knowledgeBaseIds: string[],
   signal: AbortSignal,
   options?: SearchOptions,
   context?: Partial<TaskRange> & { conversation_id?: string },
@@ -140,7 +141,7 @@ export async function* ask(
       method: 'POST',
       body: JSON.stringify({
         question,
-        knowledge_base_ids: [knowledgeBase],
+        knowledge_base_ids: knowledgeBaseIds,
         options,
         ...context,
       }),

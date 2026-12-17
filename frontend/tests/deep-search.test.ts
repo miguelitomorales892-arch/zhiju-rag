@@ -4,7 +4,7 @@ import { ApiClient } from '../src/api/client'
 import ChatPanel from '../src/components/ChatPanel.vue'
 
 const props = {
-  client: new ApiClient('test', () => undefined), knowledgeBase: 'kb', libraryName: '手册库',
+  client: new ApiClient('test', () => undefined), scope: { ids: ['kb'], names: { kb: '手册库' } },
   invalidation: 0, searchOptions: { product_version: 'v2', project_tag: '网关' },
 }
 const citation = {

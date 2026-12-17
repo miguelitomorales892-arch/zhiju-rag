@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { activeFilterCount, type SearchOptions } from '../api/retrieval'
+import { scopeLabel, sourceLabel, type LibraryScope } from '../api/knowledge'
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import { ApiClient, ApiError, errorMessage } from '../api/client'
 import { ask, readDeepProgress, totalReservedTokens, type Citation, type DeepProgress } from '../api/chat'
@@ -14,8 +15,7 @@ import { clickedCitation, renderAnswer } from '../api/markdown'
 const props = defineProps<{
   client: ApiClient
   sidebar?: HTMLElement | null
-  knowledgeBase: string
-  libraryName: string
+  scope: LibraryScope
   invalidation: number
   restoreScope?: (scope: SavedScope) => boolean
   searchOptions?: SearchOptions
@@ -78,7 +78,7 @@ function focusQuestion(): void {
   input.value?.focus()
 }
 function useQuery(query: string): boolean {
-  if (busy.value || !props.knowledgeBase) return false
+  if (busy.value || !props.scope.ids.length) return false
   if (question.value.trim() && question.value !== submitted.value && question.value !== query &&
       !window.confirm('用检索词替换当前未发送的问题？')) return false
   if (range.value.task !== 'qa') range.value = emptyRange()
@@ -137,7 +137,8 @@ function choose(item?: Conversation): void {
     if (!item) focusQuestion()
   })
   if (!scope?.knowledge_base_ids?.length) return
-  const restored = props.restoreScope ? props.restoreScope(scope) : scope.knowledge_base_ids[0] === props.knowledgeBase
+  const restored = props.restoreScope ? props.restoreScope(scope)
+    : scope.knowledge_base_ids.join() === props.scope.ids.join()
   if (!restored) {
     scopeNotice.value = '原知识库范围已不可用。请选择可用知识库后再继续。'
     return
@@ -195,7 +196,7 @@ function clearTurn(): void {
   question.value = ''
 }
 async function submit(): Promise<void> {
-  if (busy.value || !rangeReady.value || !props.knowledgeBase || !question.value.trim()) return
+  if (busy.value || !rangeReady.value || !props.scope.ids.length || !question.value.trim()) return
   reset()
   scopeNotice.value = ''
   const controller = new AbortController()
@@ -216,7 +217,7 @@ async function submit(): Promise<void> {
     for await (const event of ask(
       props.client,
       submitted.value,
-      props.knowledgeBase,
+      props.scope.ids,
       controller.signal,
       submittedOptions.value,
       {
@@ -303,11 +304,13 @@ function clickCitation(event: MouseEvent): void {
   const citation = clickedCitation(event, cited.value)
   if (citation) emit('source', citation)
 }
-watch(() => props.knowledgeBase, (kb, old) => {
-  clearTurn()
+watch(() => props.scope.ids, (ids, previous) => {
+  // 增减附加库时可以继续编辑草稿，但旧范围的回答与在途请求必须清除。
+  if (ids[0] !== previous[0] || question.value === submitted.value) question.value = ''
+  reset()
   if (!restoring) {
     if (range.value.task !== 'qa') range.value = emptyRange()
-    if (kb && old) scopeNotice.value = '知识库已变更，将按新范围检索。'
+    scopeNotice.value = ids.length && previous.length ? '知识库已变更，将按新范围检索。' : ''
   }
   refreshHistory()
 })
@@ -340,7 +343,7 @@ onBeforeUnmount(() => active?.abort())
     <div class="chat-heading">
       <div>
         <h1>知识问答</h1>
-        <p v-if="libraryName" class="muted">当前范围：<strong>{{ libraryName }}</strong></p>
+        <p v-if="scope.ids.length" class="muted">当前范围：<strong>{{ scopeLabel(scope) }}</strong></p>
       </div>
       <div class="chat-tools">
         <button class="temporary-toggle" :aria-pressed="temporary" :disabled="busy" @click="toggleTemporary">
@@ -354,17 +357,17 @@ onBeforeUnmount(() => active?.abort())
       </div>
     </div>
     <MemoryPanel v-if="showMemories" :client="client"/>
-    <ConversationPanel :client="client" :sidebar="sidebar" :selected="conversation" :live-turn="liveTurn"
+    <ConversationPanel :client="client" :sidebar="sidebar" :selected="conversation" :live-turn="liveTurn" :scope="scope"
       :completed="state === 'done'" :revision="historyRevision"
       @select="choose" @source="emit('source', $event)" @unavailable="clearTurn"/>
-    <p v-if="!knowledgeBase" class="notice">
+    <p v-if="!scope.ids.length" class="notice">
       请先选择知识库。
       <button class="text-button" @click="emit('manage')">打开文档管理</button>
     </p>
     <div v-if="submitted" class="conversation" :class="{ comparison: range.task === 'compare' }">
       <div class="question-bubble">{{ submitted }}</div>
       <DeepSearchTrace v-if="deepProgress || deepTimedOut" :progress="deepProgress" :citations="citations"
-        :library-name="libraryName" :options="submittedOptions" :timed-out="deepTimedOut" />
+        :scope="scope" :options="submittedOptions" :timed-out="deepTimedOut" />
       <div v-if="answer || resultStatus" class="answer-label">
         <span>知据</span>
         {{ resultStatus ? labels[resultStatus] ?? '结果状态未知' : '回答尚未完成' }}
@@ -387,7 +390,7 @@ onBeforeUnmount(() => active?.abort())
           :key="item.id"
           @click="emit('source', item)"
         >
-          <strong>{{ item.id }}</strong> {{ item.filename }} · {{ item.start_line }}–{{
+          <strong>{{ item.id }}</strong> {{ sourceLabel(scope, item) }} · {{ item.start_line }}–{{
             item.end_line
           }}
           行
@@ -402,7 +405,7 @@ onBeforeUnmount(() => active?.abort())
     <p v-if="error" class="error" role="alert">{{ error }}</p>
     <p v-if="retrievalNotice" class="fine-print" role="status">{{ retrievalNotice }}</p>
     <div class="question-tools">
-      <TaskScope v-model="range" :client="client" :knowledge-base="knowledgeBase" :invalidation="invalidation" @ready="setRangeReady">
+      <TaskScope v-model="range" :client="client" :scope="scope" :invalidation="invalidation" @ready="setRangeReady">
         <button v-if="range.task === 'qa'" type="button" class="filter-link" :class="{ applied: filterCount }" @click="emit('filters')">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v5l-4 2v-7Z"/></svg>
           检索筛选{{ filterCount ? ' · ' + filterCount : '' }}
@@ -420,8 +423,8 @@ onBeforeUnmount(() => active?.abort())
         @keydown.meta.enter.prevent="!$event.isComposing && submit()"
         maxlength="4096"
         rows="3"
-        :placeholder="!knowledgeBase ? '选择知识库后就能提问' : conversationId ? '继续提问，或补充上一个问题的细节…' : '输入问题，例如：服务启动失败时，先检查哪些配置？'"
-        :disabled="busy || !knowledgeBase"
+        :placeholder="!scope.ids.length ? '选择知识库后就能提问' : conversationId ? '继续提问，或补充上一个问题的细节…' : '输入问题，例如：服务启动失败时，先检查哪些配置？'"
+        :disabled="busy || !scope.ids.length"
         required
       ></textarea>
       <div class="composer-footer">
@@ -432,7 +435,7 @@ onBeforeUnmount(() => active?.abort())
         ><button
           v-else
           class="primary"
-          :disabled="!rangeReady || !knowledgeBase || !question.trim()"
+          :disabled="!rangeReady || !scope.ids.length || !question.trim()"
         >
           {{ submitLabel }}
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
@@ -443,7 +446,7 @@ onBeforeUnmount(() => active?.abort())
       <span>{{ temporary ? '仅本次提问，不保存到历史对话。' : '对话自动保存，可随时追问。' }}</span>
       <span v-if="range.task === 'qa'">{{ temporary ? '问题和相关资料会发送到 DeepSeek。' : '问题、相关记忆和资料会发送到 DeepSeek。' }}</span>
     </p>
-    <div v-if="knowledgeBase && !submitted && !conversationId && !question && range.task === 'qa'" class="example-questions">
+    <div v-if="scope.ids.length && !submitted && !conversationId && !question && range.task === 'qa'" class="example-questions">
       <h2>试试这样问</h2>
       <button v-for="example in examples" :key="example" type="button" @click="question = example; focusQuestion()">
         {{ example }}

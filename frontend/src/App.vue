@@ -4,6 +4,7 @@ import { ApiClient, ApiError, type Account } from './api/client'
 import { checkHealth } from './api/health'
 import type { SavedScope } from './api/conversations'
 import type { SourceTarget } from './api/chat'
+import { sourceLabel, type LibraryScope } from './api/knowledge'
 import LoginPanel from './components/LoginPanel.vue'
 import ProfilePanel from './components/ProfilePanel.vue'
 import KnowledgePanel from './components/KnowledgePanel.vue'
@@ -26,8 +27,7 @@ const chatSidebar = ref<HTMLElement | null>(null)
 type Workspace = 'chat' | 'search' | 'documents' | 'admin'
 const view = ref<Workspace>('chat')
 const management = computed(() => view.value === 'admin')
-const library = ref('')
-const libraryName = ref('')
+const scope = shallowRef<LibraryScope>({ ids: [], names: {} })
 const source = ref<SourceTarget | null>(null)
 const invalidation = ref(0)
 const searchOptions = ref<SearchOptions>()
@@ -40,8 +40,7 @@ function clearSession(message = '登录已失效，请重新登录。'): void {
   client.value = null
   account.value = null
   source.value = null
-  library.value = ''
-  libraryName.value = ''
+  scope.value = { ids: [], names: {} }
   searchOptions.value = undefined
   sessionNotice.value = message
 }
@@ -81,10 +80,9 @@ async function logout(): Promise<void> {
     sessionPending.value = false
   }
 }
-function selectLibrary(id: string, name: string): void {
-  library.value = id
-  libraryName.value = name
-  source.value = null
+function selectLibraries(next: LibraryScope): void {
+  if (next.ids !== scope.value.ids) source.value = null
+  scope.value = next
 }
 function navigate(destination: Workspace): void {
   if (view.value === destination) return
@@ -107,7 +105,7 @@ async function askFromSearch(query: string): Promise<void> {
 function restoreScope(scope: SavedScope): boolean {
   const ids = scope.knowledge_base_ids ?? []
   if (!ids.length) return true
-  const restored = knowledgePanel.value?.restoreLibrary(ids.length === 1 ? ids[0] : '')
+  const restored = knowledgePanel.value?.restoreLibraries(ids)
   retrievalPanel.value?.restoreOptions(scope.options ?? {})
   return !!restored
 }
@@ -218,7 +216,7 @@ onBeforeUnmount(() => {
             :managing="view === 'documents'"
             @manage="navigate('documents')"
             @preview="openSource"
-            @select="selectLibrary"
+            @select="selectLibraries"
             @changed="invalidate"
           >
             <div v-show="view === 'chat'" ref="chatSidebar" class="chat-sidebar" />
@@ -229,7 +227,7 @@ onBeforeUnmount(() => {
               ref="retrievalPanel"
               :client="client"
               :chat-busy="chatPanel?.busy"
-              :knowledge-base="library"
+              :scope="scope"
               :admin="account.is_admin"
               :invalidation="invalidation"
               @options="searchOptions = $event"
@@ -244,8 +242,7 @@ onBeforeUnmount(() => {
               :restore-scope="restoreScope"
               :search-options="searchOptions"
               :client="client"
-              :knowledge-base="library"
-              :library-name="libraryName"
+              :scope="scope"
               :invalidation="invalidation"
               @source="openSource"
               @filters="showFilters"
@@ -256,6 +253,7 @@ onBeforeUnmount(() => {
           <SourcePanel
             :client="client"
             :citation="source"
+            :label="source && sourceLabel(scope, source)"
             @unavailable="invalidate"
             @close="source = null"
           />
