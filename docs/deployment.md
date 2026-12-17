@@ -45,7 +45,41 @@ Invoke-RestMethod http://127.0.0.1:8080/api/health/database -NoProxy
 
 ## 备份
 
-建议每日备份一次、升级前额外备份，至少保留最近 7 天的可恢复副本。请自行配置备份计划和加密异机存储。下面的停机备份适合单机小库。把 `$data` 改为本实例 `DATA_ROOT` 的实际位置，使用仅管理员可访问的备份目录。确认没有活动的问答、上传、索引和删除任务，暂停其他写入程序。执行前定义上面的 `$dc` 和两个错误处理变量。
+### Windows 每日在线备份
+
+适用于本机 Compose 实例。宿主机需有[项目后端 Python 环境](environment.md)及 Docker CLI。确认 `.env` 中 `POSTGRES_HOST`、`POSTGRES_PORT`、`QDRANT_URL` 和 `DATA_ROOT` 指向此实例的本机端口和目录。运行服务期间即可备份。ZIP 包含原件、数据库、配置密钥和已发布及历史版本的向量，本身未加密。使用仓库外、仅当前账号和系统可读写的专用目录。异机存放时另行加密。
+
+从仓库根目录激活项目 Python 环境后运行。以下示例使用新目录，已有受限目录可直接赋给 `$backupDir`。
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$PSNativeCommandUseErrorActionPreference = $true
+$backupDir = (New-Item -ItemType Directory -Path '../.local/backups/daily').FullName
+$user = [System.Security.Principal.WindowsIdentity]::GetCurrent()
+icacls $backupDir /inheritance:r /grant:r ("*" + $user.User.Value + ":(OI)(CI)F") '*S-1-5-18:(OI)(CI)F'
+$py = (Get-Command python.exe).Source
+$source = (Resolve-Path 'backend/src').Path
+Push-Location $source
+try { & $py -B -X utf8 -m zhiju.cli.backup save $backupDir } finally { Pop-Location }
+```
+
+首次验证后注册一次计划任务。使用当前 Windows 登录会话，电脑需开机且 Docker 可用。错过计划时间时尝试补跑，失败后每隔 10 分钟最多重试 3 次。可通过 `Get-ScheduledTaskInfo` 查看最近结果，0 表示成功。
+
+```powershell
+$taskName = 'ZhiJu-DailyBackup'
+$action = New-ScheduledTaskAction -Execute (Join-Path (Split-Path $py) 'pythonw.exe') -WorkingDirectory $source -Argument ('-B -X utf8 -m zhiju.cli.backup save "' + $backupDir + '"')
+$trigger = New-ScheduledTaskTrigger -Daily -At '03:00'
+$account = New-ScheduledTaskPrincipal -UserId $user.Name -LogonType Interactive -RunLevel Limited
+$options = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -MultipleInstances IgnoreNew -RestartCount 3 -RestartInterval (New-TimeSpan -Minutes 10) -ExecutionTimeLimit (New-TimeSpan -Hours 2)
+Register-ScheduledTask -TaskName $taskName -Action $action -Trigger $trigger -Principal $account -Settings $options
+Get-ScheduledTaskInfo -TaskName $taskName
+```
+
+每天生成 `zhiju-YYYY-MM-DD.zip`，同日成功后替换当日副本，按日期保留最近 7 个成功备份日。数据库导出和原件、向量清单共用同一只读快照。缺件、向量缺失或归档校验失败时不发布新包。仅轮换带本工具标记的日备份，升级前请将需要长期保留的副本另存。以最近成功包内 `backup-time.txt` 为恢复点，连续关机或任务失败时可能丢失超过一天的变更。
+
+### 手工停机备份
+
+只使用 Docker 的单机环境可以在维护窗口备份。把 `$data` 改为本实例 `DATA_ROOT` 的实际位置，使用仅管理员可访问的备份目录。确认没有活动的问答、上传、索引和删除任务，暂停其他写入程序。执行前定义上面的 `$dc` 和两个错误处理变量。
 
 ```powershell
 $data = (Resolve-Path '../.local/development').Path
@@ -63,11 +97,19 @@ try {
 }
 ```
 
-PowerShell 7.4+ 才可在这里用 `>` 保留二进制输出。数据库包含账号、权限、会话、配置版本和文档记录，原件和索引必须来自同一静止时段。Redis 只承担任务派发，由调度器根据数据库状态恢复。私有配置和数据库备份均含敏感信息。请一并保存实际版本的源码、OCR 资源和 tokenizer。Windows 挂载目录上的在线向量快照可能下载成功却无法还原，优先使用上述同版本停机备份。
+PowerShell 7.4+ 才可在这里用 `>` 保留二进制输出。数据库包含账号、权限、会话、配置版本和文档记录，直接复制原件和索引目录时须暂停写入。Redis 只承担任务派发，由调度器根据数据库状态恢复。私有配置和数据库备份均含敏感信息。请一并保存实际版本的源码、OCR 资源和 tokenizer。Windows 挂载目录上的 Qdrant 原生在线快照可能下载成功却无法还原。日备份按片段导出向量，不依赖原生快照。
 
 ## 恢复到隔离位置
 
-使用备份对应的代码、镜像和配置版本。先建立新的私有配置文件，设置新的项目名、空数据目录、数据库名、独立凭据和未占用的 PostgreSQL、Redis、Qdrant、Web 宿主端口。恢复演练应清空外部模型凭据并将模型日预算设为 0。以下命令使用备份目录变量 `$backup`，要求 `restore.env` 中的 `DATA_ROOT` 与 `$target` 相同。
+使用备份对应的代码、镜像和配置版本。先建立新的私有配置文件 `../.local/restore.env`，设置新的项目名、空数据目录、数据库名、独立凭据和未占用的 PostgreSQL、Redis、Qdrant、Web 宿主端口。确保 `QDRANT_URL` 指向独立实例的回环地址和新端口，`DATA_ROOT` 与下面的 `$target` 相同。恢复演练应清空外部模型凭据并将模型日预算设为 0。
+
+日备份使用以下命令选取最新 ZIP，解压到新的受限目录。手工停机备份直接用对应的 `$backup` 目录，跳过解压。两种方式均从仓库根目录执行。
+
+```powershell
+$archive = (Get-ChildItem -LiteralPath $backupDir -File -Filter 'zhiju-????-??-??.zip' | Sort-Object Name -Descending | Select-Object -First 1).FullName
+$backup = (New-Item -ItemType Directory -Path (Join-Path $backupDir 'restore-copy')).FullName
+Expand-Archive -LiteralPath $archive -DestinationPath $backup
+```
 
 ```powershell
 $target = '../.local/restored'
@@ -75,10 +117,16 @@ if (Test-Path -LiteralPath $target) { throw '请指定未使用的恢复目录' 
 New-Item -ItemType Directory -Path $target | Out-Null
 $restore = @('compose', '-p', 'zhiju-restored', '--env-file', "$backup/images.env", '--env-file', '../.local/restore.env', '--profile', 'app')
 Copy-Item -LiteralPath "$backup/files" -Destination "$target/files" -Recurse
-tar -xzf "$backup/qdrant.tar.gz" -C $target
+$daily = Test-Path -LiteralPath "$backup/vectors.jsonl"
+if (-not $daily) { tar -xzf "$backup/qdrant.tar.gz" -C $target }
 docker @restore up -d --wait postgres redis qdrant
 docker @restore cp "$backup/database.dump" postgres:/tmp/zhiju.dump
 docker @restore exec -T postgres sh -ec 'pg_restore --single-transaction --exit-on-error --no-owner --no-privileges -U "$POSTGRES_USER" -d "$POSTGRES_DB" /tmp/zhiju.dump && rm /tmp/zhiju.dump'
+if ($daily) {
+    $config = (Resolve-Path '../.local/restore.env').Path
+    Push-Location 'backend/src'
+    try { & $py -B -X utf8 -m zhiju.cli.backup restore-vectors $archive --env-file $config } finally { Pop-Location }
+}
 docker @restore run --rm --no-deps api python -m alembic -x env_file=/app/container.env current
 docker @restore up -d --wait --no-build
 ```
