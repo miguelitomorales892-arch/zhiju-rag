@@ -4,15 +4,15 @@
 
 # 知据
 
-**可在本机部署的技术文档与项目知识库**
+**基于 LangChain 的技术文档与项目知识库**
 
-从多个项目的手册中找答案，点开引用，核对当时的文档版本和原文。
+在本机部署，跨库提问。复杂问题交给检索 Agent 分步查证，点开引用核对原文。
 
-[![Vue 3、TypeScript 6、Python 3.14、FastAPI 0.161、PostgreSQL 18、Qdrant 1.20、Redis 8、Celery 5](docs/assets/stack.svg)](docs/environment.md)
+[![LangChain 1.4.7、DeepSeek 流式问答、检索 Agent、Vue 3、TypeScript 6、Python 3.14、FastAPI 0.161、PostgreSQL 18、Qdrant 1.20、Redis 8、Celery 5](docs/assets/stack.svg)](docs/environment.md)
 
 [**下载源码 ZIP**](https://github.com/miguelitomorales892-arch/zhiju-rag/archive/refs/heads/main.zip)　·　[**快速开始**](#快速开始)　·　[**新手指南 PDF**](docs/getting-started.pdf)
 
-[演示](#界面演示) · [功能](#项目功能) · [架构](#系统架构) · [容错](#故障处理) · [实测](#实测结果) · [文档](#文档与源码)
+[演示](#界面演示) · [功能](#项目功能) · [架构](#系统架构) · [Agent](#langchain-与检索-agent) · [容错](#故障处理) · [实测](#实测结果) · [文档](#文档与源码)
 
 </div>
 
@@ -60,7 +60,8 @@
 | **找资料** | 用关键词查错误码和配置项，用语义检索查现象，或混合两路结果。可同时选多个知识库，按产品版本筛选。 |
 | **连续提问** | 默认多轮对话，逐段显示回答。切回历史会话时恢复检索范围，也可单独发起临时问答。 |
 | **核对出处** | 从回答跳到文档原文，检查库名、版本和行号。手册更新后，旧引用仍指向当时保留的版本。 |
-| **比较文档** | 指定资料做版本比较或范围摘要。选「深入检索」可查看分步查询和仍未查明的事项。 |
+| **分步查证** | 选「深入检索」启用检索 Agent，查看它查了哪些词、为何停止、还有哪些问题没查明。 |
+| **比较文档** | 指定资料做版本比较或范围摘要，按版本核对差异和出处。 |
 | **管理知识库** | 上传 TXT、Markdown、PDF、DOCX 或 HTML。管理员可审批入库、复核 OCR、查看任务、知识库统计和操作审计。 |
 
 **共享范围**　新账号注册后即可阅读所有开放库的已发布资料。会话和个人记忆按账号隔离，普通成员上传的文件需管理员批准后才能发布。[团队使用前先了解访问范围](docs/deployment.md#让其他人访问)
@@ -69,16 +70,16 @@
 
 后台负责建索引，用户提问时只查**已发布的版本**。新手册构建成功后才切换版本，更新失败时旧手册仍可查。下图以混合检索为例。
 
-[![后台入库与在线问答通过已发布版本衔接。PostgreSQL 保存版本和正文，Qdrant 提供向量与全文检索。](docs/assets/pipeline.svg)](docs/architecture.md#单机部署拓扑)
+[![后台发布文档后，在线问答通过 Qdrant 检索，使用 LangChain 接入 DeepSeek。可选检索 Agent 在原范围内分步查证。](docs/assets/pipeline.svg)](docs/architecture.md#单机部署拓扑)
 
 - **文档入库**　Celery Beat 定时派发任务，Redis 负责排队。worker 解析文件、切分原文、生成向量并构建索引。扫描件可启用 RapidOCR，识别后需复核。[发布与回退](docs/architecture.md#一份手册怎样发布)
 - **跨库检索**　服务先确定可读范围，再从 Qdrant 检索。混合模式用 RRF 合并 BM25 与向量排名，回 PostgreSQL 核对原文和位置后，可选用外部服务重排。[召回与排序](docs/rag.md#三种检索方式如何选)
-- **流式问答**　应用组织对话历史和证据，通过 LangChain 接入 DeepSeek。Vue 3 与 TypeScript 前端通过 Nginx 接收 SSE 事件，展示回答、引用和来源。[从回答回到原文](docs/rag.md#从流式输出回到原文)
+- **流式问答**　FastAPI 将模型输出转换为 SSE 事件。Vue 3 与 TypeScript 前端通过 Nginx 接收正文和引用，点击编号可打开对应版本的原文。[从回答回到原文](docs/rag.md#从流式输出回到原文)
 
 <details>
 <summary><strong>展开部署组件与代码入口</strong></summary>
 
-[Docker Compose](compose.yaml) 启动 7 个服务。模型服务单独配置，原件使用共享目录保存。
+[Docker Compose](compose.yaml) 启动 7 个服务，原件使用共享目录保存。模型服务[单独配置](docs/environment.md#模型与可选功能)。LangChain 负责接入 DeepSeek，向量化和可选重排通过 HTTPX 调用各自的服务。
 
 | 服务 | 职责 | 实现 |
 | --- | --- | --- |
@@ -89,6 +90,14 @@
 | `qdrant` | 保存稠密向量与全文字段，限定检索范围 | [索引查询](backend/src/zhiju/file_rag/vector_store.py) · [排名融合](backend/src/zhiju/file_rag/fusion.py) |
 
 </details>
+
+## LangChain 与检索 Agent
+
+默认的「依据问答」先检索再回答。知据用 [LangChain 消息](backend/src/zhiju/chat/context.py)组织问题、历史线索和编号证据，通过 [`ChatDeepSeek.astream()`](backend/src/zhiju/model_gateway/chat.py) 逐段接收回答。
+
+「深入检索」启用**只读检索 Agent**。例如，首轮只查到故障码 `E604`，还缺处理方法，模型可以选用这个故障码补查。知据负责拆题、校验检索词和执行查询，始终沿用用户选定的范围。每题最多 **3 轮、6 次检索**，其中模型最多做 **1 次**补查决策。
+
+[查看 E604 补查示例](docs/rag.md#检索-agent-如何决定是否补查) · [模型规划](backend/src/zhiju/chat/deep_planner.py) · [检索循环](backend/src/zhiju/chat/deep.py) · [界面记录](frontend/src/components/DeepSearchTrace.vue)
 
 ## 故障处理
 
@@ -122,9 +131,9 @@
 ## 文档与源码
 
 - **使用与部署**　[使用手册](docs/README.md) · [项目演示](docs/demo.md) · [部署与恢复](docs/deployment.md) · [配置样例](.env.example)
-- **技术设计**　[系统架构](docs/architecture.md) · [检索与问答](docs/rag.md) · [故障处理](docs/reliability.md) · [能力与实测](docs/validation.md)
+- **技术设计**　[系统架构](docs/architecture.md) · [检索与问答](docs/rag.md) · [检索 Agent](docs/rag.md#检索-agent-如何决定是否补查) · [故障处理](docs/reliability.md) · [能力与实测](docs/validation.md)
 - **本地开发**　[开发指南](docs/development.md) · [环境与依赖](docs/environment.md) · [前端](frontend/src/) · [后端](backend/README.md) · [部署文件](deploy/)
-- **评测复现**　[评测协议、公开样例与零费用演练](backend/evaluation/README.md)
+- **评测复现**　[评测协议、公开样例与零费用演练](backend/evaluation/README.md) · [独立 Ragas 环境](backend/README.md#ragas-官方证据支持评分独立环境)
 
 [![前端检查](https://github.com/miguelitomorales892-arch/zhiju-rag/actions/workflows/frontend-ci.yml/badge.svg?branch=main)](https://github.com/miguelitomorales892-arch/zhiju-rag/actions/workflows/frontend-ci.yml)
 [![后端检查](https://github.com/miguelitomorales892-arch/zhiju-rag/actions/workflows/backend-ci.yml/badge.svg?branch=main)](https://github.com/miguelitomorales892-arch/zhiju-rag/actions/workflows/backend-ci.yml)

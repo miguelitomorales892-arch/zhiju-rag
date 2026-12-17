@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="420" viewBox="0 0 1080 420" role="img" aria-labelledby="title desc" font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" fill="#143543">
-  <title id="title">知据的文档入库与在线问答流程</title>
-  <desc id="desc">后台完成解析和索引后才发布新版。在线问答按所选知识库的已发布版本检索，通过 PostgreSQL 和 Qdrant 找回相关原文，生成流式回答与引用。</desc>
-  <rect x="1" y="1" width="1078" height="418" rx="24" fill="#f5f9f8" stroke="#c9dfd9" stroke-width="2"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="526" viewBox="0 0 1080 526" role="img" aria-labelledby="title desc" font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" fill="#143543">
+  <title id="title">知据的文档入库、LangChain 流式问答与可选检索 Agent</title>
+  <desc id="desc">在线问答只查已发布版本，用 LangChain 接入 DeepSeek。选择深入检索时，检索 Agent 在原范围内拆题和补查，最多 3 轮、6 次检索。</desc>
+  <rect x="1" y="1" width="1078" height="524" rx="24" fill="#f5f9f8" stroke="#c9dfd9" stroke-width="2"/>
   <rect x="24" y="26" width="162" height="116" rx="16" fill="#0a6156"/>
   <rect x="24" y="278" width="162" height="116" rx="16" fill="#ffda94"/>
   <g text-anchor="middle">
@@ -56,7 +56,7 @@
       <path d="M2 4h28v20H15l-8 6v-6H2zM9 11h14M9 17h8"/>
     </g>
     <text x="61" y="48" font-size="25" font-weight="bold">回答与引用</text>
-    <text x="20" y="89" font-size="20" fill="#425c62">逐段输出，按引用查证</text>
+    <text x="124" y="89" text-anchor="middle" font-size="19" fill="#425c62">LangChain · DeepSeek</text>
   </g>
   <g fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.5">
     <path d="M471 84h26m-8-8 8 8-8 8m280-8h26m-8-8 8 8-8 8m145 52v23m-8-8 8 8 8-8" stroke="#167866"/>
@@ -73,4 +73,18 @@
     <text x="696" y="218" font-weight="bold">Qdrant<tspan dx="16" font-weight="400" fill="#d8eee9">向量与全文索引</tspan></text>
   </g>
   <path d="M256 194v32M657 194v32" stroke="#56717b" stroke-width="2"/>
+  <path d="M634 394v30" stroke="#b16b10" stroke-width="3" stroke-dasharray="5 4"/>
+  <rect x="24" y="424" width="1032" height="76" rx="16" fill="#fff4da" stroke="#e5d4ae" stroke-width="2"/>
+  <g transform="translate(51 443)" fill="none" stroke="#96500b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 18a15 15 0 0 1 28-7l2 4m0-10v10H24M34 20A15 15 0 0 1 6 27l-2-4m0 10V23h10"/>
+  </g>
+  <g font-size="22">
+    <text x="106" y="470" font-weight="bold" fill="#884709">检索 Agent</text>
+    <text x="247" y="470">拆分问题</text>
+    <text x="404" y="470">检索证据</text>
+    <text x="561" y="470">判断是否补查</text>
+    <text x="773" y="470" font-weight="600" fill="#884709">最多 3 轮，6 次检索</text>
+  </g>
+  <path d="M357 462h25m-8-8 8 8-8 8m140-8h25m-8-8 8 8-8 8" fill="none" stroke="#b16b10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M732 446v32" stroke="#dcbb81" stroke-width="2"/>
 </svg>

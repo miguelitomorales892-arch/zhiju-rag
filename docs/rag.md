@@ -60,7 +60,9 @@
 
 ## 从流式输出回到原文
 
-[问答服务](../backend/src/zhiju/chat/service.py)把问题、用户上下文和编号证据分开交给[回答提示词](../backend/src/zhiju/chat/prompts/grounded.txt)。普通生成中，`status` 显示进度，`evidence` 给出候选证据，`delta` 逐段交付正文。客户端以 `done` 中的最终答案、状态和有效引用编号为准。收到 `error` 或连接中断时，已显示的片段不能当成完整答案。
+[上下文服务](../backend/src/zhiju/chat/context.py)把[回答规则](../backend/src/zhiju/chat/prompts/grounded.txt)放进 LangChain 的 `SystemMessage`，把问题、用户上下文和编号证据放进 `HumanMessage`。[模型网关](../backend/src/zhiju/model_gateway/chat.py)通过 `ChatDeepSeek.astream()` 读取回答流。
+
+[问答服务](../backend/src/zhiju/chat/service.py)向前端发送 SSE 事件。普通生成中，`status` 显示进度，`evidence` 给出候选证据，`delta` 逐段交付正文。客户端以 `done` 中的最终答案、状态和有效引用编号为准。收到 `error` 或连接中断时，已显示的片段不能当成完整答案。
 
 | 遇到的情况 | 服务行为 |
 | --- | --- |
@@ -79,9 +81,19 @@
 
 | 任务 | 什么时候使用 | 执行边界 |
 | --- | --- | --- |
-| [深入检索](../backend/src/zhiju/chat/deep.py) | 多个子问题需要分步查证 | `deep_search: true` 仅用于问答。最多 3 轮、6 次搜索，查询文本累计最多 4,096 个 UTF-8 字节。[规划模型](../backend/src/zhiju/chat/deep_planner.py)最多决策一次，可从子问题或既有证据中选词补查，不能扩大所选范围。耗尽预算或工具失败时可返回 `search_incomplete`，并列出未查明内容。 |
+| [深入检索](#检索-agent-如何决定是否补查) | 多个子问题需要分步查证 | 问答请求带 `deep_search: true` 时启用只读检索 Agent，沿用本轮的知识库和筛选条件。 |
 | [文档与版本比较](../backend/src/zhiju/chat/scoped.py) | 要核对两个版本各自的参数和差异 | `task: compare` 选择 2～8 个明确代次，按字段、小节或原句在本地对照。 |
 | [限定范围摘要](../backend/src/zhiju/chat/scoped.py) | 希望覆盖指定资料，避免只看前几个命中 | `task: summary` 选择 1～8 个代次，在本地生成带引用的分段摘录。比较和摘要都检查所选代次的完整性，合计最多 24 个索引块、12,000 个证据字符，超限时要求缩小范围。 |
+
+## 检索 Agent 如何决定是否补查
+
+普通问答先检索再生成。开启「深入检索」后，知据把检索结果交给模型判断是否需要补查。以[自动化测试里的模拟案例](../backend/tests/test_deep.py)为例，用户想知道上传故障如何处理，以及最多重试几次。
+
+1. **先拆题找证据。** [检索循环](../backend/src/zhiju/chat/deep.py)分别查询 `upload error` 和 `retry count`。首轮只找到故障码 `E604` 和重试上限 3 次，缺少处理步骤。
+2. **从证据选词。** 首轮有命中，且问题包含多个子问题或仍有条件未覆盖时，[规划器](../backend/src/zhiju/chat/deep_planner.py)通过 LangChain 调用 DeepSeek，最多决策一次。模型可以结束检索，或指定已有子问题和补查词。服务检查词是否出现在该子问题或首轮证据中。
+3. **在原范围内补查。** 测试模拟模型选中 `E604`。知据拼出 `upload error E604`，查到另一段关于重启队列的说明。这个分支共 2 轮、3 次检索、1 次模型决策。前端的[深入检索记录](../frontend/src/components/DeepSearchTrace.vue)分别显示这三个计数。
+
+每题最多 **3 轮、6 次只读检索**，查询文本累计最多 4,096 个 UTF-8 字节。知据负责校验范围、去重、合并证据和停止检索。遇到重复查询或持续没有新证据时可以提前停止。预算耗尽或工具失败时可返回 `search_incomplete`，保留已取得的来源和未查明项。[查看总时限与计费预算](../backend/README.md#深入检索)
 
 ## 排查一次答错的问题
 

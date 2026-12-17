@@ -1,41 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="492" height="64" viewBox="0 0 492 64" role="img" aria-labelledby="title" font-family="system-ui, 'Segoe UI', sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="white">
-  <title id="title">Vue 3 · TypeScript 6 · Python 3.14 · FastAPI 0.161 · PostgreSQL 18 · Qdrant 1.20 · Redis 8 · Celery 5</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="492" height="100" viewBox="0 0 492 100" role="img" aria-labelledby="title" font-family="system-ui, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="white">
+  <title id="title">LangChain 1.4.7 · DeepSeek 流式问答 · 检索 Agent · Vue 3 · TypeScript 6 · Python 3.14 · FastAPI 0.161 · PostgreSQL 18 · Qdrant 1.20 · Redis 8 · Celery 5</title>
   <g transform="translate(0 0)">
+    <rect width="160" height="28" rx="7" fill="#142f3a"/>
+    <path d="M102 0H153q7 0 7 7v14q0 7-7 7H102Z" fill="#08755d"/>
+    <text x="51" y="19">LangChain</text><text x="131" y="19">1.4.7</text>
+  </g>
+  <g transform="translate(168 0)">
+    <rect width="172" height="28" rx="7" fill="#142f3a"/>
+    <path d="M96 0H165q7 0 7 7v14q0 7-7 7H96Z" fill="#2b56b9"/>
+    <text x="48" y="19">DeepSeek</text><text x="134" y="19">流式问答</text>
+  </g>
+  <g transform="translate(348 0)">
+    <rect width="144" height="28" rx="7" fill="#142f3a"/>
+    <path d="M68 0H137q7 0 7 7v14q0 7-7 7H68Z" fill="#935414"/>
+    <text x="34" y="19">Agent</text><text x="106" y="19">深入检索</text>
+  </g>
+  <g transform="translate(0 36)">
     <rect width="84" height="28" rx="7" fill="#142f3a"/>
     <path d="M48 0H77q7 0 7 7v14q0 7-7 7H48Z" fill="#08755d"/>
     <text x="24" y="19">Vue</text><text x="66" y="19">3</text>
   </g>
-  <g transform="translate(92 0)">
+  <g transform="translate(92 36)">
     <rect width="130" height="28" rx="7" fill="#142f3a"/>
     <path d="M94 0H123q7 0 7 7v14q0 7-7 7H94Z" fill="#215aa3"/>
     <text x="47" y="19">TypeScript</text><text x="112" y="19">6</text>
   </g>
-  <g transform="translate(230 0)">
+  <g transform="translate(230 36)">
     <rect width="124" height="28" rx="7" fill="#142f3a"/>
     <path d="M73 0H117q7 0 7 7v14q0 7-7 7H73Z" fill="#386595"/>
     <text x="36.5" y="19">Python</text><text x="98.5" y="19">3.14</text>
   </g>
-  <g transform="translate(362 0)">
+  <g transform="translate(362 36)">
     <rect width="130" height="28" rx="7" fill="#142f3a"/>
     <path d="M74 0H123q7 0 7 7v14q0 7-7 7H74Z" fill="#087e73"/>
     <text x="37" y="19">FastAPI</text><text x="102" y="19">0.161</text>
   </g>
-  <g transform="translate(0 36)">
+  <g transform="translate(0 72)">
     <rect width="136" height="28" rx="7" fill="#142f3a"/>
     <path d="M97 0H129q7 0 7 7v14q0 7-7 7H97Z" fill="#335e87"/>
     <text x="48.5" y="19">PostgreSQL</text><text x="116.5" y="19">18</text>
   </g>
-  <g transform="translate(144 36)">
+  <g transform="translate(144 72)">
     <rect width="122" height="28" rx="7" fill="#142f3a"/>
     <path d="M71 0H115q7 0 7 7v14q0 7-7 7H71Z" fill="#a83455"/>
     <text x="35.5" y="19">Qdrant</text><text x="96.5" y="19">1.20</text>
   </g>
-  <g transform="translate(274 36)">
+  <g transform="translate(274 72)">
     <rect width="92" height="28" rx="7" fill="#142f3a"/>
     <path d="M56 0H85q7 0 7 7v14q0 7-7 7H56Z" fill="#b04133"/>
     <text x="28" y="19">Redis</text><text x="74" y="19">8</text>
   </g>
-  <g transform="translate(374 36)">
+  <g transform="translate(374 72)">
     <rect width="118" height="28" rx="7" fill="#142f3a"/>
     <path d="M74 0H111q7 0 7 7v14q0 7-7 7H74Z" fill="#4a762e"/>
     <text x="37" y="19">Celery</text><text x="96" y="19">5</text>

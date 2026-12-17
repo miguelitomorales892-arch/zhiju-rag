@@ -35,7 +35,9 @@ flowchart TB
 | 检索 | Qdrant 1.20、应用侧分词和排序融合 | 同一集合维护稠密向量和可打分的全文字段。两路共享代次过滤，返回的片段 ID 用于取回[权威正文与定位](../backend/src/zhiju/knowledge_base/retrieval.py)。 |
 | 后台处理 | Celery 5、Redis 8、Linux worker | 解析、嵌入和清理不占用上传请求。队列只派发任务，进度和可重试状态由数据库保存。[任务入口](../backend/src/zhiju/tasks/worker.py) |
 | 文档 | markdown-it-py、pypdf、python-docx、HTML 解析器 | [原生解析](../backend/src/zhiju/file_rag/format_parsers.py)保留位置和结构。可选 [RapidOCR](../backend/src/zhiju/file_rag/ocr.py) 使用 PDFium 与 ONNX Runtime，模型由部署者提供。 |
-| 模型 | LangChain 消息与 ChatDeepSeek、HTTPX | [模型网关](../backend/src/zhiju/model_gateway/)分别接入回答、嵌入和可选重排。检索范围、证据预算、引用验证与多步检索由应用控制。 |
+| 问答与规划 | LangChain Core、ChatDeepSeek | [上下文服务](../backend/src/zhiju/chat/context.py)构建消息，[模型网关](../backend/src/zhiju/model_gateway/chat.py)流式调用 DeepSeek。深入检索的规划请求也使用这一接口。 |
+| 检索 Agent | 知据的只读检索循环 | [问答服务](../backend/src/zhiju/chat/service.py)把授权检索和规划函数传给[检索循环](../backend/src/zhiju/chat/deep.py)。模型可建议补查词，应用控制范围、轮次、预算和停止条件。[查看具体示例](rag.md#检索-agent-如何决定是否补查) |
+| 向量与重排 | HTTPX | [嵌入服务](../backend/src/zhiju/model_gateway/embeddings.py)为文档和问题生成向量。[可选重排](../backend/src/zhiju/model_gateway/rerank.py)对候选片段重新排序。两者与回答模型分别配置。 |
 
 精确版本见 [基础镜像](../deploy/images.env)、[Python 声明](../backend/pyproject.toml) 和 [前端清单](../frontend/package.json)。Docling、PyTorch 属于可选完整文档环境，Ragas 使用独立评测环境。普通安装按 [Web](../deploy/web.Dockerfile)、[API](../deploy/api.Dockerfile) 和 [worker](../deploy/worker.Dockerfile) 镜像构建，依赖分工见[环境说明](environment.md)。
 
@@ -81,6 +83,7 @@ PostgreSQL 与 Qdrant 独立提交。检索先从数据库取得可见的已发�
 | --- | --- | --- |
 | 普通成员上传，管理员批准 | [文档管理](../frontend/src/components/KnowledgePanel.vue) → [路由](../backend/src/zhiju/api/routes/documents.py) | [派发](../backend/src/zhiju/tasks/worker.py) → [发布](../backend/src/zhiju/knowledge_base/indexing.py) |
 | 同时查两个项目，继续追问 | [范围选择与恢复](../frontend/src/App.vue) → [问答路由](../backend/src/zhiju/api/routes/chat.py) | [轮次与范围](../backend/src/zhiju/chat/turns.py) → [检索与证据设计](rag.md) |
+| 深入检索时为什么又查了一次 | [首轮证据与模型决策](../backend/src/zhiju/chat/deep_planner.py) → [补查与停止条件](../backend/src/zhiju/chat/deep.py) | [深入检索记录](../frontend/src/components/DeepSearchTrace.vue) → [分支测试](../backend/tests/test_deep.py) |
 | 点击引用回到原文 | [引用解析](../frontend/src/api/markdown.ts) → [原文面板](../frontend/src/components/SourcePanel.vue) | [按文档和代次读取来源](../backend/src/zhiju/api/routes/indexing.py) |
 | 机器迁移或数据恢复 | [备份实现](../backend/src/zhiju/cli/backup.py) | [备份范围与隔离恢复步骤](deployment.md#备份) |
 

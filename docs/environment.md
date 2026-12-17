@@ -28,7 +28,9 @@
 
 ### Python
 
-默认 API 使用 FastAPI、Uvicorn、Pydantic Settings、SQLAlchemy、psycopg、Alembic 和 Qdrant 客户端。问答通过 LangChain 接入 DeepSeek，解析器包含 Markdown、PDF、DOCX 和 HTML 支持。后台任务通过 Celery 和 Redis 调度。
+默认 API 使用 FastAPI、Uvicorn、Pydantic Settings、SQLAlchemy、psycopg、Alembic 和 Qdrant 客户端。解析器包含 Markdown、PDF、DOCX 和 HTML 支持。后台任务通过 Celery 和 Redis 调度。
+
+**LangChain 与模型接入**　[应用依赖](../backend/pyproject.toml)固定 `langchain==1.4.7`。问答和深入检索规划直接使用 `langchain-core==1.7.0` 的消息类型与 `langchain-deepseek==1.1.1` 的 `ChatDeepSeek`。[检索 Agent](rag.md#检索-agent-如何决定是否补查)在 API 进程内运行，复用回答模型配置。向量服务和可选重排服务[单独配置](#模型与可选功能)。
 
 | 按用途选择一份清单 | 运行范围 |
 | --- | --- |
