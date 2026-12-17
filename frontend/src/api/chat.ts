@@ -14,6 +14,10 @@ export interface Citation {
   title_path: string[]
   product_version: string | null
 }
+
+/** 目录预览只需文档和版本标识。引用另有定位行、上传记录和上下文。 */
+export type SourceTarget = Citation | Pick<Citation, 'document_id' | 'generation_id' | 'filename'>
+
 export interface ChatEvent {
   event: string
   data: Record<string, unknown>

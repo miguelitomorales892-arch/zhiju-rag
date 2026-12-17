@@ -172,6 +172,8 @@ async def observe_answer(
         code = getattr(error, "code", None)
         if code in (
             "credentials",
+            "payment_required",
+            "circuit_open",
             "rate_limited",
             "unsupported",
             "timeout",

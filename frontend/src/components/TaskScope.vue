@@ -66,12 +66,13 @@ function byVersion(version: string): string[] {
 }
 </script>
 <template>
-  <label>任务类型
+  <div class="task-selector">
     <select :value="range.deep_search ? 'deep_search' : range.task" aria-label="任务类型" @change="changeTask">
       <option value="qa">依据问答</option><option value="deep_search">深入检索</option>
       <option value="compare">文档与版本比较</option><option value="summary">限定范围摘要</option>
     </select>
-  </label>
+    <slot />
+  </div>
   <p v-if="range.deep_search" class="notice">适合需要多处查证的问题。系统将在当前知识库和筛选范围内分步检索，可随时停止。</p>
   <section v-if="range.task !== 'qa'" class="scope-choices" aria-label="任务资料范围">
     <p class="fine-print">按已选文档的完整代次处理。选择{{ range.task === 'compare' ? ' 2–8 ' : ' 1–8 ' }}项文档代次。可按产品版本整组选取。</p>

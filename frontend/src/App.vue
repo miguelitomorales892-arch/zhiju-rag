@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
 import { ApiClient, type Account } from './api/client'
 import { checkHealth } from './api/health'
 import type { SavedScope } from './api/conversations'
-import type { Citation } from './api/chat'
+import type { SourceTarget } from './api/chat'
 import LoginPanel from './components/LoginPanel.vue'
 import KnowledgePanel from './components/KnowledgePanel.vue'
 import ChatPanel from './components/ChatPanel.vue'
@@ -18,23 +18,25 @@ const account = ref<Account | null>(null)
 const knowledgePanel = ref<InstanceType<typeof KnowledgePanel> | null>(null)
 const retrievalPanel = ref<InstanceType<typeof RetrievalPanel> | null>(null)
 const chatPanel = ref<InstanceType<typeof ChatPanel> | null>(null)
-const management = ref(false)
+type Workspace = 'chat' | 'search' | 'documents' | 'admin'
+const view = ref<Workspace>('chat')
+const management = computed(() => view.value === 'admin')
 const library = ref('')
 const libraryName = ref('')
-const source = ref<Citation | null>(null)
+const source = ref<SourceTarget | null>(null)
 const invalidation = ref(0)
-const searchOptions = ref<SearchOptions>({})
+const searchOptions = ref<SearchOptions>()
 const sessionNotice = ref('')
 const connection = ref('正在检查连接')
 let healthRequest: AbortController | undefined
 function clearSession(): void {
-  management.value = false
+  view.value = 'chat'
   client.value = null
   account.value = null
   source.value = null
   library.value = ''
   libraryName.value = ''
-  searchOptions.value = {}
+  searchOptions.value = undefined
   sessionNotice.value = '登录已失效，请重新登录。'
 }
 function login(token: string, user: Account): void {
@@ -62,6 +64,24 @@ function selectLibrary(id: string, name: string): void {
   libraryName.value = name
   source.value = null
 }
+function navigate(destination: Workspace): void {
+  if (view.value === destination) return
+  source.value = null
+  view.value = destination
+  // 切换工具时只收起原文，保留各自输入、结果和进行中的问答。
+  document.documentElement.scrollTop = 0
+}
+async function showFilters(): Promise<void> {
+  navigate('search')
+  await nextTick()
+  retrievalPanel.value?.openFilters()
+}
+async function askFromSearch(query: string): Promise<void> {
+  if (!chatPanel.value?.useQuery(query)) return
+  navigate('chat')
+  await nextTick()
+  chatPanel.value?.focusQuestion()
+}
 function restoreScope(scope: SavedScope): boolean {
   const ids = scope.knowledge_base_ids ?? []
   if (!ids.length) return true
@@ -77,7 +97,7 @@ function recheckHistory(): void {
   source.value = null
   chatPanel.value?.refreshHistory()
 }
-function openSource(citation: Citation): void {
+function openSource(citation: SourceTarget): void {
   // 重复点击同一引用也发起新的授权读取，避免沿用已经删除来源的内存展示。
   source.value = { ...citation }
 }
@@ -98,20 +118,46 @@ onBeforeUnmount(() => healthRequest?.abort())
 </script>
 
 <template>
-  <div class="app-shell">
+  <div class="app-shell" :class="{ 'signed-in': account }">
     <header class="app-header">
-      <a class="brand" href="/" aria-label="知据首页"
-        ><span class="brand-symbol" aria-hidden="true">知</span>知据
-        <span class="brand-en">ZHIJU</span></a
-      >
+      <a class="brand" href="/" aria-label="知据首页" @click.prevent="navigate('chat')">
+        <svg aria-hidden="true" viewBox="0 0 36 36" width="36" height="36" fill="none">
+          <rect width="36" height="36" rx="10" fill="#146451"/>
+          <path d="M7 9.5c4.1 0 7.6 1.4 10 3.6v15c-2.7-2-6.4-3.4-10-3.4z" fill="#fff"/>
+          <path d="M19 13c2.4-2.3 6-3.5 10-3.5v15.2c-3.5 0-7.3 1.4-10 3.4z" fill="#a1dfc3"/>
+          <path d="M19 10C20 6 23 5 26 5c-.9 3-3.3 5-7 5Z" fill="#fff"/>
+        </svg>
+        知据 <span class="brand-en">ZHIJU</span>
+      </a>
+      <nav v-if="account" class="workspace-nav" aria-label="工作区导航">
+        <button :aria-pressed="view === 'chat'" @click="navigate('chat')">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5A8.6 8.6 0 0 1 12 20a10 10 0 0 1-4-.9L3 21l1.5-5A8.7 8.7 0 1 1 20.5 11.5Z"/><path d="M8.5 10h7m-7 4h4"/></svg>
+          知识问答
+        </button>
+        <button :aria-pressed="view === 'search'" @click="navigate('search')">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+          资料检索
+        </button>
+        <button :aria-pressed="view === 'documents'" @click="navigate('documents')">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10h18"/></svg>
+          文档管理
+        </button>
+        <button v-if="account.is_admin" :aria-pressed="management" @click="navigate('admin')">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h5m4 0h7M4 17h9m4 0h3"/><circle cx="11" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg>
+          管理与运行
+        </button>
+      </nav>
       <div class="header-right">
         <button
           class="connection-button"
+          :class="{ online: connection === '服务连接正常' }"
+          :aria-label="connection + '，点击重新检查'"
+          :title="connection"
           data-testid="health"
           :disabled="connection === '正在检查连接'"
           @click="health"
         >
-          {{ connection }}</button
+          <span class="connection-dot" aria-hidden="true"></span><span>{{ connection }}</span></button
         ><template v-if="account"
           ><span class="account-label"
             >{{ account.username }} ·
@@ -124,43 +170,41 @@ onBeforeUnmount(() => healthRequest?.abort())
       <p v-if="sessionNotice" class="session-notice" role="status">
         {{ sessionNotice }}
       </p>
-      <LoginPanel v-if="!client || !account" @login="login" /><template v-else
-        ><div class="workspace-intro">
-          <div>
-            <p class="eyebrow">KNOWLEDGE WORKSPACE</p>
-            <h1>从资料，到答案。</h1>
-          </div>
-          <p>选择范围，提出问题，核对每一处依据。</p>
-        </div>
-        <nav v-if="account.is_admin" class="workspace-nav" aria-label="工作区导航">
-          <button :aria-pressed="!management" @click="management = false">资料与问答</button>
-          <button :aria-pressed="management" @click="management = true">管理与运行</button>
-        </nav>
+      <LoginPanel v-if="!client || !account" @login="login" />
+      <template v-else>
         <div v-if="management && account.is_admin" :key="account.id" class="management-layout">
           <ModelConfigPanel :client="client" />
           <OperationsPanel :client="client" />
           <AdminDirectory :client="client" @visibility-change="recheckHistory" />
         </div>
-        <div v-show="!management" :key="'workspace-' + account.id" class="rag-layout">
+        <div v-show="!management" :key="'workspace-' + account.id" class="rag-layout" :class="{ 'with-source': source }">
           <KnowledgePanel
             ref="knowledgePanel"
             :client="client"
             :admin="account.is_admin"
             :paused="management"
+            :managing="view === 'documents'"
+            @manage="navigate('documents')"
+            @preview="openSource"
             @select="selectLibrary"
             @changed="invalidate"
           />
-          <div class="work-panels">
+          <div v-show="view !== 'documents'" class="work-panels">
             <RetrievalPanel
+              v-show="view === 'search'"
               ref="retrievalPanel"
               :client="client"
+              :chat-busy="chatPanel?.busy"
               :knowledge-base="library"
               :admin="account.is_admin"
               :invalidation="invalidation"
               @options="searchOptions = $event"
               @source="openSource"
+              @ask="askFromSearch"
               @clear="source = null"
-            /><ChatPanel
+            />
+            <ChatPanel
+              v-show="view === 'chat'"
               ref="chatPanel"
               :restore-scope="restoreScope"
               :search-options="searchOptions"
@@ -169,6 +213,8 @@ onBeforeUnmount(() => healthRequest?.abort())
               :library-name="libraryName"
               :invalidation="invalidation"
               @source="openSource"
+              @filters="showFilters"
+              @manage="navigate('documents')"
               @clear="source = null"
             />
           </div>
@@ -176,9 +222,10 @@ onBeforeUnmount(() => healthRequest?.abort())
             :client="client"
             :citation="source"
             @unavailable="invalidate"
-          /></div
-      ></template>
+            @close="source = null"
+          />
+        </div>
+      </template>
     </main>
-    <footer>知据 ZHIJU <span>让每一个答案，都有据可循。</span></footer>
   </div>
 </template>

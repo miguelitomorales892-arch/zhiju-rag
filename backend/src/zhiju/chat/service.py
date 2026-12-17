@@ -43,7 +43,7 @@ from zhiju.chat.types import ChatEvent, ChatRequest, Citation
 from zhiju.core.errors import UnauthenticatedError
 from zhiju.knowledge_base import retrieval
 from zhiju.knowledge_base.retrieval_types import DeepBudgetExceeded, SearchResult
-from zhiju.model_gateway.chat import ChatModelClient
+from zhiju.model_gateway.chat import ChatModelClient, current_chat_circuit
 from zhiju.settings import Settings
 
 PROMPT_VERSION = "grounded-v23.1"
@@ -405,6 +405,9 @@ async def stream_answer(
     try:
         await check()
         yield ChatEvent("start", {"request_id": request_id})
+        # 上游仍在冷却时，避免继续为本次问答消耗嵌入与重排额度。
+        if circuit := current_chat_circuit.get():
+            circuit.check_available()
         yield ChatEvent("status", {"stage": "retrieving"})
         if request.deep_search:
             async with aclosing(

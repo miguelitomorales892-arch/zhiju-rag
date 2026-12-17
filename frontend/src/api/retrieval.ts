@@ -9,6 +9,19 @@ export interface SearchOptions {
   unknown_version?: boolean
   document_types?: ('txt' | 'markdown' | 'pdf' | 'docx' | 'html')[]
 }
+
+/** 显式关闭重排或上下文扩展也覆盖了服务默认值。 */
+export function activeFilterCount(options: SearchOptions = {}): number {
+  return [
+    options.mode,
+    options.rerank !== undefined,
+    options.expand_context !== undefined,
+    options.project_tag?.trim(),
+    options.unknown_version || options.product_version?.trim(),
+    options.document_types?.length,
+  ].filter(Boolean).length
+}
+
 export interface SearchHit extends Omit<Citation, 'id'> {
   chunk_id: string
   document_type: string | null

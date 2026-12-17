@@ -1,9 +1,12 @@
 """DeepSeek 的 LangChain 适配：只返回答案正文，管理请求超时与响应流。"""
 
 import asyncio
-from collections.abc import AsyncGenerator, Sequence
-from contextlib import aclosing
+from collections.abc import AsyncGenerator, Iterator, Sequence
+from contextlib import aclosing, contextmanager, nullcontext
+from contextvars import ContextVar
 from dataclasses import dataclass
+from math import ceil
+from time import monotonic
 from types import TracebackType
 from typing import Self
 
@@ -11,7 +14,7 @@ import httpx
 from langchain_core.messages import BaseMessage
 from langchain_deepseek import ChatDeepSeek
 from langsmith import tracing_context
-from openai import APIError, APIStatusError, APITimeoutError
+from openai import APIConnectionError, APIError, APIStatusError, APITimeoutError
 
 from zhiju.model_gateway.errors import response_code, safe_message
 from zhiju.model_gateway.retrieval_http import current_chat_transport, current_transport
@@ -24,6 +27,72 @@ class ChatModelError(Exception):
     def __init__(self, message: str, code: str = "invalid_response") -> None:
         super().__init__(message)
         self.code = code
+
+
+class ChatCircuit:
+    """同一事件循环内共享。冷却后仅放行一次实际生成，不主动发探测请求。"""
+
+    def __init__(self) -> None:
+        self._failures = 0
+        self._until = 0.0
+        self._probing = False
+        self._reason = ""
+        self._epoch = 0
+
+    def check_available(self) -> None:
+        """检索前可提前拒绝，真正调用模型时仍需重新检查。"""
+        if self._probing:
+            raise ChatModelError("正在确认模型服务是否恢复，请稍后重试", "circuit_open")
+        remaining = ceil(self._until - monotonic())
+        if remaining > 0:
+            raise ChatModelError(
+                f"{safe_message(self._reason)}。问答已暂停，{remaining} 秒后可再试",
+                "circuit_open",
+            )
+
+    @contextmanager
+    def call(self) -> Iterator[None]:
+        self.check_available()
+        probing = self._until > 0
+        self._probing = probing
+        epoch = self._epoch
+        try:
+            yield
+        except ChatModelError as exc:
+            # 并发开启熔断前已发出的请求，迟到时不再改变本轮恢复状态。
+            if epoch == self._epoch:
+                self._record_failure(exc.code)
+            raise
+        else:
+            if epoch == self._epoch:
+                self._failures = 0
+                self._until = 0
+        finally:
+            if probing:
+                self._probing = False
+
+    def _record_failure(self, code: str) -> None:
+        if code == "payment_required":
+            seconds = 60
+        elif code == "rate_limited":
+            seconds = 15
+        elif code in ("timeout", "unavailable"):
+            self._failures += 1
+            if self._failures < 3 and not self._probing:
+                return
+            seconds = 30
+        else:
+            # 截断、空回答或请求参数问题不代表整个服务不可用。
+            self._failures = 0
+            return
+        self._reason = code
+        self._until = monotonic() + seconds
+        self._epoch += 1
+
+
+current_chat_circuit: ContextVar[ChatCircuit | None] = ContextVar(
+    "chat_circuit", default=None
+)
 
 
 @dataclass(frozen=True)
@@ -109,6 +178,16 @@ class ChatModelClient:
     async def stream(
         self, messages: Sequence[BaseMessage]
     ) -> AsyncGenerator[ChatModelDelta]:
+        """在实际模型调用处观察结果，调用方取消或提前关闭时归还探测名额。"""
+        circuit = current_chat_circuit.get()
+        with circuit.call() if circuit else nullcontext():
+            async with aclosing(self._stream(messages)) as stream:
+                async for delta in stream:
+                    yield delta
+
+    async def _stream(
+        self, messages: Sequence[BaseMessage]
+    ) -> AsyncGenerator[ChatModelDelta]:
         """流结束必须同时有正文及 stop 标记；中断、截断与空响应不能冒充成功。"""
         has_text = False
         stopped = False
@@ -150,6 +229,10 @@ class ChatModelClient:
             raise ChatModelError(safe_message("timeout"), "timeout") from None
         except APIStatusError as error:
             code = response_code(error.status_code)
+            if error.status_code < 500 and code == "unavailable":
+                code = "invalid_response"
             raise ChatModelError(safe_message(code), code) from None
+        except APIConnectionError, httpx.NetworkError:
+            raise ChatModelError(safe_message("unavailable"), "unavailable") from None
         except APIError, httpx.HTTPError, ValueError, TypeError, KeyError:
             raise ChatModelError("回答模型暂不可用或响应无效") from None

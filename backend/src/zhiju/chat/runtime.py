@@ -109,8 +109,10 @@ class ChatRuntime:
         total_timeout_seconds: float | None = None,
         model_timeout_seconds: float | None = None,
     ) -> ChatJob:
-        if actor in self._jobs or len(self._jobs) >= self._max_concurrent:
-            raise RateLimitError("生成仍在进行或收尾，请稍后重试")
+        if actor in self._jobs:
+            raise RateLimitError("当前账号还有问答在进行或收尾，请稍后重试")
+        if len(self._jobs) >= self._max_concurrent:
+            raise RateLimitError("问答服务繁忙，请稍后重试")
         if not isinstance(source, AsyncGenerator):
             raise TypeError("问答事件源必须可关闭")
         job = ChatJob()
@@ -185,6 +187,9 @@ class ChatRuntime:
             elif isinstance(exc, ChatModelError):
                 message = str(exc)
                 if exc.code in {
+                    "payment_required",
+                    "rate_limited",
+                    "circuit_open",
                     "target_extraction_failed",
                     "target_plan_invalid",
                     "target_mismatch",

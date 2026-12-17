@@ -4,6 +4,12 @@ export interface Account {
   is_admin: boolean
 }
 
+export class ApiError extends Error {
+  constructor(readonly status: number, message: string) {
+    super(message)
+  }
+}
+
 export class ApiClient {
   constructor(
     private readonly token: string,
@@ -36,7 +42,7 @@ export class ApiClient {
         /* 不能把上游 HTML 错误页展示为应用内容。 */
       }
       const requestId = response.headers.get('X-Request-ID')
-      throw new Error(requestId ? `${message}（请求 ${requestId}）` : message)
+      throw new ApiError(response.status, requestId ? `${message}（请求 ${requestId}）` : message)
     }
     return response
   }

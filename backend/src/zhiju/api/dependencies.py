@@ -11,6 +11,7 @@ from starlette.concurrency import run_in_threadpool
 from zhiju.auth.service import resolve_session
 from zhiju.core.errors import ForbiddenError, UnauthenticatedError
 from zhiju.db.models import User
+from zhiju.model_gateway.chat import current_chat_circuit
 from zhiju.model_gateway.retrieval_http import current_chat_transport, current_transport
 from zhiju.settings import Settings
 
@@ -73,9 +74,12 @@ async def get_runtime_settings(
     from zhiju.model_gateway.configuration import get_effective_settings
 
     settings = await run_in_threadpool(get_effective_settings, engine, base)
+    # 同一服务、同一回答模型共享冷却，不影响改用其他模型或管理员连接测试。
+    circuit = request.app.state.chat_circuits[settings.llm_base_url, settings.llm_model]
     with (
         current_transport.set(request.app.state.retrieval_transport),
         current_chat_transport.set(request.app.state.chat_transport),
+        current_chat_circuit.set(circuit),
     ):
         yield settings
 

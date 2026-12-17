@@ -14,9 +14,17 @@ from zhiju.settings import Settings
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize(
-    "code", ["target_extraction_failed", "target_plan_invalid", "target_mismatch"]
+    "code",
+    [
+        "target_extraction_failed",
+        "target_plan_invalid",
+        "target_mismatch",
+        "payment_required",
+        "rate_limited",
+        "circuit_open",
+    ],
 )
-async def test_target_failure_keeps_its_code_through_trace_and_sse(
+async def test_model_failure_keeps_its_code_through_trace_and_sse(
     monkeypatch: pytest.MonkeyPatch,
     code: str,
 ) -> None:

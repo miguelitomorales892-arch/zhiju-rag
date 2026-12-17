@@ -8,6 +8,45 @@ import type { ApiClient } from "../src/api/client";
 
 afterEach(() => vi.unstubAllGlobals());
 
+it("检索和问答共享筛选，带回检索词前确认替换草稿，保留检索结果且不自动发送", async () => {
+  const fetchMock = vi.fn(async (url: string) => {
+    if (url.endsWith("/health")) return Response.json({ status: "ok" });
+    if (url.includes("/knowledge-bases?")) return Response.json([{ id: "kb", name: "项目文档", status: "active" }]);
+    if (url.endsWith("/retrieval/search")) return Response.json({ results: [] });
+    return Response.json([]);
+  });
+  vi.stubGlobal("fetch", fetchMock);
+  vi.stubGlobal("confirm", vi.fn().mockReturnValueOnce(false).mockReturnValueOnce(true));
+  const wrapper = mount(App, { global: { stubs: { LoginPanel: true } } });
+  wrapper.getComponent(LoginPanel).vm.$emit("login", "test", { id: "1", username: "reader", is_admin: false });
+  await flushPromises();
+  const tabs = wrapper.findAll(".workspace-nav button");
+  expect(tabs.map(tab => tab.text())).toEqual(["知识问答", "资料检索", "文档管理"]);
+  const input = wrapper.get<HTMLTextAreaElement>("#question");
+  await input.setValue("怎么部署？");
+  await tabs[2].trigger("click");
+  await tabs[0].trigger("click");
+  expect(input.element.value).toBe("怎么部署？");
+  await wrapper.get(".filter-link").trigger("click");
+  await flushPromises();
+  expect(wrapper.get<HTMLDetailsElement>(".filter-bar details").element.open).toBe(true);
+  await wrapper.get('[aria-label="项目标签筛选"]').setValue("网关");
+  await wrapper.get('[aria-label="检索问题"]').setValue("请求超时");
+  await wrapper.get(".search-form").trigger("submit");
+  await flushPromises();
+  await wrapper.get(".ask-button").trigger("click");
+  expect(tabs[1].attributes("aria-pressed")).toBe("true");
+  expect(input.element.value).toBe("怎么部署？");
+  await wrapper.get(".ask-button").trigger("click");
+  expect(tabs[0].attributes("aria-pressed")).toBe("true");
+  expect(input.element.value).toBe("请求超时");
+  expect(wrapper.get(".filter-link").text()).toContain("检索筛选 · 1");
+  await tabs[1].trigger("click");
+  expect(wrapper.get(".retrieval-results").text()).toContain("找到 0 个片段");
+  expect(fetchMock.mock.calls.some(([url]) => url.endsWith("/chat/stream"))).toBe(false);
+  wrapper.unmount();
+});
+
 it("从管理页返回时更新目录，保留仍可访问的知识库和问题草稿", async () => {
   const library = { id: "kb", name: "旧库名", status: "active" };
   vi.stubGlobal("fetch", vi.fn(async (url: string) => {
@@ -79,7 +118,7 @@ it("归档其他知识库后隐藏失效历史，不取消当前库正在生成�
   await flushPromises();
   await click("管理与运行");
   await click("归档知识库");
-  await click("资料与问答");
+  await click("知识问答");
   expect(wrapper.text()).not.toContain("旧库中的答案");
   expect(wrapper.text()).toContain("来源已不可用");
   expect(stream?.aborted).toBe(false);
@@ -106,6 +145,60 @@ it("再次点击同一引用也重新授权，不复用已删除来源", async (
   await flushPromises();
   expect(reads).toBe(2);
   expect(wrapper.find(".source-lines").exists()).toBe(false);
+  wrapper.unmount();
+});
+
+it("窄屏可往返原文，临时读取失败保留回答，权限失效则清除", async () => {
+  const citation = { id: "E1", document_id: "doc", generation_id: "g", upload_id: "u", filename: "guide.md", text: "片段", start_line: 1, end_line: 1, title_path: [], product_version: null };
+  const readSource = vi.fn()
+    .mockResolvedValueOnce(Response.json({ detail: "数据库暂不可用" }, { status: 503 }))
+    .mockRejectedValueOnce(new TypeError("Failed to fetch"))
+    .mockResolvedValueOnce(new Response("已授权的原文"))
+    .mockResolvedValueOnce(Response.json({ detail: "禁止访问" }, { status: 403 }));
+  vi.stubGlobal("matchMedia", () => ({ matches: true }));
+  vi.stubGlobal("fetch", vi.fn(async (url: string) => {
+    if (url.includes("/source?")) return readSource();
+    if (url.endsWith("/chat/stream")) return new Response(
+      'event: evidence\ndata: ' + JSON.stringify({ citations: [citation] }) + '\n\n' +
+      'event: done\ndata: {"status":"answered","answer":"已完成的回答[E1]","citation_ids":["E1"]}\n\n'
+    );
+    return Response.json({ status: "ok" });
+  }));
+  const wrapper = mount(App, { attachTo: document.body, global: { stubs: { LoginPanel: true, KnowledgePanel: true, RetrievalPanel: true } } });
+  wrapper.getComponent(LoginPanel).vm.$emit("login", "test", { id: "1", username: "member", is_admin: false });
+  await flushPromises();
+  wrapper.getComponent(KnowledgePanel).vm.$emit("select", "kb", "资料库");
+  await flushPromises();
+  await wrapper.get("#question").setValue("如何配置？");
+  await wrapper.get(".question-form").trigger("submit");
+  await flushPromises();
+  const link = wrapper.get<HTMLButtonElement>('[data-citation="E1"]');
+  const panel = wrapper.get<HTMLElement>(".source-panel");
+  link.element.scrollIntoView = vi.fn();
+  panel.element.scrollIntoView = vi.fn();
+  link.element.focus();
+  await link.trigger("click");
+  await flushPromises();
+  expect(wrapper.get(".answer-body").text()).toContain("已完成的回答");
+  expect(panel.text()).toContain("数据库暂不可用");
+  expect(panel.element.scrollIntoView).toHaveBeenCalledOnce();
+  expect(document.activeElement).toBe(panel.element);
+  await panel.get(".error button").trigger("click");
+  await flushPromises();
+  expect(panel.text()).toContain("无法连接服务");
+  await panel.get(".error button").trigger("click");
+  await flushPromises();
+  expect(panel.text()).toContain("已授权的原文");
+  expect(panel.find(".error").exists()).toBe(false);
+  await panel.get(".source-return").trigger("click");
+  expect(document.activeElement).toBe(link.element);
+  expect(link.element.scrollIntoView).toHaveBeenCalledOnce();
+  await link.trigger("click");
+  await flushPromises();
+  expect(wrapper.text()).not.toContain("已完成的回答");
+  expect(wrapper.text()).not.toContain("已授权的原文");
+  expect(wrapper.text()).toContain("来源已更新或不可用");
+  expect(readSource).toHaveBeenCalledTimes(4);
   wrapper.unmount();
 });
 

@@ -24,10 +24,10 @@ def test_configured_five_global_slots_keep_per_account_limit() -> None:
         jobs = [runtime.start(actor, source()) for actor in actors]
         try:
             assert runtime.active_count == 5
-            for actor in (actors[0], uuid4()):
+            for actor, reason in ((actors[0], "当前账号"), (uuid4(), "服务繁忙")):
                 pending = source()
                 try:
-                    with pytest.raises(RateLimitError):
+                    with pytest.raises(RateLimitError, match=reason):
                         runtime.start(actor, pending)
                 finally:
                     await pending.aclose()

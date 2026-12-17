@@ -16,8 +16,45 @@ from zhiju.chat.types import ChatRequest
 from zhiju.knowledge_base import retrieval
 from zhiju.knowledge_base.retrieval import SearchHit
 from zhiju.knowledge_base.retrieval_types import DeepBudgetExceeded, SearchResult
-from zhiju.model_gateway.chat import ChatModelDelta, ChatModelError
+from zhiju.model_gateway.chat import (
+    ChatCircuit,
+    ChatModelDelta,
+    ChatModelError,
+    current_chat_circuit,
+)
 from zhiju.settings import Settings
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("deep", [False, True])
+async def test_open_circuit_skips_paid_retrieval(
+    monkeypatch: pytest.MonkeyPatch, deep: bool
+) -> None:
+    circuit = ChatCircuit()
+    with pytest.raises(ChatModelError, match="余额"), circuit.call():
+        raise ChatModelError("余额", "payment_required")
+    monkeypatch.setattr(service, "validate_access", lambda *args: None)
+    monkeypatch.setattr(
+        retrieval,
+        "search_detailed",
+        lambda *args, **kwargs: pytest.fail("检索仍被调用"),
+    )
+    engine = create_engine("sqlite://")
+    try:
+        with current_chat_circuit.set(circuit):
+            stream = service.stream_answer(
+                engine,
+                Settings(_env_file=None),
+                uuid4(),
+                SecretStr("token"),
+                ChatRequest("公开问题", [uuid4()], deep_search=deep),
+            )
+            assert (await anext(stream)).event == "start"
+            with pytest.raises(ChatModelError) as caught:
+                await anext(stream)
+            assert caught.value.code == "circuit_open"
+    finally:
+        engine.dispose()
 
 
 @pytest.mark.parametrize("deep", [False, True])

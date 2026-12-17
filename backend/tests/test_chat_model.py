@@ -11,7 +11,7 @@ from pydantic import SecretStr
 
 from zhiju.api.dependencies import RuntimeSettings
 from zhiju.main import create_app
-from zhiju.model_gateway.chat import ChatModelClient, ChatModelError
+from zhiju.model_gateway.chat import ChatCircuit, ChatModelClient, ChatModelError
 from zhiju.settings import Settings
 
 
@@ -116,7 +116,7 @@ def test_model_stream_uses_langchain_and_ignores_reasoning(effort: str) -> None:
     asyncio.run(run())
 
 
-@pytest.mark.parametrize("status", [401, 429, 500, 302])
+@pytest.mark.parametrize("status", [401, 402, 429, 500, 302])
 def test_model_errors_are_redacted_and_never_retried(status: int) -> None:
     calls = 0
 
@@ -139,9 +139,103 @@ def test_model_errors_are_redacted_and_never_retried(status: int) -> None:
                     async for item in client.stream([HumanMessage("private-document")])
                 ]
             assert "private" not in str(caught.value)
+            if status == 402:
+                assert caught.value.code == "payment_required"
+                assert "余额" in str(caught.value)
 
     asyncio.run(run())
     assert calls == 1
+
+
+def test_model_circuit_is_shared_across_requests_only_for_the_same_model(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    settings = chat_settings()
+    app = create_app(settings)
+    calls = 0
+    now = 10.0
+    monkeypatch.setattr("zhiju.model_gateway.chat.monotonic", lambda: now)
+
+    async def respond(
+        transport: httpx.AsyncHTTPTransport, request: httpx.Request
+    ) -> httpx.Response:
+        nonlocal calls
+        calls += 1
+        if calls == 1:
+            return httpx.Response(402, json={"error": {"message": "private"}})
+        return httpx.Response(
+            200,
+            headers={"content-type": "text/event-stream"},
+            text=frame({"content": "ok"}, "stop") + "data: [DONE]\n\n",
+        )
+
+    @app.get("/generate")
+    async def generate(snapshot: RuntimeSettings) -> str:
+        try:
+            async with ChatModelClient(snapshot) as model:
+                return "".join(
+                    [chunk.text async for chunk in model.stream([HumanMessage("test")])]
+                )
+        except ChatModelError as exc:
+            return exc.code
+
+    monkeypatch.setattr(httpx.AsyncHTTPTransport, "handle_async_request", respond)
+    with (
+        patch(
+            "zhiju.model_gateway.configuration.get_effective_settings",
+            return_value=settings,
+        ),
+        TestClient(app) as client,
+    ):
+        assert client.get("/generate").json() == "payment_required"
+        assert client.get("/generate").json() == "circuit_open"
+        assert calls == 1
+        settings.llm_model = "other"
+        assert client.get("/generate").json() == "ok"
+        settings.llm_model = "deepseek-flash"
+        now += 60
+        assert client.get("/generate").json() == "ok"
+        assert client.get("/generate").json() == "ok"
+        assert calls == 4
+
+
+def test_circuit_recovery_ignores_late_success_and_releases_cancelled_probe(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    now = 5.0
+    monkeypatch.setattr("zhiju.model_gateway.chat.monotonic", lambda: now)
+    circuit = ChatCircuit()
+    with circuit.call():
+        with pytest.raises(ChatModelError, match="限流"), circuit.call():
+            raise ChatModelError("限流", "rate_limited")
+    with pytest.raises(ChatModelError, match="15 秒"):
+        circuit.check_available()
+    now += 15
+    with pytest.raises(asyncio.CancelledError), circuit.call():
+        with pytest.raises(ChatModelError, match="确认模型"):
+            circuit.check_available()
+        raise asyncio.CancelledError
+    with circuit.call():
+        pass
+    circuit.check_available()
+
+
+def test_only_consecutive_service_errors_trip_the_circuit(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    now = 1.0
+    monkeypatch.setattr("zhiju.model_gateway.chat.monotonic", lambda: now)
+    circuit = ChatCircuit()
+    for code in ("timeout", "timeout", "invalid_response", "timeout", "unavailable"):
+        with pytest.raises(ChatModelError, match="故障"), circuit.call():
+            raise ChatModelError("故障", code)
+    circuit.check_available()
+    for advance in (0, 30):
+        now += advance
+        with pytest.raises(ChatModelError, match="超时"), circuit.call():
+            raise ChatModelError("超时", "timeout")
+        with pytest.raises(ChatModelError, match="30 秒"):
+            circuit.check_available()
 
 
 @pytest.mark.parametrize(

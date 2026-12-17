@@ -1,4 +1,5 @@
 import os
+from collections import defaultdict
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
@@ -24,6 +25,7 @@ from zhiju.chat.runtime import ChatRuntime
 from zhiju.core.logging import configure_chat_logging
 from zhiju.core.request_trace import RequestTrace
 from zhiju.db.session import create_database_engine
+from zhiju.model_gateway.chat import ChatCircuit
 from zhiju.model_gateway.retrieval_http import BorrowedAsyncTransport, BorrowedTransport
 from zhiju.settings import Settings
 
@@ -45,6 +47,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         """等待问答任务收尾后再关闭当前应用的模型和数据库连接池。"""
         engine = create_database_engine(database_settings)
         app.state.database_engine = engine
+        app.state.chat_circuits = defaultdict(ChatCircuit)
         app.state.chat_runtime = ChatRuntime(
             database_settings.llm_timeout_seconds,
             max_concurrent=database_settings.chat_max_concurrent,

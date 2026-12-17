@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { SearchOptions } from '../api/retrieval'
+import { activeFilterCount, type SearchOptions } from '../api/retrieval'
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
-import { ApiClient, errorMessage } from '../api/client'
+import { ApiClient, ApiError, errorMessage } from '../api/client'
 import { ask, readDeepProgress, totalReservedTokens, type Citation, type DeepProgress } from '../api/chat'
 import DeepSearchTrace from './DeepSearchTrace.vue'
 import FeedbackForm from './FeedbackForm.vue'
@@ -19,7 +19,7 @@ const props = defineProps<{
   restoreScope?: (scope: SavedScope) => boolean
   searchOptions?: SearchOptions
 }>()
-const emit = defineEmits<{ source: [citation: Citation]; clear: [] }>()
+const emit = defineEmits<{ source: [citation: Citation]; clear: []; filters: []; manage: [] }>()
 const showConversations = ref(false)
 const showMemories = ref(false)
 const conversationId = ref('')
@@ -35,13 +35,20 @@ const historyRevision = ref(0)
 function refreshHistory(): void {
   historyRevision.value++
 }
-defineExpose({ refreshHistory })
 const scopeNotice = ref('')
 const liveTurn = ref('')
 const rewritten = ref('')
 let restoring = false
 const question = ref('')
+const input = ref<HTMLTextAreaElement>()
+const filterCount = computed(() => activeFilterCount(props.searchOptions))
+const examples = [
+  '部署这个项目需要准备哪些环境和配置？',
+  '接口请求超时，应该按什么顺序排查？',
+  '升级到新版本时，哪些配置需要调整？',
+]
 const submitted = ref('')
+const submittedOptions = ref<SearchOptions>()
 const answer = ref('')
 const citations = ref<Citation[]>([])
 const validIds = ref<string[]>([])
@@ -52,10 +59,51 @@ const retrievalNotice = ref('')
 const deepProgress = ref<DeepProgress | null>(null)
 const deepTimedOut = ref(false)
 const requestId = ref('')
-const elapsed = ref<number | null>(null)
+const elapsed = ref(0)
 const execution = ref<Record<string, unknown> | null>(null)
 let active: AbortController | undefined
-const busy = computed(() => ['retrieving', 'generating'].includes(state.value))
+const stages: Record<string, string> = {
+  resolving: '正在整理会话上下文',
+  retrieving: '正在查找证据',
+  deep_search: '正在深入检索',
+  generating: '正在生成回答',
+}
+const busy = computed(() => Object.hasOwn(stages, state.value))
+function focusQuestion(): void {
+  input.value?.focus()
+}
+function useQuery(query: string): boolean {
+  if (busy.value || !props.knowledgeBase) return false
+  if (question.value.trim() && question.value !== submitted.value && question.value !== query &&
+      !window.confirm('用检索词替换当前未发送的问题？')) return false
+  if (range.value.task !== 'qa') range.value = emptyRange()
+  question.value = query
+  return true
+}
+defineExpose({ refreshHistory, focusQuestion, useQuery, busy })
+const progress = computed(() => {
+  if (answer.value) return '正在接收回答'
+  if (state.value === 'generating' && citations.value.length)
+    return `已找到 ${citations.value.length} 条证据，正在生成回答`
+  return stages[state.value]
+})
+const submitLabel = computed(() => {
+  if (!submitted.value) return '发送问题'
+  if (state.value === 'error' || state.value === 'cancelled') return '重新发送'
+  return conversationId.value ? '继续提问' : '发送问题'
+})
+// 计时从提交持续到终态，切换检索阶段不重置，取消或卸载时由 Vue 清理。
+watch(busy, (running, _, onCleanup) => {
+  if (!running) return
+  const started = performance.now()
+  elapsed.value = 0
+  const update = () => { elapsed.value = performance.now() - started }
+  const timer = window.setInterval(update, 200)
+  onCleanup(() => {
+    window.clearInterval(timer)
+    update()
+  })
+}, { flush: 'sync' })
 const cited = computed(() =>
   citations.value.filter((item) => validIds.value.includes(item.id)),
 )
@@ -64,16 +112,15 @@ const rendered = computed(() =>
 )
 const labels: Record<string, string> = {
   ...statusLabels,
+  ...stages,
   idle: '准备就绪',
-  retrieving: '正在查找证据',
   generating: '正在生成 · 待校验',
   done: '已完成',
   cancelled: '已停止 · 回答未完成',
   error: '失败 · 回答未完成',
 }
 function choose(item?: Conversation): void {
-  reset()
-  question.value = ''
+  clearTurn()
   scopeNotice.value = ''
   conversationId.value = item?.id ?? ''
   const scope = item?.scope
@@ -119,15 +166,19 @@ function reset(): void {
   state.value = 'idle'
   resultStatus.value = ''
 }
+function clearTurn(): void {
+  reset()
+  question.value = ''
+}
 async function submit(): Promise<void> {
   if (busy.value || !rangeReady.value || !props.knowledgeBase || !question.value.trim()) return
   reset()
+  scopeNotice.value = ''
   const controller = new AbortController()
   active = controller
   state.value = 'retrieving'
   submitted.value = question.value
-  if (conversationId.value) question.value = ''
-  elapsed.value = null
+  submittedOptions.value = range.value.task === 'qa' ? props.searchOptions : undefined
   requestId.value = ''
   try {
     for await (const event of ask(
@@ -135,7 +186,7 @@ async function submit(): Promise<void> {
       submitted.value,
       props.knowledgeBase,
       controller.signal,
-      range.value.task === 'qa' ? props.searchOptions : undefined,
+      submittedOptions.value,
       {
         ...(conversationId.value ? { conversation_id: conversationId.value } : {}),
         ...(range.value.deep_search ? { deep_search: true } : {}),
@@ -146,7 +197,8 @@ async function submit(): Promise<void> {
       if (event.event === 'start')
         requestId.value = String(event.data.request_id ?? '')
       if (event.event === 'status') {
-        state.value = ['resolving', 'retrieving', 'deep_search'].includes(String(event.data.stage)) ? 'retrieving' : 'generating'
+        const stage = String(event.data.stage)
+        if (Object.hasOwn(stages, stage)) state.value = stage
         if (event.data.stage === 'deep_search' && range.value.deep_search)
           deepProgress.value = readDeepProgress(event.data)
         if (event.data.stage === 'resolving') {
@@ -182,29 +234,27 @@ async function submit(): Promise<void> {
         )
         resultStatus.value = String(event.data.status)
         state.value = 'done'
+        // 普通问答成功后留空给下一个问题。需要补充条件、失败或停止时仍可直接改写。
+        if (conversationId.value || resultStatus.value === 'answered') question.value = ''
         if (conversationId.value) refreshHistory()
-        const timings = event.data.timings as { total_ms?: number } | undefined
-        elapsed.value =
-          typeof timings?.total_ms === 'number' ? timings.total_ms : null
       }
       if (event.event === 'error') {
+        if (event.data.clear_evidence || event.data.code === 'session_expired') {
+          clearTurn()
+          refreshHistory()
+        }
         state.value = 'error'
         error.value = String(event.data.message ?? '回答未完成')
         validIds.value = []
         // 超时时仅保留服务端明确授权展示的部分证据；它们不构成已校验的回答引用。
         deepTimedOut.value = !!range.value.deep_search && event.data.code === 'deep_timeout' && event.data.clear_evidence === false
         if (!deepTimedOut.value) deepProgress.value = null
-        if (event.data.clear_evidence) {
-          citations.value = []
-          answer.value = ''
-          refreshHistory()
-          emit('clear')
-        }
         if (event.data.code === 'session_expired') props.client.sessionExpired()
       }
     }
   } catch (cause) {
     if (active === controller && !controller.signal.aborted) {
+      if (cause instanceof ApiError && [401, 403, 404].includes(cause.status)) clearTurn()
       state.value = 'error'
       error.value = errorMessage(cause)
       deepProgress.value = null
@@ -220,22 +270,29 @@ function clickCitation(event: MouseEvent): void {
   if (citation) emit('source', citation)
 }
 watch(() => props.knowledgeBase, (kb, old) => {
-  reset()
-  question.value = ''
+  clearTurn()
   if (!restoring) {
     if (range.value.task !== 'qa') range.value = emptyRange()
     if (kb && old) scopeNotice.value = '知识库已变更，将按新范围检索。'
   }
   refreshHistory()
 })
-watch([() => props.searchOptions, range], () => {
+watch(() => props.searchOptions, (_, previous) => {
+  // 独立检索的筛选只影响下一次问答，不中断已经提交的请求或抹掉已有结果。
+  if (previous && !restoring && range.value.task === 'qa')
+    scopeNotice.value = '筛选条件已变更，下次提问时生效。'
+})
+watch(range, () => {
+  // 临时问答切换任务后可用同一个问题重查，不覆盖已输入的新问题。
+  if (!conversationId.value && !question.value) question.value = submitted.value
   reset()
-  if (!restoring)
-    scopeNotice.value = '筛选条件或任务范围已变更，将按当前选择执行。'
+  if (!restoring) scopeNotice.value = ''
 })
 watch(
   () => props.invalidation,
   () => {
+    // 同库资料更新会使旧答案失效，用户另外输入的草稿仍可编辑。
+    if (question.value === submitted.value) question.value = ''
     reset()
     refreshHistory()
     error.value = '来源已更新或不可用，请重新提问。'
@@ -245,41 +302,38 @@ onBeforeUnmount(() => active?.abort())
 </script>
 
 <template>
-  <section class="panel chat-panel" aria-label="依据问答">
-    <div class="panel-heading">
-      <span class="eyebrow">02 / 依据问答</span
-      ><span class="status-pill" role="status">{{ labels[state === 'done' && resultStatus === 'search_incomplete' ? resultStatus : state] }}</span>
-    </div>
-    <h2>向你的资料提问</h2>
-    <p class="muted">
-      {{
-        libraryName ? `当前范围：${libraryName}` : '先从左侧选择一个知识库。'
-      }}
-    </p>
-    <p class="notice">{{ conversationId ? '已选择持久会话。提问、回答和所选范围将保存在此会话，可使用本人的相关记忆。' : '临时单轮问答。新建或选择会话后才保存问答、使用个人记忆。' }}</p>
-    <div class="actions wrap chat-tools">
-      <button :aria-expanded="showConversations" @click="toggleConversations">{{ showConversations ? '收起并返回单轮' : '我的会话' }}</button>
-      <button :aria-expanded="showMemories" @click="showMemories = !showMemories">个人记忆</button>
+  <section class="chat-panel" aria-label="依据问答">
+    <div class="chat-heading">
+      <div>
+        <h1>知识问答</h1>
+        <p v-if="libraryName" class="muted">当前范围：<strong>{{ libraryName }}</strong></p>
+      </div>
+      <div class="chat-tools">
+        <button :aria-expanded="showConversations" @click="toggleConversations">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2"/></svg>
+          {{ showConversations ? '收起并返回单轮' : '我的会话' }}
+        </button>
+        <button :aria-expanded="showMemories" @click="showMemories = !showMemories">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4-7 4Z"/></svg>
+          个人记忆
+        </button>
+      </div>
     </div>
     <MemoryPanel v-if="showMemories" :client="client"/>
     <ConversationPanel v-if="showConversations" :client="client" :id="conversationId" :live-turn="liveTurn"
-      :revision="historyRevision" @select="choose" @source="emit('source', $event)" @unavailable="reset"/>
-    <TaskScope v-model="range" :client="client" :knowledge-base="knowledgeBase" :invalidation="invalidation" @ready="setRangeReady"/>
-    <p v-if="scopeNotice" class="fine-print" role="status">{{ scopeNotice }}</p>
-    <div v-if="!submitted && !conversationId" class="chat-empty">
-      <div class="quote-mark">“</div>
-      <h3>好的答案，有迹可循。</h3>
-      <p>
-        询问配置、操作步骤或版本说明。<br />回答中的引用可以直接打开原文核对。
-      </p>
-    </div>
-    <div v-else-if="submitted" class="conversation" :class="{ comparison: range.task === 'compare' }">
+      :revision="historyRevision" @select="choose" @source="emit('source', $event)" @unavailable="clearTurn"/>
+    <p v-if="!knowledgeBase" class="notice">
+      请先选择知识库。
+      <button class="text-button" @click="emit('manage')">打开文档管理</button>
+    </p>
+    <div v-if="submitted" class="conversation" :class="{ comparison: range.task === 'compare' }">
       <div class="question-bubble">{{ submitted }}</div>
       <DeepSearchTrace v-if="deepProgress || deepTimedOut" :progress="deepProgress" :citations="citations"
-        :library-name="libraryName" :options="searchOptions" :timed-out="deepTimedOut" />
-      <p v-if="resultStatus" class="answer-label">
-        {{ labels[resultStatus] ?? '结果状态未知' }}
-      </p>
+        :library-name="libraryName" :options="submittedOptions" :timed-out="deepTimedOut" />
+      <div v-if="answer || resultStatus" class="answer-label">
+        <span>知据</span>
+        {{ resultStatus ? labels[resultStatus] ?? '结果状态未知' : '回答尚未完成' }}
+      </div>
       <p v-if="resultStatus === 'citation_invalid'" class="notice">
         部分引用无效或缺失，请勿直接采信；仅有效引用可以打开。
       </p>
@@ -288,53 +342,79 @@ onBeforeUnmount(() => active?.abort())
         @click="clickCitation"
         v-html="rendered"
       ></article>
-      <p v-if="busy && !answer" class="muted">正在处理你的问题…</p>
-      <div v-if="state === 'done' && cited.length" class="source-chips">
+      <p v-if="busy" class="chat-progress">
+        <span>{{ progress }}</span>
+        <span role="timer" aria-label="本轮用时">{{ (elapsed / 1000).toFixed(1) }} 秒</span>
+      </p>
+      <div v-if="state === 'done' && cited.length" class="source-chips" aria-label="引用来源">
         <button
           v-for="item in cited"
           :key="item.id"
           @click="emit('source', item)"
         >
-          [{{ item.id }}] {{ item.filename }} · {{ item.start_line }}–{{
+          <strong>{{ item.id }}</strong> {{ item.filename }} · {{ item.start_line }}–{{
             item.end_line
           }}
           行
         </button>
       </div>
-      <p v-if="elapsed !== null" class="fine-print">
-        用时 {{ (elapsed / 1000).toFixed(1) }} 秒
+      <p v-if="!busy" class="fine-print" role="status">
+        {{ labels[state === 'done' && resultStatus === 'search_incomplete' ? resultStatus : state] }} · 用时 {{ (elapsed / 1000).toFixed(1) }} 秒
+        <button v-if="!conversationId && !question && state === 'done'" class="text-button edit-question"
+          type="button" @click="question = submitted; focusQuestion()">修改原问题</button>
       </p>
     </div>
     <p v-if="error" class="error" role="alert">{{ error }}</p>
     <p v-if="retrievalNotice" class="fine-print" role="status">{{ retrievalNotice }}</p>
+    <div class="question-tools">
+      <TaskScope v-model="range" :client="client" :knowledge-base="knowledgeBase" :invalidation="invalidation" @ready="setRangeReady">
+        <button v-if="range.task === 'qa'" type="button" class="filter-link" :class="{ applied: filterCount }" @click="emit('filters')">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v5l-4 2v-7Z"/></svg>
+          检索筛选{{ filterCount ? ' · ' + filterCount : '' }}
+        </button>
+      </TaskScope>
+    </div>
+    <p v-if="scopeNotice" class="fine-print" role="status">{{ scopeNotice }}</p>
     <form class="question-form" @submit.prevent="submit">
-      <label for="question">你的问题</label
-      ><textarea
+      <textarea
+        ref="input"
         id="question"
+        aria-label="你的问题"
         v-model="question"
+        @keydown.ctrl.enter.prevent="!$event.isComposing && submit()"
+        @keydown.meta.enter.prevent="!$event.isComposing && submit()"
         maxlength="4096"
         rows="3"
-        placeholder="例如：如何配置重试间隔？"
+        :placeholder="!knowledgeBase ? '选择知识库后就能提问' : conversationId ? '继续提问，或补充上一个问题的细节…' : '输入问题，例如：服务启动失败时，先检查哪些配置？'"
         :disabled="busy || !knowledgeBase"
         required
       ></textarea>
       <div class="composer-footer">
-        <span class="fine-print">{{ range.task !== 'qa' ? '按已选代次核对文档内容。' : conversationId ? '生成时会向 DeepSeek 发送本轮问题、相关记忆与资料。' : '问题与检索到的资料将发送到 DeepSeek。' }}</span
-        ><button v-if="busy" type="button" class="secondary" @click="stop">
+        <span class="fine-print">{{ range.task !== 'qa' ? '按所选文档版本核对内容' : conversationId ? '连续对话' : '临时问答' }}</span>
+        <span v-if="!busy" class="shortcut">Ctrl / ⌘ + Enter</span>
+        <button v-if="busy" type="button" class="secondary" @click="stop">
           停止生成</button
         ><button
           v-else
           class="primary"
           :disabled="!rangeReady || !knowledgeBase || !question.trim()"
         >
-          {{ conversationId && submitted ? '继续提问' : submitted ? '重新提问' : '发送问题' }}
-          <span aria-hidden="true">↗</span>
+          {{ submitLabel }}
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
         </button>
       </div>
     </form>
-    <p class="fine-print">
-      {{ conversationId ? '本轮将保存到当前会话，可结合历史问题理解追问。' : '当前为单轮问答，每次提问独立检索。' }}
+    <p class="chat-privacy">
+      <span>{{ conversationId ? '已选择持久会话，问答会保存到当前会话。' : '临时单轮问答。新建或选择会话后可保存记录并追问。' }}</span>
+      <span v-if="range.task === 'qa'">{{ conversationId ? '问题、相关记忆和资料会发送到 DeepSeek。' : '问题和相关资料会发送到 DeepSeek。' }}</span>
     </p>
+    <div v-if="knowledgeBase && !submitted && !conversationId && !question && range.task === 'qa'" class="example-questions">
+      <h2>试试这样问</h2>
+      <button v-for="example in examples" :key="example" type="button" @click="question = example; focusQuestion()">
+        {{ example }}
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg>
+      </button>
+    </div>
     <FeedbackForm v-if="requestId && ['done','error','cancelled'].includes(state)" :client="client" :trace-id="requestId"/>
     <details v-if="requestId" class="request-detail">
       <summary>请求信息</summary>
@@ -344,3 +424,25 @@ onBeforeUnmount(() => active?.abort())
     </details>
   </section>
 </template>
+
+<style scoped>
+.chat-progress {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 13px;
+  color: #365f4d;
+}
+.chat-progress::before {
+  content: '';
+  flex: 0 0 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #528361;
+}
+.chat-progress [role="timer"] {
+  margin-left: auto;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+</style>
