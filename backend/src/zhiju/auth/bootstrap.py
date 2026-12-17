@@ -9,6 +9,14 @@ from sqlalchemy.orm import Session
 
 from zhiju.db.models import User
 
+_ADMIN_ID = select(User.id).where(User.is_admin.is_(True)).limit(1)
+
+
+def admin_exists(engine: Engine) -> bool:
+    """引导前只读检查，含停用管理员。创建时仍须加锁复查。"""
+    with engine.connect() as connection:
+        return connection.scalar(_ADMIN_ID) is not None
+
 
 def validate_credentials(username: str, password: str) -> None:
     """检查初始化凭据；不裁剪、转换或在错误中回显密码。"""
@@ -33,7 +41,7 @@ def create_first_admin(engine: Engine, username: str, password: str) -> UUID:
     with Session(engine) as session, session.begin():
         # 首次引导的低频操作：同时阻止其他 INSERT/UPDATE，避免并发检查穿透。
         session.execute(text("LOCK TABLE users IN SHARE ROW EXCLUSIVE MODE"))
-        if session.scalar(select(User.id).where(User.is_admin.is_(True)).limit(1)):
+        if session.scalar(_ADMIN_ID) is not None:
             raise ValueError("已存在管理员，不能重复初始化，也不会修改其密码或状态")
         if session.scalar(select(User.id).where(User.username == username).limit(1)):
             raise ValueError("用户名已存在，不会覆盖账号或将其提升为管理员")

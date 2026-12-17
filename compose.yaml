@@ -25,8 +25,8 @@ services:
         source: ${DATA_ROOT:?请填写 .env 中的 DATA_ROOT}/postgres
         target: /var/lib/postgresql
     healthcheck:
-      # $$ 将变量留给容器内 shell 展开；此检查仅判断数据库是否接受连接。
-      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      # 首次初始化的临时实例只监听 Unix 套接字。等 TCP 可用后，其他容器才能执行迁移。
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
       interval: 5s
       timeout: 5s
       retries: 12

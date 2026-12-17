@@ -9,6 +9,7 @@ from uuid import uuid4
 
 import pytest
 from pytest import CaptureFixture, MonkeyPatch
+from sqlalchemy import create_engine
 from sqlalchemy.exc import OperationalError
 
 from zhiju.auth.bootstrap import validate_credentials
@@ -101,3 +102,43 @@ def test_command_requires_existing_config(
 ) -> None:
     assert init_admin.main(["--env-file", str(tmp_path / "missing.env")]) == 1
     assert "配置文件不存在" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize(
+    ("is_admin", "is_active"), [(True, True), (True, False), (False, True)]
+)
+def test_if_needed_skips_only_existing_admins(
+    tmp_path: Path,
+    monkeypatch: MonkeyPatch,
+    capsys: CaptureFixture[str],
+    is_admin: bool,
+    is_active: bool,
+) -> None:
+    env_file = tmp_path / "test.env"
+    env_file.write_text("APP_ENV=test\n", encoding="utf-8")
+    engine = create_engine("sqlite://")
+    with engine.begin() as connection:
+        connection.exec_driver_sql(
+            "CREATE TABLE users (id TEXT PRIMARY KEY, is_admin BOOLEAN, is_active BOOLEAN)"
+        )
+        connection.exec_driver_sql(
+            "INSERT INTO users VALUES (?, ?, ?)", (uuid4().hex, is_admin, is_active)
+        )
+    monkeypatch.setattr(init_admin, "create_database_engine", Mock(return_value=engine))
+    username = Mock(return_value="first_admin")
+    password = Mock(return_value="test-only-password")
+    create = Mock(return_value=uuid4())
+    monkeypatch.setattr("builtins.input", username)
+    monkeypatch.setattr(init_admin, "read_password", password)
+    monkeypatch.setattr(init_admin, "create_first_admin", create)
+
+    assert init_admin.main(["--env-file", str(env_file), "--if-needed"]) == 0
+    assert ("跳过" in capsys.readouterr().out) is is_admin
+    if is_admin:
+        username.assert_not_called()
+        password.assert_not_called()
+        create.assert_not_called()
+    else:
+        create.assert_called_once_with(
+            engine, username.return_value, password.return_value
+        )

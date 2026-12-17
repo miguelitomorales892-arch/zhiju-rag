@@ -11,7 +11,7 @@ from argon2.exceptions import HashingError
 from pydantic import ValidationError
 from sqlalchemy.exc import SQLAlchemyError
 
-from zhiju.auth.bootstrap import create_first_admin
+from zhiju.auth.bootstrap import admin_exists, create_first_admin
 from zhiju.db.session import create_database_engine
 from zhiju.settings import Settings
 
@@ -40,6 +40,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument(
         "--env-file", type=Path, required=True, help="数据库 .env 配置文件"
     )
+    parser.add_argument(
+        "--if-needed", action="store_true", help="已有管理员时跳过交互并成功退出"
+    )
     args = parser.parse_args(argv)
     env_file = args.env_file.resolve()
     if not env_file.is_file():
@@ -52,11 +55,15 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 1
     engine = create_database_engine(settings)
     try:
+        if args.if_needed and admin_exists(engine):
+            print("已存在管理员，跳过初始化。")
+            return 0
         print(
             f"目标：{settings.app_env} / {settings.postgres_host}:"
             f"{settings.postgres_port} / {settings.postgres_db}"
         )
         print("仅初始化首个管理员；确认目标正确后输入，取消请按 Ctrl+C。")
+        print("用户名使用 3～64 位小写英文字母、数字或下划线，以小写字母开头。")
         username = input("管理员用户名：")
         password = read_password()
         user_id = create_first_admin(engine, username, password)
