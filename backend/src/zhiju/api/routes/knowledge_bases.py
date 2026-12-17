@@ -8,6 +8,7 @@ from fastapi import APIRouter, Query, Response
 from zhiju.api.dependencies import AdminUser, AppSettings, CurrentUser, Database
 from zhiju.api.schemas.knowledge_bases import (
     KnowledgeBaseCreate,
+    KnowledgeBaseStats,
     KnowledgeBaseUpdate,
     KnowledgeBaseView,
 )
@@ -37,6 +38,16 @@ def get_knowledge_base(
     """按身份返回可见库，隐藏库不会因猜测 ID 而泄露。"""
     return KnowledgeBaseView.model_validate(
         service.get_knowledge_base(engine, user, knowledge_base_id)
+    )
+
+
+@router.get("/{knowledge_base_id}/stats")
+def get_knowledge_base_stats(
+    knowledge_base_id: UUID, user: CurrentUser, engine: Database
+) -> KnowledgeBaseStats:
+    """按整库统计，普通成员仅查看自己上传的任务进度。"""
+    return KnowledgeBaseStats.model_validate(
+        service.get_knowledge_base_stats(engine, user, knowledge_base_id)
     )
 
 

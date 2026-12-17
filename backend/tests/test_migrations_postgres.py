@@ -199,7 +199,7 @@ def test_postgres_migration_roundtrip_and_constraints(monkeypatch: MonkeyPatch) 
                 connection.execute(
                     text("SELECT version_num FROM alembic_version")
                 ).scalar_one()
-                == "0013"
+                == "0014"
             )
 
         command.downgrade(config, "base")

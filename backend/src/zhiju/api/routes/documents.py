@@ -14,6 +14,7 @@ from zhiju.api.schemas.documents import (
     ReparseRequest,
     ReviewRequest,
     UploadResult,
+    UploadReviewRequest,
     UploadView,
 )
 from zhiju.core.errors import ConflictError, InvalidDocumentError
@@ -128,11 +129,18 @@ def get_upload(upload_id: UUID, user: CurrentUser, engine: Database) -> UploadVi
 
 @router.post("/uploads/{upload_id}/review")
 def review_upload(
-    upload_id: UUID, body: ReviewRequest, admin: AdminUser, engine: Database
+    upload_id: UUID, body: UploadReviewRequest, admin: AdminUser, engine: Database
 ) -> UploadView:
-    """批准后持久记录排队状态，任务发送失败可由调度器恢复。"""
+    """批准后自动解析并入库，需质量复核的文档等待管理员确认。"""
     return UploadView.model_validate(
-        documents.review_upload(engine, admin.id, upload_id, body.decision)
+        documents.review_upload(
+            engine,
+            admin.id,
+            upload_id,
+            body.decision,
+            document_id=body.document_id,
+            product_version=body.product_version,
+        )
     )
 
 

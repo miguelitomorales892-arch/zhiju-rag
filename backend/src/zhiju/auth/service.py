@@ -20,6 +20,7 @@ from zhiju.core.errors import (
     RateLimitError,
     UnauthenticatedError,
 )
+from zhiju.db.audit import record_admin_action
 from zhiju.db.models import AuthSession, LoginLimit, User
 
 _hasher = PasswordHash.recommended()
@@ -228,6 +229,14 @@ def create_user(
         )
         session.add(user)
         session.flush()
+        record_admin_action(
+            session,
+            actor_id,
+            "创建管理员" if is_admin else "创建成员",
+            "账号",
+            user.id,
+            user.username,
+        )
     return user
 
 
@@ -253,6 +262,9 @@ def reset_password(
         validate_credentials(user.username, new_password)
         user.password_hash = password_hash
         _revoke_sessions(session, user_id)
+        record_admin_action(
+            session, actor_id, "重置密码", "账号", user.id, user.username
+        )
 
 
 def update_user(
@@ -279,6 +291,24 @@ def update_user(
             )
             if not remaining:
                 raise ConflictError("必须保留至少一个启用的管理员")
+        if user.is_admin != next_admin:
+            record_admin_action(
+                session,
+                actor_id,
+                "设为管理员" if next_admin else "改为普通成员",
+                "账号",
+                user.id,
+                user.username,
+            )
+        if user.is_active != next_active:
+            record_admin_action(
+                session,
+                actor_id,
+                "启用账号" if next_active else "停用账号",
+                "账号",
+                user.id,
+                user.username,
+            )
         user.is_admin, user.is_active = next_admin, next_active
         if not next_active:
             _revoke_sessions(session, user_id)

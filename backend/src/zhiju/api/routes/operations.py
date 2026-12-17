@@ -16,7 +16,14 @@ from starlette.concurrency import run_in_threadpool
 from zhiju.api.dependencies import AdminUser, AppSettings, CurrentUser, Database
 from zhiju.auth.service import require_admin
 from zhiju.core.errors import NotFoundError, RateLimitError
-from zhiju.db.models import AnswerFeedback, ExecutionTrace, ModelConfigRevision
+from zhiju.db.audit import record_admin_action
+from zhiju.db.models import (
+    AdminAudit,
+    AnswerFeedback,
+    ExecutionTrace,
+    ModelConfigRevision,
+    User,
+)
 from zhiju.knowledge_base import operations
 from zhiju.model_gateway.chat import ChatModelClient, ChatModelError
 from zhiju.model_gateway.configuration import (
@@ -77,6 +84,41 @@ class FeedbackView(BaseModel):
     comment: str
     status: str
     created_at: datetime
+
+
+class AuditView(BaseModel):
+    id: int
+    created_at: datetime
+    actor_name: str
+    action: str
+    target_type: str
+    target_id: str
+    target_name: str | None
+
+
+@router.get("/audit")
+def list_audit(admin: AdminUser, engine: Database) -> list[AuditView]:
+    """管理员可查看最近 50 条管理变更。账号停用后仍可追溯。"""
+    with Session(engine) as session:
+        require_admin(session, admin.id)
+        rows = session.execute(
+            select(AdminAudit, User.username)
+            .outerjoin(User, User.id == AdminAudit.actor_id)
+            .order_by(AdminAudit.id.desc())
+            .limit(50)
+        )
+        return [
+            AuditView(
+                id=row.id,
+                created_at=row.created_at,
+                actor_name=username or str(row.actor_id),
+                action=row.action,
+                target_type=row.target_type,
+                target_id=row.target_id,
+                target_name=row.target_name,
+            )
+            for row, username in rows
+        ]
 
 
 def configuration_view(engine: Database, base: Settings) -> dict[str, object]:
@@ -314,7 +356,12 @@ def review_feedback(
         )
         if row is None:
             raise NotFoundError("反馈不存在或已过期")
-        row.status = body.status
+        if row.status != body.status:
+            status = {"pending": "待处理", "reviewed": "已核对", "resolved": "已解决"}
+            record_admin_action(
+                session, admin.id, "标为" + status[body.status], "反馈", row.id
+            )
+            row.status = body.status
         return FeedbackView.model_validate(row)
 
 

@@ -11,7 +11,11 @@ from zhiju.db.session import create_database_engine
 from zhiju.file_rag.ocr import OcrOptions
 from zhiju.knowledge_base.documents import pending_dispatches, process_upload
 from zhiju.knowledge_base.index_cleanup import cleanup_indexes
-from zhiju.knowledge_base.indexing import pending_indexes, process_index
+from zhiju.knowledge_base.indexing import (
+    pending_indexes,
+    process_index,
+    queue_approved_uploads,
+)
 from zhiju.model_gateway.configuration import get_effective_settings
 from zhiju.settings import Settings
 
@@ -43,6 +47,7 @@ def dispatch_documents() -> None:
     settings = Settings(_env_file=None)
     engine = create_database_engine(settings)
     try:
+        queue_approved_uploads(engine, get_effective_settings(engine, settings))
         for generation_id in pending_indexes(engine):
             celery_app.send_task("zhiju.process_index", args=[str(generation_id)])
         for upload_id in pending_dispatches(engine):

@@ -10,6 +10,7 @@ from sqlalchemy import Engine, func, select
 from sqlalchemy.orm import Session
 
 from zhiju.core.errors import ConflictError, NotFoundError
+from zhiju.db.audit import record_admin_action
 from zhiju.db.models import DocumentUpload
 from zhiju.file_rag.storage import save_upload, source_path
 from zhiju.file_rag.url_fetch import FetchOptions, fetch_isolated, normalize_url
@@ -119,6 +120,13 @@ def confirm_url(
         item.status = target
         item.reviewed_by = actor_id
         item.reviewed_at = datetime.now(UTC)
+        record_admin_action(
+            session,
+            actor_id,
+            "确认网页" if decision == "approve" else "取消网页",
+            "网页快照",
+            item.id,
+        )
         session.flush()
         session.refresh(item)
         return item

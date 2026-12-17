@@ -2,9 +2,44 @@ import { flushPromises, mount } from '@vue/test-utils'
 import { afterEach, expect, it, vi } from 'vitest'
 import FeedbackForm from '../src/components/FeedbackForm.vue'
 import ModelConfigPanel from '../src/components/ModelConfigPanel.vue'
+import OperationsPanel from '../src/components/OperationsPanel.vue'
 import { ApiClient } from '../src/api/client'
 
 afterEach(() => vi.unstubAllGlobals())
+it('展开审计时按需读取管理员、动作、目标和时间，刷新失权后移除原记录', async () => {
+  const entry = {
+    id: 2, actor_name: 'owner', action: '重置密码', created_at: '2026-12-17T10:00:00Z',
+    target_type: '账号', target_id: 'member-id', target_name: 'reader',
+  }
+  const audit = vi.fn()
+    .mockResolvedValueOnce(Response.json([entry, { ...entry, id: 1, target_name: null }]))
+    .mockResolvedValueOnce(Response.json({ detail: '需要管理员权限' }, { status: 403 }))
+  vi.stubGlobal('fetch', async (url: string) => {
+    if (url === '/api/operations/audit') return audit()
+    if (url === '/api/operations/summary') return Response.json({
+      uploads: [], indexes: [], answers: {}, uploads_counts: {}, indexes_counts: {},
+    })
+    return Response.json([])
+  })
+  const wrapper = mount(OperationsPanel, { props: { client: new ApiClient('admin', () => undefined) } })
+  await flushPromises()
+  expect(audit).not.toHaveBeenCalled()
+  const panel = wrapper.findAll('details').find(item => item.get('summary').text() === '管理操作审计')!
+  const opened = new Promise(resolve => panel.element.addEventListener('toggle', resolve, { once: true }))
+  await panel.get('summary').trigger('click')
+  await opened
+  await flushPromises()
+  const rows = panel.findAll('li')
+  expect(rows[0].text()).toContain('owner · 重置密码')
+  expect(rows[0].text()).toContain('账号 · reader')
+  expect(rows[0].get('time').attributes('datetime')).toBe(entry.created_at)
+  expect(rows[1].text()).toContain('账号 · member-id')
+  await panel.get('button').trigger('click')
+  await flushPromises()
+  expect(panel.get('[role="alert"]').text()).toContain('需要管理员权限')
+  expect(panel.find('li').exists()).toBe(false)
+  wrapper.unmount()
+})
 it('反馈关联服务端trace并明确人工处理，切换后清除意见', async () => {
   const fetch = vi.fn().mockResolvedValue(new Response('{}'))
   vi.stubGlobal('fetch', fetch)

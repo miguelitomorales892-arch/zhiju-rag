@@ -112,6 +112,66 @@ def search(c: UploadContext) -> list[dict[str, object]]:
     return result
 
 
+def test_approved_upload_automatically_publishes_and_updates_once(
+    index_context: tuple[UploadContext, QdrantClient],
+) -> None:
+    """模拟两次周期调度，不调用手动建索引接口，更新前旧版仍可检索。"""
+    c, _ = index_context
+    document_id = None
+    for version in ("1.0", "2.0"):
+        uid = c.upload(f"hello version {version}".encode())
+        choice = {
+            "decision": "approve",
+            "document_id": document_id,
+            "product_version": version,
+        }
+        for _ in range(2):
+            approved = c.client.post(
+                f"/uploads/{uid}/review", headers=c.admin, json=choice
+            )
+            assert approved.status_code == 200
+        c.process(uid)
+        assert c.client.get(f"/uploads/{uid}", headers=c.member).json()[
+            "auto_index_pending"
+        ]
+        for _ in range(2):
+            indexing.queue_approved_uploads(c.engine, c.settings)
+        tasks = c.client.get(
+            f"/knowledge-bases/{c.kb}/index-generations", headers=c.admin
+        ).json()
+        (task,) = (item for item in tasks if item["upload_id"] == str(uid))
+        assert task["status"] == "queued" and task["product_version"] == version
+        if document_id is not None:
+            assert task["document_id"] == document_id
+            assert search(c)[0]["generation_id"] != task["id"]
+        document_id = task["document_id"]
+        indexing.process_index(c.engine, c.settings, UUID(task["id"]))
+        assert search(c)[0]["generation_id"] == task["id"]
+        state = c.client.get(f"/uploads/{uid}", headers=c.member).json()
+        assert state["index_status"] == "published" and not state["auto_index_pending"]
+
+
+def test_auto_index_failure_leaves_manual_recovery(
+    index_context: tuple[UploadContext, QdrantClient],
+) -> None:
+    c, _ = index_context
+    uid = c.upload(approve=True)
+    c.process(uid)
+    invalid = c.settings.model_copy(update={"embedding_dimensions": None})
+    indexing.queue_approved_uploads(c.engine, invalid)
+    state = c.client.get(f"/uploads/{uid}", headers=c.admin).json()
+    assert (
+        state["status"] == "parsed"
+        and state["error_code"] == "auto_index_ConflictError"
+    )
+    assert not state["auto_index_pending"]
+    indexing.queue_approved_uploads(c.engine, c.settings)
+    assert not indexing.pending_indexes(c.engine)
+    manual = c.client.post(f"/uploads/{uid}/index", headers=c.admin, json={})
+    assert manual.status_code == 202
+    assert c.client.get(f"/uploads/{uid}", headers=c.admin).json()["error_code"] is None
+
+
 def test_publish_update_failure_and_delete(
     index_context: tuple[UploadContext, QdrantClient],
 ) -> None:

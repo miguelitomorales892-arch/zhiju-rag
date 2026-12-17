@@ -96,7 +96,7 @@ python -m pytest ../tests/test_migrations_postgres.py ../tests/test_access_postg
 | `POST /knowledge-bases/{id}/uploads` | 登录后以 multipart `files` 字段上传，一个文件一条结果；批次部分失败不会撤销成功文件 |
 | `GET /knowledge-bases/{id}/uploads` | 分页状态列表，普通账号只看自己的申请，管理员查看该库全部申请 |
 | `GET /uploads/{id}` | 查看状态、尝试次数和安全的错误码 |
-| `POST /uploads/{id}/review` | 管理员提交 `{"decision":"approve"}` 或 `{"decision":"reject"}` |
+| `POST /uploads/{id}/review` | 管理员提交 `{"decision":"approve"}` 批准并自动入库，可传同库 `document_id` 更新文档和 `product_version` 指定版本。拒绝用 `{"decision":"reject"}` |
 | `POST /uploads/{id}/cancel` | 申请人或管理员取消 pending/queued/processing/failed 任务 |
 | `POST /uploads/{id}/retry` | 申请人或管理员重新排队已批准且失败的任务 |
 | `GET /uploads/{id}/preview` | 解析完成后返回纯文本；仅申请人和管理员可见，HTML 不执行 |
@@ -200,13 +200,16 @@ Docker Desktop 的容器出站代理与应用代理是两层设置。如果宿�
 | `POST /index-generations/{generation_id}/retry` | 管理员，失败任务重新排队，保持代次及片段 ID |
 | `POST /index-generations/{generation_id}/cancel` | 管理员，取消 queued/building/failed 候选并撤销租约；已取消时幂等返回 |
 | `POST /index-generations/{generation_id}/rollback` | 管理员，JSON `{ "expected_current_generation_id": "当前代次UUID" }`，校验完整性后回退到指定旧代次 |
-| `GET /knowledge-bases/{knowledge_base_id}/documents` | 启用账号，列出开放库的有效逻辑文档 |
+| `GET /knowledge-bases/{knowledge_base_id}/documents` | 列出开放库的有效逻辑文档，未发布文档仅管理员和原件提交人可见 |
+| `GET /knowledge-bases/{knowledge_base_id}/stats` | 返回可见文档总数 `document_count`、可检索数 `searchable_count`、处理中及失败任务数 `processing_count` 和 `failed_count`。按全库统计，普通成员仅统计自己提交的任务 |
 | `POST /retrieval/search` | 启用账号，JSON `{ "query": "问题", "knowledge_base_ids": ["库 UUID"], "top_k": 5 }`；至少选择一个库 |
 | `POST /retrieval/debug` | 管理员，沿用搜索请求，另返回两路排名、分数、阶段耗时和请求 ID |
 | `GET /documents/{document_id}/source?generation_id={generation_id}` | 启用账号，读取明确的当前或保留历史代次；响应头 X-Source-State 为 current/historical；删除、归档、未发布或跨文档代次返回404 |
 | `DELETE /documents/{document_id}` | 管理员，202立即隐藏；后台处理物理清理，代次状态展示结果 |
 
-`parsed` 上传不会自动发送到嵌入服务。管理员显式索引后，数据库任务从 `queued`、`building` 转为 `published` 或 `failed`。同一文档同时最多一个候选；新代次失败时旧发布指针仍有效，成功后旧代次标为 `retired`。任务租约可恢复，自动尝试最多三次；状态错误码不包含私有正文或供应商响应。
+迁移 `0014` 增加自动入库请求与管理操作审计。新批准的上传在解析完成且通过必要的 OCR 复核后，由调度器自动提交索引，解析片段会发送给向量化服务，可能计费。上传列表和详情用 `auto_index_pending` 表示已解析且正在等候调度，用 `index_status` 展示最近一次索引的状态。升级前已解析的文件、另行发起的 PDF 重新解析和网页快照仍由管理员手动建索引。
+
+如果权限、配置或目标文档有变导致自动任务无法建立，已解析文本保留，管理员可修正后手动建立索引。已建立的任务从 `queued`、`building` 转为 `published` 或 `failed`。同一文档同时最多一个候选。新代次失败时旧发布指针仍有效，成功后旧代次标为 `retired`。任务租约可恢复，自动尝试最多三次。
 
 当前索引切分长度按字符数计算（默认1000、重叠100），不冒充精确 token 数。代次记录真实原文偏移、行号、标题路径、切分版本、模型空间签名及产品/词法版本。结果的 `score_kind` 区分 cosine、bm25、rrf、rerank，不能跨模式比较数值，也不是答案可信概率；正文来自 PostgreSQL，Qdrant 只提供点 ID 和分数。模型地址、名称、维度、预处理变化时拒绝搜索混合空间，应重建并完成发布。独立检索不调用回答模型，可按下节配置调用重排服务与扩展相邻原文。
 
@@ -273,7 +276,7 @@ RETRIEVAL_MODE=hybrid
 RERANK_ENABLED=true
 ```
 
-启动 tasks/search 配套服务后，从 frontend 执行 `pnpm dev`，登录已启用账号。管理员可创建库、审批上传并显式建立索引。普通成员可提交上传和查询已发布文档。上传仅 parsed 时还不可检索。页面刷新后恢复有效会话，任务状态从服务器重新读取。默认多轮对话保存问答和来源，临时单轮模式只展示本轮回答。问答并发数由 `CHAT_MAX_CONCURRENT` 控制，按 API 进程计算，默认 5 个，每账号最多 1 个。多进程部署若要求全局上限，需要共享并发控制。
+启动 tasks/search 配套服务后，从 frontend 执行 `pnpm dev`，登录已启用账号。管理员可创建库、批准上传并自动入库。普通成员可提交上传和查询已发布文档。上传仅 parsed 时还不可检索。页面刷新后恢复有效会话，任务状态从服务器重新读取。默认多轮对话保存问答和来源，临时单轮模式只展示本轮回答。问答并发数由 `CHAT_MAX_CONCURRENT` 控制，按 API 进程计算，默认 5 个，每账号最多 1 个。多进程部署若要求全局上限，需要共享并发控制。
 
 同一账号已有问答在执行或收尾、进程名额已满时，服务分别提示账号忙或服务繁忙，直接返回 HTTP 429。此时尚未打开事件流，拒绝记录可在 HTTP 日志中按请求 ID 查找。客户端不会自动重发。
 
@@ -337,7 +340,7 @@ RERANK_ENABLED=true
 
 ### 原生 PDF / DOCX / HTML
 
-支持 UTF-8 TXT、Markdown、HTML，以及原生文本 PDF、DOCX。管理员批准解析后，可点击“预览提取文本”并下载原件核对，再显式建立索引；解析成功不等于自动发布。文件类型筛选支持 txt/markdown/pdf/docx/html。
+支持 UTF-8 TXT、Markdown、HTML，以及原生文本 PDF、DOCX。管理员批准前可下载原件核对，解析后可点击“预览提取文本”。新上传文件会自动建索引，含 OCR 的文件等待管理员复核。文件类型筛选支持 txt/markdown/pdf/docx/html。
 
 - PDF 保留物理页码。原生文本页上由水平和垂直实线构成的闭合网格，按单元格组织原文。行列合并用 ↑ 和 ← 表示。相邻页底、页顶的表格按边界与分隔线对应关系判断是否续表，各页分别引用。扫描页、无框表格、旋转页面及未能确认网格的版式仍需核对原件。默认关闭 OCR，无文本页和加密文件会报告错误。
 - DOCX：标题路径、正文段落号、表格号、普通行列与常用列表编号；不承诺 Word 页码。嵌套表格及不支持的自定义列表编号明确失败。表格合并格重复文本用于保留列位置，不能据此推断原始合并关系；正文外文本框、批注、页眉页脚和嵌入对象不属于本批提取范围。
@@ -457,6 +460,7 @@ GET /documents/{document_id}/source/tables?generation_id={generation_id}&start_o
 用户可在本次回答或自己的历史轮次提交五类反馈及最多1000字意见，明确分享给管理员；管理员仅看到意见和运行元数据，不因此获得私人会话正文。重复提交更新本条反馈并重置待处理状态，管理员可标记已核对/已解决。反馈不自动入库。运行记录及反馈默认只提供最近30天，清理入口删除到期记录及级联反馈；会话删除会清理关联记录。普通应用日志只输出ID/路由模板/状态/耗时，不输出参数或正文；部署者仍须设置日志轮转、限制日志及备份访问并按部署保留策略清理，生产策略见部署文档。
 
 接口摘要（分页offset≥0、limit≤100）：
+- `GET /operations/audit` 仅管理员可用，按倒序返回最近 50 条管理变更，包含时间、操作者、动作和目标。记录随业务事务提交，不记录密码、密钥、文档正文或模型配置值。审计表与问答执行记录分开保留。
 - `GET/POST /operations/models`：管理员查看/保存配置；`POST /operations/models/{id}/restore`恢复。
 - `POST /operations/models/test`：管理员显式测试一个组件，固定公开输入。
 - `GET /operations/traces`、`GET /operations/traces/{id}`：本人或管理员读取无正文摘要；可按turn_id过滤。

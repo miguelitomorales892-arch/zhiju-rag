@@ -10,7 +10,7 @@
 docker compose --env-file deploy/images.env --env-file .env --profile app up -d --wait
 ```
 
-浏览器打开 [知据](http://127.0.0.1:8080/)。默认只在本机提供服务。Nginx 托管页面并转发同源 `/api/` 请求，无需另开前后端开发服务器。管理员在「文档管理」建库、审批文件，解析完成后选择建立索引。索引发布后即可检索、提问和查看引用。
+浏览器打开 [知据](http://127.0.0.1:8080/)。默认只在本机提供服务。Nginx 托管页面并转发同源 `/api/` 请求，无需另开前后端开发服务器。管理员在「文档管理 → 上传与审批」选择新建或更新文档，点「批准并入库」。系统自动解析、建立索引并发布，完成后即可检索、提问和查看引用。入库会向向量化服务发送文档片段，可能计费。
 
 ## 当前交付范围
 
@@ -136,4 +136,4 @@ Windows 本地开发前端与 API；后台任务、PostgreSQL、Redis、Qdrant �
 
 项目独立建设，参考 [Langchain-Chatchat](https://github.com/chatchat-space/Langchain-Chatchat) 的模块职责与实现思路。目前尚未复制其业务代码；实际复用时保留适用的许可、版权与来源说明。
 
-原生文本格式现支持 PDF、DOCX 和 HTML：上传审批后先预览提取文本、下载原件核对，再建立索引。页码/段落/锚点随引用保留；扫描件 OCR、复杂表格和正文外对象的限制见 [后端使用说明](backend/README.md#原生-pdf--docx--html)。
+原生文本格式支持 PDF、DOCX 和 HTML，页码、段落、锚点随引用保留。含 OCR 的新上传会暂停等待管理员核对，质量复核通过后才继续入库。复杂表格和正文外对象的限制见[后端使用说明](backend/README.md#原生-pdf--docx--html)。

@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 
 from zhiju.auth.service import require_admin
 from zhiju.core.errors import ForbiddenError, NotFoundError
+from zhiju.db.audit import record_admin_action
 from zhiju.db.models import (
     AnswerFeedback,
     DocumentUpload,
@@ -68,6 +69,10 @@ def cleanup_history(engine: Engine, actor_id: UUID) -> int:
             .where(ExecutionTrace.created_at < cutoff())
             .returning(ExecutionTrace.id)
         ).all()
+        if rows:
+            record_admin_action(
+                session, actor_id, "清理过期执行记录", "删除条数", len(rows)
+            )
         return len(rows)
 
 

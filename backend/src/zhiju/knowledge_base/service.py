@@ -4,12 +4,13 @@ from collections.abc import Mapping
 from pathlib import Path
 from uuid import UUID
 
-from sqlalchemy import Engine, select, update
+from sqlalchemy import Engine, select, text, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from zhiju.auth.service import require_admin
 from zhiju.core.errors import ConflictError, InvalidDocumentError, NotFoundError
+from zhiju.db.audit import record_admin_action
 from zhiju.db.models import Document, DocumentUpload, KnowledgeBase, User
 from zhiju.file_rag.storage import source_path
 from zhiju.knowledge_base.index_cleanup import hide_documents
@@ -49,6 +50,51 @@ def get_knowledge_base(
         return item
 
 
+def get_knowledge_base_stats(
+    engine: Engine, actor: User, knowledge_base_id: UUID
+) -> dict[str, int]:
+    """同一快照统计文档和任务，避免解析转索引期间漏计或重复计数。"""
+    # 文档按发布指针计数，更新失败不影响旧版可用性；任务按原件提交人隔离。
+    query = text("""
+        WITH uploads AS (
+            SELECT id, status, index_request IS NOT NULL AS awaiting_index, error_code
+            FROM document_uploads
+            WHERE knowledge_base_id = :kb AND status <> 'deleted'
+              AND (:admin OR uploaded_by = :actor)
+        ), generations AS (
+            SELECT g.document_id, g.status
+            FROM index_generations g JOIN uploads u ON u.id = g.upload_id
+        ), tasks AS (
+            SELECT CASE
+                WHEN status = 'parsed' AND awaiting_index THEN 'queued'
+                WHEN status = 'parsed' AND error_code IS NOT NULL THEN 'failed'
+                ELSE status END AS status
+            FROM uploads
+            UNION ALL SELECT status FROM generations
+        ), docs AS (
+            SELECT count(*) AS total, count(current_generation_id) AS published
+            FROM documents
+            WHERE knowledge_base_id = :kb AND status = 'active'
+              AND (:admin OR current_generation_id IS NOT NULL
+                   OR id IN (SELECT document_id FROM generations))
+        )
+        SELECT docs.total AS document_count,
+               CASE WHEN kb.status = 'active' THEN docs.published ELSE 0 END AS searchable_count,
+               (SELECT count(*) FROM tasks
+                WHERE status IN ('queued','processing','building','deleting')) AS processing_count,
+               (SELECT count(*) FROM tasks
+                WHERE status IN ('failed','delete_failed')) AS failed_count
+        FROM knowledge_bases kb CROSS JOIN docs
+        WHERE kb.id = :kb AND kb.status <> 'deleted' AND (:admin OR kb.status = 'active')
+    """)
+    params = {"kb": knowledge_base_id, "admin": actor.is_admin, "actor": actor.id}
+    with Session(engine) as session:
+        row = session.execute(query, params).mappings().one_or_none()
+        if row is None:
+            raise NotFoundError("知识库不存在或不可访问")
+        return dict(row)
+
+
 def create_knowledge_base(
     engine: Engine,
     actor_id: UUID,
@@ -70,6 +116,9 @@ def create_knowledge_base(
             )
             session.add(item)
             session.flush()
+            record_admin_action(
+                session, actor_id, "创建知识库", "知识库", item.id, item.name
+            )
         return item
     except IntegrityError as error:
         if getattr(error.orig, "sqlstate", None) == "23505":
@@ -96,6 +145,7 @@ def update_knowledge_base(
                 raise NotFoundError("知识库不存在")
             if item.status not in ("active", "archived"):
                 raise ConflictError("知识库正在清理，不能编辑或恢复")
+            previous_status = item.status
             for field, value in changes.items():
                 if field not in {
                     "name",
@@ -108,6 +158,13 @@ def update_knowledge_base(
                 if field == "status" and value not in ("active", "archived"):
                     raise ValueError("不支持的知识库状态")
                 setattr(item, field, value)
+            if session.is_modified(item):
+                action = "编辑知识库"
+                if item.status != previous_status:
+                    action = "归档知识库" if item.status == "archived" else "恢复知识库"
+                record_admin_action(
+                    session, actor_id, action, "知识库", item.id, item.name
+                )
             session.flush()
             # onupdate 时间由数据库求值；在会话关闭前取回，避免响应序列化懒加载。
             session.refresh(item)
@@ -133,6 +190,10 @@ def delete_knowledge_base(
             raise NotFoundError("知识库不存在")
         if item.status == "deleted":
             return
+        if item.status != "deleting":
+            record_admin_action(
+                session, actor_id, "发起删除", "知识库", item.id, item.name
+            )
         # 允许重入 deleting：进程若在清理中退出，下一次请求可继续完成。
         item.status = "deleting"
         indexed = list(

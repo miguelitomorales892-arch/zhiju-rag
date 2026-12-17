@@ -9,6 +9,7 @@ from sqlalchemy.orm import Session
 
 from zhiju.auth.service import require_admin
 from zhiju.core.errors import InvalidDocumentError, NotFoundError
+from zhiju.db.audit import record_admin_action
 from zhiju.db.models import (
     Document,
     DocumentChunk,
@@ -52,6 +53,8 @@ def delete_document(engine: Engine, actor_id: UUID, document_id: UUID) -> None:
             raise NotFoundError("文档不存在")
         session.get(KnowledgeBase, document.knowledge_base_id, with_for_update=True)
         session.refresh(document, with_for_update=True)
+        if document.status == "active":
+            record_admin_action(session, actor_id, "发起删除", "文档", document.id)
         hide_documents(session, [document])
 
 

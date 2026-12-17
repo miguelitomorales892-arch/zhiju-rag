@@ -40,7 +40,7 @@ async function load(original: boolean): Promise<void> {
     </ul>
     <p v-if="error" role="alert">{{ error }}</p>
     <template v-if="text">
-      <p class="notice">请先核对标题、代码和表格，再建立索引。PDF 页码、DOCX 段落和 HTML 锚点保留在定位标题中。复杂 PDF 的列序、跨页表格及 DOCX 合并单元格需对照原件，扫描页的 OCR 可能丢失布局、缩进或字符，需逐项核对。</p>
+      <p class="notice">请对照原件核对标题、代码和表格。PDF 页码、DOCX 段落和 HTML 锚点保留在定位标题中。复杂 PDF 的列序、跨页表格及 DOCX 合并单元格可能有偏差，扫描页的 OCR 可能丢失布局、缩进或字符。</p>
       <button type="button" @click="clear">关闭预览</button>
       <pre style="max-height: 24rem; overflow: auto; white-space: pre-wrap">{{ text }}</pre>
     </template>

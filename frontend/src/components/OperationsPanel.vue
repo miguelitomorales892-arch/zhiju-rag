@@ -23,6 +23,15 @@ interface Task {
   error_code: string | null
   created_at: string
 }
+interface AuditEntry {
+  id: number
+  created_at: string
+  actor_name: string
+  action: string
+  target_type: string
+  target_id: string
+  target_name: string | null
+}
 interface Summary {
   uploads: Task[]
   indexes: Task[]
@@ -43,6 +52,9 @@ const busy = ref(false),
   selected = ref<Trace | null>(null)
 const controller = new AbortController(),
   signal = controller.signal
+const audit = ref<AuditEntry[]>([])
+const auditBusy = ref(false)
+const auditError = ref('')
 const categories: Record<string, string> = {
   missing: '没找到资料',
   answer: '答案错误',
@@ -90,6 +102,20 @@ async function check(): Promise<void> {
   )
   if (!signal.aborted) ready.value = result
 }
+async function loadAudit(): Promise<void> {
+  if (auditBusy.value) return
+  auditBusy.value = true
+  auditError.value = ''
+  audit.value = []
+  try {
+    const entries = await props.client.json<AuditEntry[]>('/operations/audit', { signal })
+    if (!signal.aborted) audit.value = entries
+  } catch (cause) {
+    if (!signal.aborted) auditError.value = errorMessage(cause)
+  } finally {
+    auditBusy.value = false
+  }
+}
 async function review(id: string, status: string): Promise<void> {
   await props.client.json(`/operations/feedback/${id}`, {
     method: 'PATCH',
@@ -130,8 +156,31 @@ onBeforeUnmount(() => controller.abort())
       <button :disabled="busy" @click="action(load)">刷新记录</button>
     </div>
     <p class="fine-print">
-      运行元数据和反馈可查看30天；过期后不可读取，可清理存储。费用未知，不代表免费。管理员只能看到运行统计及用户主动提交的意见。
+      运行元数据和反馈可查看 30 天，过期后可清理。费用未知时请以服务商账单为准。
     </p>
+    <details @toggle="($event.target as HTMLDetailsElement).open && loadAudit()">
+      <summary>管理操作审计</summary>
+      <div class="panel-heading">
+        <span class="fine-print">最近 50 条成功的管理操作，按本地时间显示。</span>
+        <button :disabled="auditBusy" @click="loadAudit">刷新审计记录</button>
+      </div>
+      <p v-if="auditBusy" role="status">正在读取审计记录…</p>
+      <p v-else-if="auditError" role="alert" class="error">{{ auditError }}</p>
+      <p v-else-if="!audit.length" class="muted">暂无管理操作记录。</p>
+      <ul v-else class="operation-list audit-list" aria-label="管理操作记录" tabindex="0">
+        <li v-for="entry in audit" :key="entry.id">
+          <span>
+            <strong>{{ entry.actor_name }}</strong> · {{ entry.action }}<br />
+            <span class="fine-print" :title="entry.target_id">
+              {{ entry.target_type }} · {{ entry.target_name || entry.target_id }}
+            </span>
+          </span>
+          <time class="fine-print" :datetime="entry.created_at">
+            {{ new Date(entry.created_at).toLocaleString() }}
+          </time>
+        </li>
+      </ul>
+    </details>
     <div class="actions wrap">
       <button :disabled="busy" @click="action(check)">检查依赖状态</button
       ><button :disabled="busy" @click="action(cleanup)">
@@ -261,3 +310,8 @@ onBeforeUnmount(() => controller.abort())
     <p v-if="error" role="alert" class="error">{{ error }}</p>
   </section>
 </template>
+
+<style scoped>
+details > .panel-heading { margin-top: 12px; }
+.audit-list { max-height: 24rem; overflow: auto; overflow-wrap: anywhere; margin-bottom: 0; }
+</style>

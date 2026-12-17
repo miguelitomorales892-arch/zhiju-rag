@@ -47,6 +47,15 @@ class KnowledgeBaseUpdate(BaseModel):
         return self
 
 
+class KnowledgeBaseStats(BaseModel):
+    """当前账号在该库可见的逻辑文档和后台任务总数。"""
+
+    document_count: int
+    searchable_count: int
+    processing_count: int
+    failed_count: int
+
+
 class KnowledgeBaseView(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     id: UUID

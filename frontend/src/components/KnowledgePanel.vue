@@ -7,6 +7,7 @@ import UrlImportPanel from './UrlImportPanel.vue'
 import {
   stateLabel,
   type KnowledgeBase,
+  type KnowledgeBaseStats,
   type Upload,
   type Generation,
   type DocumentRecord,
@@ -20,6 +21,7 @@ const emit = defineEmits<{
   preview: [target: SourceTarget]
 }>()
 const libraries = ref<KnowledgeBase[]>([])
+const stats = ref<KnowledgeBaseStats | null>(null)
 const selected = ref('')
 const section = ref<'documents' | 'uploads' | 'tasks'>('documents')
 const uploadsLabel = computed(() => props.admin ? '上传与审批' : '上传记录')
@@ -72,7 +74,7 @@ async function refresh(): Promise<void> {
   const { signal } = controller
   const id = selected.value
   try {
-    const [files, docs, tasks] = await Promise.all([
+    const [files, docs, tasks, totals] = await Promise.all([
       props.client.json<Upload[]>(
         `/knowledge-bases/${id}/uploads?offset=${offset.value}&limit=50`,
         { signal },
@@ -81,11 +83,16 @@ async function refresh(): Promise<void> {
       props.admin
         ? props.client.json<Generation[]>(`/knowledge-bases/${id}/index-generations`, { signal })
         : Promise.resolve([]),
+      // 汇总不可用时保留文档和审批入口，侧栏提示单独刷新。
+      props.managing
+        ? props.client.json<KnowledgeBaseStats>(`/knowledge-bases/${id}/stats`, { signal }).catch(() => null)
+        : null,
     ])
     if (signal.aborted) return
     uploads.value = files
     documents.value = docs
     generations.value = tasks
+    stats.value = totals
   } catch (cause) {
     if (!signal.aborted) error.value = errorMessage(cause)
     // Promise.all 中任一请求失败时，同时结束同批其余请求。
@@ -101,6 +108,7 @@ function select(): void {
   uploads.value = []
   documents.value = []
   generations.value = []
+  stats.value = null
   offset.value = 0
   section.value = 'documents'
   tool.value = null
@@ -199,11 +207,29 @@ function showUrlPreview(): void {
   offset.value = 0
   void refresh()
 }
-async function review(item: Upload, decision: string): Promise<void> {
+function uploadState(item: Upload): string {
+  const state = latest.value[item.id]?.status ?? item.index_status
+  if (state === 'failed' && !props.admin) return '索引失败，请联系管理员'
+  if (state) return stateLabel(state)
+  if (item.auto_index_pending) return '已解析，等待自动入库'
+  if (item.error_code?.startsWith('auto_index_')) return '自动入库未启动'
+  return stateLabel(item.status)
+}
+function canIndex(item: Upload): boolean {
+  if (item.status !== 'parsed' || item.auto_index_pending) return false
+  const previous = latest.value[item.id]
+  if (!previous) return !item.index_status || item.index_status === 'cancelled'
+  return previous.status === 'cancelled' ||
+    (['published', 'failed'].includes(previous.status) && previous.requires_lexical_rebuild)
+}
+async function review(item: Upload, decision: 'approve' | 'reject'): Promise<void> {
+  const options = decision === 'approve'
+    ? { document_id: targets.value[item.id] || null, product_version: versions.value[item.id]?.trim() || null }
+    : {}
   await action(() =>
     props.client.json(`/uploads/${item.id}/review`, {
       method: 'POST',
-      body: JSON.stringify({ decision }),
+      body: JSON.stringify({ decision, ...options }),
     }),
   )
 }
@@ -296,6 +322,9 @@ function onVisibilityChange(): void {
   hidden.value = document.hidden
 }
 document.addEventListener('visibilitychange', onVisibilityChange)
+watch(() => props.managing, managing => {
+  if (managing) void refresh()
+})
 watch(paused, (inactive, _, onCleanup) => {
   if (inactive) return
   void loadLibraries()
@@ -307,7 +336,10 @@ watch(paused, (inactive, _, onCleanup) => {
 watchEffect(onCleanup => {
   if (paused.value || !selected.value || directory.value || busy.value || loading.value) return
   // 上一轮结束后再计时。等待人工审批的上传不需要快速轮询。
-  const active = uploads.value.some(item => ['queued', 'processing'].includes(item.status))
+  const active = (props.managing && (stats.value?.processing_count ?? 0) > 0)
+    || uploads.value.some(item => ['queued', 'processing'].includes(item.status)
+      || (item.status === 'parsed' && item.auto_index_pending)
+      || item.index_status === 'queued' || item.index_status === 'building')
     || generations.value.some(item => ['queued', 'building', 'deleting'].includes(item.status))
   const timer = setTimeout(() => void refresh(), active ? 3000 : 30000)
   onCleanup(() => clearTimeout(timer))
@@ -356,10 +388,13 @@ onBeforeUnmount(() => {
       </ul>
       <p v-else class="muted">{{ loading || directory ? '正在加载…' : selected ? '暂无已发布文档' : '请先选择知识库' }}</p>
     </div>
-    <dl v-else-if="selected" class="library-totals">
-      <dt>已发布文档</dt><dd>{{ published.length }}</dd>
-      <dt>尚未就绪</dt><dd>{{ documents.length - published.length }}</dd>
+    <dl v-else-if="selected && stats" class="library-totals" aria-label="知识库统计">
+      <dt>文档总数</dt><dd>{{ stats.document_count }}</dd>
+      <dt>可检索文档</dt><dd>{{ stats.searchable_count }}</dd>
+      <dt>{{ admin ? '处理中任务' : '我的处理中任务' }}</dt><dd>{{ stats.processing_count }}</dd>
+      <dt>{{ admin ? '失败任务' : '我的失败任务' }}</dt><dd>{{ stats.failed_count }}</dd>
     </dl>
+    <p v-else-if="selected" class="muted">{{ loading ? '正在统计…' : '统计暂不可用，请刷新。' }}</p>
   </aside>
 
   <section v-if="managing" class="document-workspace" aria-label="文档管理">
@@ -380,7 +415,7 @@ onBeforeUnmount(() => {
         </label>
       </div>
     </div>
-    <p v-if="selected" class="fine-print">支持 TXT、Markdown、PDF、DOCX 和 HTML。每批最多 20 份，每份不超过 20 MiB。审批、解析和索引完成后即可提问。</p>
+    <p v-if="selected" class="fine-print">支持 TXT、Markdown、PDF、DOCX 和 HTML。每批最多 20 份，每份不超过 20 MiB。批准后自动入库，OCR 结果需复核。文档发布后即可提问。</p>
     <p v-else class="muted">{{ admin ? '请选择或新建知识库。' : '请选择知识库。没有可用的知识库时，请联系管理员。' }}</p>
     <form v-if="admin && (!selected || tool === 'create')" class="create-library" @submit.prevent="createLibrary">
       <input v-model="name" aria-label="新知识库名称" placeholder="新知识库名称" maxlength="100" required />
@@ -428,9 +463,12 @@ onBeforeUnmount(() => {
         <li v-for="item in uploads" :key="item.id" class="upload-row">
           <div class="record-heading">
             <strong>{{ item.source_title || item.original_name }}</strong>
-            <span>{{ stateLabel(latest[item.id]?.status ?? item.status) }}</span>
+            <span>{{ uploadState(item) }}</span>
           </div>
-          <small v-if="item.error_code || latest[item.id]?.error_code" class="error">{{ latest[item.id]?.error_code ?? item.error_code }}</small>
+          <small v-if="item.error_code?.startsWith('auto_index_')" class="error">
+            {{ admin ? '请检查审批权限、目标文档和索引配置，确认后可手动建立索引。' : '请联系管理员处理。' }}
+          </small>
+          <small v-else-if="item.error_code || latest[item.id]?.error_code" class="error">{{ latest[item.id]?.error_code ?? item.error_code }}</small>
           <small v-if="item.processing_version">处理版本 {{ item.processing_version }} · {{ item.parse_mode === 'force' ? '强制整页 OCR' : '自动检测' }}</small>
           <UploadPreview :client="client" :upload="item" />
           <div v-if="admin && item.status === 'url_preview'" class="actions">
@@ -446,28 +484,11 @@ onBeforeUnmount(() => {
             <button :disabled="busy" @click="qualityReview(item, 'approve')">已核对，允许索引</button>
             <button :disabled="busy" @click="qualityReview(item, 'reject')">取消此识别结果</button>
           </div>
-          <div v-if="admin && item.status === 'pending'" class="actions">
-            <button :disabled="busy" @click="review(item, 'approve')">
-              批准解析</button
-            ><button :disabled="busy" @click="review(item, 'reject')">
-              拒绝
-            </button>
-          </div>
-          <div
-            v-if="
-              admin &&
-              item.status === 'parsed' &&
-              (!latest[item.id] ||
-                latest[item.id]?.status === 'cancelled' ||
-                (['published', 'failed'].includes(latest[item.id]?.status ?? '') &&
-                  latest[item.id]?.requires_lexical_rebuild))
-            "
-            class="actions wrap"
-          >
+          <div v-if="admin && (item.status === 'pending' || canIndex(item))" class="actions wrap">
             <input
               v-model="versions[item.id]"
               :aria-label="`${item.original_name}产品版本`"
-              placeholder="产品版本（留空为未知）"
+              placeholder="产品版本（选填）"
               maxlength="100"
             />
             <select
@@ -477,10 +498,15 @@ onBeforeUnmount(() => {
               <option :value="undefined">新建文档</option>
               <option v-for="doc in documents" :key="doc.id" :value="doc.id">
                 更新：{{ doc.name }}
-              </option></select
-            ><button :disabled="busy" @click="index(item)">
+              </option>
+            </select>
+            <template v-if="item.status === 'pending'">
+              <button class="primary" :disabled="busy" @click="review(item, 'approve')">批准并入库</button>
+              <button :disabled="busy" @click="review(item, 'reject')">拒绝</button>
+            </template>
+            <button v-else :disabled="busy" @click="index(item)">
               {{ latest[item.id]?.status === 'cancelled' ? '重新建立索引' : latest[item.id] ? '重建关键词索引' : '建立索引' }}</button
-            ><small>原文将发送到已配置的向量化服务。</small>
+            ><small>入库会将文档内容发送至向量化服务，可能计费。</small>
           </div>
           <button
             v-if="

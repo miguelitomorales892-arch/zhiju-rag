@@ -20,7 +20,7 @@ from sqlalchemy import (
     true,
 )
 from sqlalchemy.dialects.postgresql import JSONB
-from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, query_expression
 
 
 class Base(DeclarativeBase):
@@ -165,6 +165,17 @@ class DocumentUpload(Base):
         Index("ix_document_uploads_uploader", "uploaded_by"),
     )
     execution: Mapped[dict[str, object] | None] = mapped_column(JSONB)
+    # 仅新审批记录保存索引意图，历史解析结果不会被追溯发布。
+    index_request: Mapped[dict[str, str | None] | None] = mapped_column(
+        JSONB(none_as_null=True)
+    )
+    index_status: Mapped[str | None] = query_expression()
+
+    @property
+    def auto_index_pending(self) -> bool:
+        """只向上传人暴露自动入库进度，不返回管理员选择的发布参数。"""
+        return self.status == "parsed" and self.index_request is not None
+
     id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
     knowledge_base_id: Mapped[UUID] = mapped_column(
         ForeignKey(
@@ -428,6 +439,23 @@ class ModelConfigRevision(Base):
     created_by: Mapped[UUID] = mapped_column(
         ForeignKey("users.id", name="fk_config_actor", ondelete="CASCADE")
     )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )
+
+
+class AdminAudit(Base):
+    """管理变更与业务事务一并提交，保留操作者及目标标识，不级联删除。"""
+
+    __tablename__ = "admin_audit"
+    __table_args__ = (PrimaryKeyConstraint("id", name="pk_admin_audit"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    actor_id: Mapped[UUID]
+    action: Mapped[str] = mapped_column(String(64))
+    target_type: Mapped[str] = mapped_column(String(32))
+    target_id: Mapped[str] = mapped_column(String(64))
+    target_name: Mapped[str | None] = mapped_column(String(100))
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )

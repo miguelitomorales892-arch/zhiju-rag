@@ -3,7 +3,15 @@ export interface KnowledgeBase {
   name: string
   status: string
 }
+export interface KnowledgeBaseStats {
+  document_count: number
+  searchable_count: number
+  processing_count: number
+  failed_count: number
+}
 export interface Upload {
+  auto_index_pending?: boolean
+  index_status?: string | null
   source_url?: string | null
   final_url?: string | null
   source_title?: string | null

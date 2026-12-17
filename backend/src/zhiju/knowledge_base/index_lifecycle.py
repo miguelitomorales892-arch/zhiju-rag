@@ -6,6 +6,7 @@ from sqlalchemy import Engine, func, select
 from sqlalchemy.orm import Session
 
 from zhiju.core.errors import ConflictError, NotFoundError
+from zhiju.db.audit import record_admin_action
 from zhiju.db.models import Document, DocumentChunk, DocumentUpload, IndexGeneration
 from zhiju.file_rag.lexical import LEXICAL_VERSION
 from zhiju.file_rag.splitting import SPLITTING_VERSION
@@ -110,4 +111,5 @@ def rollback_generation(
             previous.status = "retired"
             target.status = "published"
             document.current_generation_id = target.id
+            record_admin_action(session, actor_id, "回退索引", "索引代次", target.id)
         return target

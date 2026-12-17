@@ -5,7 +5,7 @@ from test_documents_postgres import UploadContext
 from test_documents_postgres import context as context
 
 from zhiju.file_rag.ocr import OcrPage, ParsedDocument
-from zhiju.knowledge_base import documents
+from zhiju.knowledge_base import documents, indexing
 
 
 def test_quality_review_blocks_index_and_is_admin_only(
@@ -34,6 +34,8 @@ def test_quality_review_blocks_index_and_is_admin_only(
         item.original_name = "scan.pdf"
     c.process(uid)
     assert c.state(uid) == "needs_review"
+    indexing.queue_approved_uploads(c.engine, c.settings)
+    assert not indexing.pending_indexes(c.engine)
     state = c.client.get(f"/uploads/{uid}", headers=c.admin).json()
     assert state["parse_report"]["pages"][0]["page"] == 1
     assert c.client.get(f"/uploads/{uid}/preview", headers=c.member).status_code == 200
@@ -54,6 +56,7 @@ def test_quality_review_blocks_index_and_is_admin_only(
         f"/uploads/{uid}/quality-review", headers=c.admin, json={"decision": "approve"}
     )
     assert response.status_code == 200, response.text
+    assert response.json()["auto_index_pending"]
     assert (
         response.json()["status"] == "parsed" and response.json()["quality_reviewed_by"]
     )

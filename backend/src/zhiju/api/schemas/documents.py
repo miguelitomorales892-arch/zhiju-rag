@@ -6,6 +6,8 @@ from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, field_serializer
 
+from zhiju.api.schemas.indexing import IndexRequest
+
 
 class UploadView(BaseModel):
     model_config = ConfigDict(from_attributes=True)
@@ -24,6 +26,8 @@ class UploadView(BaseModel):
     original_name: str
     byte_size: int
     status: str
+    auto_index_pending: bool = False
+    index_status: str | None = None
     error_code: str | None
     parse_report: dict[str, object] | None = None
     quality_reviewed_by: UUID | None = None
@@ -50,6 +54,12 @@ class UploadResult(BaseModel):
 
 class ReviewRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
+    decision: Literal["approve", "reject"]
+
+
+class UploadReviewRequest(IndexRequest):
+    """批准时可指定更新的文档和产品版本，默认创建新文档。"""
+
     decision: Literal["approve", "reject"]
 
 

@@ -6,11 +6,12 @@ import time
 from datetime import UTC, datetime, timedelta
 from uuid import UUID, uuid4, uuid5
 
-from sqlalchemy import Engine, delete, or_, select
+from sqlalchemy import Engine, delete, or_, select, update
 from sqlalchemy.orm import Session
 
 from zhiju.auth.service import require_admin
-from zhiju.core.errors import ConflictError, NotFoundError
+from zhiju.core.errors import ConflictError, ForbiddenError, NotFoundError
+from zhiju.db.audit import record_admin_action
 from zhiju.db.models import (
     Document,
     DocumentChunk,
@@ -58,8 +59,9 @@ def request_index(
     document_id: UUID | None = None,
     *,
     product_version: str | None = None,
+    automatic: bool = False,
 ) -> IndexGeneration:
-    """管理员显式选择已审批原件；重复请求返回相同代次，更新只允许一个候选。"""
+    """审批自动入库和管理员手动建索引共用同一套权限、去重和版本切换规则。"""
     signature = space_signature(settings)
     with Session(engine, expire_on_commit=False) as session, session.begin():
         upload = session.get(DocumentUpload, upload_id)
@@ -69,6 +71,18 @@ def request_index(
         session.refresh(upload, with_for_update=True)
         if upload.status != "parsed" or upload.reviewed_by is None:
             raise ConflictError("仅已批准且解析完成的原件可以索引")
+        if automatic:
+            request = upload.index_request
+            if request is None or actor_id != (
+                upload.quality_reviewed_by or upload.reviewed_by
+            ):
+                raise ConflictError("自动入库已处理或审批人已变更")
+            target = request["document_id"]
+            document_id = UUID(target) if target else None
+            product_version = request["product_version"]
+        # 清除待办和创建索引任务一同提交。手动操作先完成时，调度器不会再建一份。
+        upload.index_request = None
+        upload.error_code = None
         if upload.source_url is not None:
             product_version = product_version or upload.source_version
             if document_id is None:
@@ -153,6 +167,8 @@ def request_index(
         )
         session.add(item)
         session.flush()
+        if not automatic:
+            record_admin_action(session, actor_id, "建立索引", "索引代次", item.id)
         return item
 
 
@@ -208,7 +224,47 @@ def retry_generation(
             raise ConflictError("文档已有正在构建的代次")
         item.status, item.attempts, item.error_code = "queued", 0, None
         item.next_dispatch_at = datetime.now(UTC)
+        record_admin_action(session, actor_id, "重试索引", "索引代次", item.id)
         return item
+
+
+def queue_approved_uploads(engine: Engine, settings: Settings) -> None:
+    """解析或复核完成后由调度器接续，重启不会漏掉审批与索引之间的申请。"""
+    with Session(engine) as session:
+        ready = session.execute(
+            select(
+                DocumentUpload.id,
+                DocumentUpload.reviewed_by,
+                DocumentUpload.quality_reviewed_by,
+            )
+            .where(
+                DocumentUpload.status == "parsed",
+                DocumentUpload.index_request.is_not(None),
+            )
+            .order_by(DocumentUpload.created_at)
+            .limit(50)
+        ).all()
+    for upload_id, reviewer, quality_reviewer in ready:
+        try:
+            actor_id = quality_reviewer or reviewer
+            if actor_id is None:
+                raise ForbiddenError("缺少审批人")
+            request_index(engine, settings, actor_id, upload_id, automatic=True)
+        except (ConflictError, ForbiddenError, NotFoundError) as error:
+            # 配置、授权或更新目标失效时保留解析结果，让管理员修正后手动入库。
+            with engine.begin() as connection:
+                connection.execute(
+                    update(DocumentUpload)
+                    .where(
+                        DocumentUpload.id == upload_id,
+                        DocumentUpload.status == "parsed",
+                        DocumentUpload.index_request.is_not(None),
+                    )
+                    .values(
+                        index_request=None,
+                        error_code=f"auto_index_{type(error).__name__}",
+                    )
+                )
 
 
 def pending_indexes(engine: Engine) -> list[UUID]:
@@ -264,6 +320,7 @@ def cancel_generation(
         item.next_dispatch_at = max(now, item.lease_until or now) + timedelta(
             seconds=60
         )
+        record_admin_action(session, actor_id, "取消索引", "索引代次", item.id)
         return item
 
 
@@ -305,7 +362,6 @@ def process_index(engine: Engine, settings: Settings, generation_id: UUID) -> No
     from threading import Event
 
     from zhiju.chat.budget import DeepBudget
-    from zhiju.core.errors import ForbiddenError
     from zhiju.knowledge_base.retrieval_types import DeepBudgetExceeded
 
     token = uuid4()

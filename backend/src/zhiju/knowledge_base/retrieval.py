@@ -12,7 +12,7 @@ from typing import cast
 from uuid import UUID, uuid4
 
 from pydantic import TypeAdapter
-from sqlalchemy import Engine, select, tuple_
+from sqlalchemy import Engine, or_, select, tuple_
 from sqlalchemy.orm import Session, load_only
 
 from zhiju.auth.service import require_admin
@@ -44,12 +44,13 @@ from zhiju.settings import Settings
 logger = logging.getLogger("zhiju.retrieval")
 
 
-def _active_actor(session: Session, actor_id: UUID) -> None:
+def _active_actor(session: Session, actor_id: UUID) -> User:
     actor = session.scalar(
         select(User).where(User.id == actor_id).with_for_update(read=True)
     )
     if actor is None or not actor.is_active:
         raise ForbiddenError("账号不可用")
+    return actor
 
 
 def _visible_documents(
@@ -60,7 +61,7 @@ def _visible_documents(
     *,
     generation_ids: set[UUID] | None = None,
 ) -> list[Document]:
-    _active_actor(session, actor_id)
+    actor = _active_actor(session, actor_id)
     allowed_libraries = _lock_libraries(session, knowledge_base_ids)
     if not allowed_libraries:
         return []
@@ -92,6 +93,23 @@ def _visible_documents(
             query = query.where(
                 IndexGeneration.document_type.in_(options.document_types)
             )
+    elif not actor.is_admin:
+        # 列表与统计口径一致，首次发布前仅提交人和管理员可见文档名。
+        own_documents = (
+            select(IndexGeneration.document_id)
+            .join(DocumentUpload, DocumentUpload.id == IndexGeneration.upload_id)
+            .where(
+                DocumentUpload.knowledge_base_id.in_(allowed_libraries),
+                DocumentUpload.uploaded_by == actor_id,
+                DocumentUpload.status != "deleted",
+            )
+        )
+        query = query.where(
+            or_(
+                Document.current_generation_id.is_not(None),
+                Document.id.in_(own_documents),
+            )
+        )
     return list(session.scalars(query.with_for_update(read=True, of=Document)))
 
 

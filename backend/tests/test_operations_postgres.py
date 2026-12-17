@@ -13,6 +13,46 @@ from zhiju.db.models import ExecutionTrace, User
 from zhiju.model_gateway.configuration import get_effective_settings
 
 
+def test_admin_audit_records_only_committed_changes(context: UploadContext) -> None:
+    """失败及幂等请求不重复留痕，审计不包含密码或资料内容。"""
+    c = context
+    assert c.client.get("/operations/audit", headers=c.member).status_code == 403
+    initial = c.client.get("/operations/audit", headers=c.admin).json()[0]
+    assert initial["target_id"] == str(c.kb) and initial["action"] == "创建知识库"
+
+    account = {"username": "audited", "password": "private-test-secret"}
+    created = c.client.post("/users", headers=c.admin, json=account)
+    assert created.status_code == 201
+    assert c.client.post("/users", headers=c.admin, json=account).status_code == 409
+    uid = created.json()["id"]
+    endpoint = f"/users/{uid}"
+    for _ in range(2):
+        response = c.client.patch(endpoint, headers=c.admin, json={"is_active": False})
+        assert response.status_code == 200
+    reset = c.client.post(
+        endpoint + "/reset-password",
+        headers=c.admin,
+        json={"new_password": "private-test-reset"},
+    )
+    assert reset.status_code == 204
+    upload = c.upload(b"private-test-content", approve=True)
+    repeated = c.client.post(
+        f"/uploads/{upload}/review", headers=c.admin, json={"decision": "approve"}
+    )
+    assert repeated.status_code == 200
+    result = c.client.get("/operations/audit", headers=c.admin)
+    assert result.status_code == 200 and "private-test-" not in result.text
+    changes = [row for row in result.json() if row["id"] > initial["id"]]
+    assert [(row["action"], row["target_id"]) for row in changes] == [
+        ("批准上传", str(upload)),
+        ("重置密码", uid),
+        ("停用账号", uid),
+        ("创建成员", uid),
+    ]
+    assert changes[1]["target_name"] == "audited"
+    assert all(row["actor_name"] == "admin" for row in changes)
+
+
 @pytest.mark.parametrize("component", ["llm", "embedding", "rerank"])
 def test_model_probe_daily_limit_blocks_external_call(
     context: UploadContext, monkeypatch: pytest.MonkeyPatch, component: str
@@ -70,6 +110,10 @@ def test_configuration_revision_switch_and_rollback(context: UploadContext) -> N
     assert restored.status_code == 200
     assert restored.json()["options"] == body["options"]
     assert len(restored.json()["history"]) == 3
+    audit = c.client.get("/operations/audit", headers=c.admin).json()
+    assert audit[0]["action"] == f"恢复模型配置至版本 {baseline}"
+    assert audit[1]["action"] == "保存模型配置"
+    assert audit[1]["target_id"] == str(current["history"][0]["id"])
 
 
 def test_trace_feedback_authorization_retention_and_privacy(

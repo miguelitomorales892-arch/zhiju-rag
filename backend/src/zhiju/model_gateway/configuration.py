@@ -12,6 +12,7 @@ from sqlalchemy.orm import Session
 
 from zhiju.auth.service import require_admin
 from zhiju.core.errors import ConflictError, NotFoundError
+from zhiju.db.audit import record_admin_action
 from zhiju.db.models import ModelConfigRevision
 from zhiju.settings import Settings
 
@@ -132,11 +133,20 @@ def save_configuration(
                 )
             )
             session.flush()
-        session.add(
-            ModelConfigRevision(
-                options=options.model_dump(),
-                created_by=actor_id,
-                created_at=datetime.now(UTC),
-            )
+        revision = ModelConfigRevision(
+            options=options.model_dump(),
+            created_by=actor_id,
+            created_at=datetime.now(UTC),
+        )
+        session.add(revision)
+        session.flush()
+        record_admin_action(
+            session,
+            actor_id,
+            "保存模型配置"
+            if restore_id is None
+            else f"恢复模型配置至版本 {restore_id}",
+            "配置修订",
+            revision.id,
         )
         return result

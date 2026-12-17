@@ -39,6 +39,38 @@ it('侧栏只列已发布的原文，进入文档管理后仍可打开同一版�
   wrapper.unmount()
 })
 
+it('管理页显示整库统计，当前页无任务时也按实际进度刷新，汇总失败不影响文档列表', async () => {
+  vi.useFakeTimers()
+  const stats = vi.fn()
+    .mockResolvedValueOnce(Response.json({
+      document_count: 8, searchable_count: 7, processing_count: 2, failed_count: 51,
+    }))
+    .mockResolvedValueOnce(Response.json({}, { status: 503 }))
+  vi.stubGlobal('fetch', async (url: string) => {
+    if (url.includes('/knowledge-bases?')) return Response.json([{ id: 'kb', name: '技术库', status: 'active' }])
+    if (url.endsWith('/kb/stats')) return stats()
+    if (url.endsWith('/kb/documents')) return Response.json([{ id: 'd', name: '保留.md', current_generation_id: 'g' }])
+    return Response.json([])
+  })
+  const wrapper = mount(KnowledgePanel, {
+    props: { client: new ApiClient('test', () => undefined), admin: false },
+  })
+  try {
+    await flushPromises()
+    expect(stats).not.toHaveBeenCalled()
+    await wrapper.setProps({ managing: true })
+    await flushPromises()
+    const totals = wrapper.get('[aria-label="知识库统计"]')
+    expect(totals.findAll('dd').map(item => item.text())).toEqual(['8', '7', '2', '51'])
+    expect(totals.text()).toContain('我的失败任务')
+    await vi.advanceTimersByTimeAsync(3000)
+    expect(wrapper.text()).toContain('统计暂不可用')
+    expect(wrapper.get('#library-documents').text()).toContain('保留.md')
+  } finally {
+    wrapper.unmount()
+  }
+})
+
 it('管理员没有可用库时也能新建知识库', async () => {
   let created = false
   const library = { id: 'new', name: '项目手册', status: 'active' }
@@ -229,9 +261,43 @@ it('管理员刷新后恢复申请与索引状态，并按 pending 状态显示�
   })
   await flushPromises()
   await wrapper.get('[aria-controls="upload-records"]').trigger('click')
-  expect(wrapper.text()).toContain('批准解析')
+  expect(wrapper.text()).toContain('批准并入库')
   expect(wrapper.text()).toContain('已就绪，可提问')
   expect(wrapper.emitted('select')?.[0]?.[0]).toBe('kb')
+  wrapper.unmount()
+})
+
+it('批准时指定更新目标，自动入库期间不再显示手工索引按钮', async () => {
+  const writes: string[] = []
+  vi.stubGlobal('fetch', async (url: string, init: RequestInit) => {
+    if (init.method === 'POST') {
+      writes.push(url)
+      expect(JSON.parse(String(init.body))).toEqual({
+        decision: 'approve', document_id: 'doc', product_version: 'v2',
+      })
+      return Response.json({})
+    }
+    if (url.includes('/knowledge-bases?')) return Response.json([{ id: 'kb', name: '技术库', status: 'active' }])
+    if (url.endsWith('/documents')) return Response.json([{ id: 'doc', name: '手册.md', current_generation_id: 'v1' }])
+    if (url.includes('/uploads?')) return Response.json([{
+      id: 'u', original_name: '手册.md', status: writes.length ? 'parsed' : 'pending',
+      auto_index_pending: writes.length > 0,
+    }])
+    return Response.json([])
+  })
+  const wrapper = mount(KnowledgePanel, {
+    props: { client: new ApiClient('test', () => undefined), admin: true, managing: true },
+  })
+  await flushPromises()
+  await wrapper.get('[aria-controls="upload-records"]').trigger('click')
+  await wrapper.get('[aria-label="手册.md索引目标"]').setValue('doc')
+  await wrapper.get('[aria-label="手册.md产品版本"]').setValue(' v2 ')
+  await wrapper.get('.upload-row button.primary').trigger('click')
+  await flushPromises()
+  expect(writes).toHaveLength(1)
+  expect(writes[0]).toMatch(/\/uploads\/u\/review$/)
+  expect(wrapper.text()).toContain('等待自动入库')
+  expect(wrapper.text()).not.toContain('建立索引')
   wrapper.unmount()
 })
 
@@ -267,7 +333,7 @@ it('批次部分失败逐项显示，普通成员不显示审批操作', async (
   await flushPromises()
   expect(wrapper.text()).toContain('a.md：已提交')
   expect(wrapper.text()).toContain('bad.exe：文件格式不支持')
-  expect(wrapper.text()).not.toContain('批准解析')
+  expect(wrapper.text()).not.toContain('批准并入库')
   wrapper.unmount()
 })
 

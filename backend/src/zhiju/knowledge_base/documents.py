@@ -7,7 +7,7 @@ from typing import BinaryIO, Literal
 from uuid import UUID, uuid4
 
 from sqlalchemy import Engine, func, or_, select
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, with_expression
 
 from zhiju.core.errors import (
     ConflictError,
@@ -15,7 +15,14 @@ from zhiju.core.errors import (
     InvalidDocumentError,
     NotFoundError,
 )
-from zhiju.db.models import DocumentUpload, KnowledgeBase, User
+from zhiju.db.audit import record_admin_action
+from zhiju.db.models import (
+    Document,
+    DocumentUpload,
+    IndexGeneration,
+    KnowledgeBase,
+    User,
+)
 from zhiju.file_rag.ocr import OcrOptions, ParsedDocument
 from zhiju.file_rag.parsing import parse_document
 from zhiju.file_rag.storage import read_text, save_upload, source_path
@@ -87,9 +94,20 @@ def submit_upload(
             source_path(root, upload_id).unlink(missing_ok=True)
 
 
+# 上传人只能看到自己申请的进度，无需开放管理员的索引任务列表。
+_INDEX_STATUS = with_expression(
+    DocumentUpload.index_status,
+    select(IndexGeneration.status)
+    .where(IndexGeneration.upload_id == DocumentUpload.id)
+    .order_by(IndexGeneration.created_at.desc())
+    .limit(1)
+    .scalar_subquery(),
+)
+
+
 def _visible_upload(session: Session, actor: User, upload_id: UUID) -> DocumentUpload:
     """申请资料仅管理员和申请人可见，不因属于公共库而公开待审内容。"""
-    item = session.get(DocumentUpload, upload_id)
+    item = session.get(DocumentUpload, upload_id, options=[_INDEX_STATUS])
     kb = session.get(KnowledgeBase, item.knowledge_base_id) if item else None
     if (
         item is None
@@ -128,9 +146,13 @@ def list_uploads(
             or (not actor.is_admin and kb.status != "active")
         ):
             raise NotFoundError("知识库不存在或不可访问")
-        query = select(DocumentUpload).where(
-            DocumentUpload.knowledge_base_id == knowledge_base_id,
-            DocumentUpload.status != "deleted",
+        query = (
+            select(DocumentUpload)
+            .options(_INDEX_STATUS)
+            .where(
+                DocumentUpload.knowledge_base_id == knowledge_base_id,
+                DocumentUpload.status != "deleted",
+            )
         )
         if not actor.is_admin:
             query = query.where(DocumentUpload.uploaded_by == actor.id)
@@ -148,6 +170,9 @@ def review_upload(
     actor_id: UUID,
     upload_id: UUID,
     decision: Literal["approve", "reject"],
+    *,
+    document_id: UUID | None = None,
+    product_version: str | None = None,
 ) -> DocumentUpload:
     """审批绑定不可变原件，重复批准不会重复推进任务。"""
     with Session(engine, expire_on_commit=False) as session, session.begin():
@@ -167,9 +192,29 @@ def review_upload(
             return item
         if item.status != "pending":
             raise ConflictError("当前申请状态不允许审核")
+        if decision == "approve":
+            if document_id is not None:
+                target = session.get(Document, document_id)
+                if (
+                    target is None
+                    or target.knowledge_base_id != item.knowledge_base_id
+                    or target.status != "active"
+                ):
+                    raise NotFoundError("文档不存在或不可更新")
+            item.index_request = {
+                "document_id": str(document_id) if document_id else None,
+                "product_version": product_version,
+            }
         item.status = "queued" if decision == "approve" else "rejected"
         item.reviewed_by = actor_id
         item.reviewed_at = datetime.now(UTC)
+        record_admin_action(
+            session,
+            actor_id,
+            "批准上传" if decision == "approve" else "驳回上传",
+            "上传申请",
+            item.id,
+        )
         item.next_dispatch_at = datetime.now(UTC)
         session.flush()
         session.refresh(item)
@@ -199,6 +244,7 @@ def change_upload(
             ):
                 raise ConflictError("当前状态不能取消")
             item.status = "cancelled"
+            item.index_request = None
         else:
             if item.status != "failed" or item.reviewed_by is None:
                 raise ConflictError("仅已批准且失败的任务可以重试")
@@ -207,6 +253,14 @@ def change_upload(
         item.lease_until = None
         item.lease_token = None
         item.error_code = None
+        if current_actor.is_admin:
+            record_admin_action(
+                session,
+                actor.id,
+                "取消处理" if action == "cancel" else "重试解析",
+                "上传申请",
+                item.id,
+            )
         session.flush()
         session.refresh(item)
     return item
@@ -397,8 +451,17 @@ def review_quality(
         if item.status != "needs_review":
             raise ConflictError("仅待复核结果可以确认或取消")
         item.status = target
+        if decision == "reject":
+            item.index_request = None
         item.quality_reviewed_by = actor_id
         item.quality_reviewed_at = datetime.now(UTC)
+        record_admin_action(
+            session,
+            actor_id,
+            "复核通过" if decision == "approve" else "复核驳回",
+            "上传申请",
+            item.id,
+        )
         session.flush()
         session.refresh(item)
     return item
@@ -463,6 +526,7 @@ def reparse_upload(
             status="queued",
         )
         session.add(item)
+        record_admin_action(session, actor_id, "重新解析", "上传申请", new_id)
         session.flush()
         session.refresh(item)
     return item

@@ -26,13 +26,16 @@ def test_initial_upgrade_sql_preserves_unmanaged_tables() -> None:
     assert "ON DELETE RESTRICT" in sql
     assert "WHERE status != 'deleted'" in sql
     assert "ADD COLUMN source_dependencies JSONB DEFAULT '[]'::jsonb NOT NULL" in sql
+    assert "CREATE TABLE admin_audit" in sql
+    assert "ADD COLUMN index_request JSONB" in sql
 
 
 def test_migration_history_has_one_initial_revision() -> None:
     """初始历史只有一个 head，且不存在丢失的前置版本。"""
     config = Config(Path(__file__).resolve().parents[1] / "alembic.ini")
     scripts = ScriptDirectory.from_config(config)
-    assert scripts.get_heads() == ["0013"]
+    assert scripts.get_heads() == ["0014"]
+    assert scripts.get_revision("0014").down_revision == "0013"
     assert scripts.get_revision("0013").down_revision == "0012"
     assert scripts.get_revision("0001").down_revision is None
     assert scripts.get_revision("0002").down_revision == "0001"
