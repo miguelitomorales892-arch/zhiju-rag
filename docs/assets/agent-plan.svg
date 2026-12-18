@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="501" viewBox="0 0 1040 501" role="img" aria-labelledby="title desc" font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+  <title id="title">检索 Agent 怎样从错误码找到处理方法</title>
+  <desc id="desc">按自动化用例说明两轮检索。先查上传错误和重试次数，得到错误码 E604 和重试上限。模型只决策一次，服务在原范围内补查错误码，找回重启队列的依据。</desc>
+  <defs>
+    <marker id="arr80e5c6" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 10 6 1 11" fill="none" stroke="#80e5c6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <rect x="1" y="1" width="1038" height="499" rx="23" fill="#0c303b" stroke="#c7ddd9" stroke-width="2"/>
+  <text x="35" y="53" font-size="30" fill="#ffffff" font-weight="730">上传报错怎么处理？最多重试几次？</text>
+  <text x="1005" y="51" font-size="22" fill="#abe4d4" font-weight="560" text-anchor="end">E604  ·  模拟案例</text>
+  <path d="M35 79H1005" fill="none" stroke="#41636b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="35" y="107" width="132" height="36" rx="18" fill="#ddf5ec"/>
+<text x="101" y="132" font-size="22" fill="#06705e" font-weight="650" text-anchor="middle">第 1 轮</text>
+  <text x="35" y="188" font-size="25" fill="#ffffff" font-weight="670">拆开问题查</text>
+  <rect x="219" y="102" width="306" height="65" rx="11" fill="#194751" stroke="#3a6870" stroke-width="2"/>
+  <rect x="219" y="183" width="306" height="65" rx="11" fill="#194751" stroke="#3a6870" stroke-width="2"/>
+  <text x="242" y="143" font-size="25" fill="#ffffff" font-weight="640">upload error</text>
+  <text x="242" y="224" font-size="25" fill="#ffffff" font-weight="640">retry count</text>
+  <path d="M536 134H597" fill="none" stroke="#80e5c6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr80e5c6)"/>
+  <path d="M536 215H597" fill="none" stroke="#80e5c6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr80e5c6)"/>
+  <text x="619" y="143" font-size="23" fill="#bbddd9" font-weight="570">发现故障码</text>
+  <text x="758" y="143" font-size="26" fill="#8bf3cb" font-weight="720">E604</text>
+  <text x="844" y="143" font-size="22" fill="#ffda94" font-weight="620">缺处理步骤</text>
+  <text x="619" y="224" font-size="23" fill="#bbddd9" font-weight="570">找到重试上限</text>
+  <text x="790" y="224" font-size="26" fill="#8bf3cb" font-weight="720">3 次</text>
+  <path d="M189 102V414" fill="none" stroke="#42646a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="219" y="269" width="784" height="57" rx="11" fill="#ffdda6"/>
+  <text x="241" y="306" font-size="24" fill="#664212" font-weight="710">模型建议补查 E604</text>
+  <path d="M480 282v30" fill="none" stroke="#c49350" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="503" y="306" font-size="22" fill="#664212" font-weight="580">服务核对词的来源，保持原有库和筛选条件</text>
+  <rect x="35" y="350" width="132" height="36" rx="18" fill="#ddf5ec"/>
+<text x="101" y="375" font-size="22" fill="#06705e" font-weight="650" text-anchor="middle">第 2 轮</text>
+  <text x="35" y="423" font-size="25" fill="#ffffff" font-weight="670">带上故障码</text>
+  <rect x="219" y="349" width="306" height="65" rx="12" fill="#d4f4e9"/>
+  <text x="242" y="390" font-size="25" fill="#06705e" font-weight="730">upload error E604</text>
+  <path d="M536 381H597" fill="none" stroke="#80e5c6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr80e5c6)"/>
+  <text x="619" y="390" font-size="23" fill="#bbddd9" font-weight="570">找到处理步骤</text>
+  <text x="789" y="390" font-size="25" fill="#8bf3cb" font-weight="710">重启上传队列</text>
+  <path d="M35 443H1005" fill="none" stroke="#41636b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="520" y="480" font-size="23" fill="#d1eee6" font-weight="600" text-anchor="middle">本例共 2 轮检索     /     3 次只读查询     /     1 次模型补查决策</text>
+</svg>

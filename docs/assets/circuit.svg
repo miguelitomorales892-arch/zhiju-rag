@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="478" viewBox="0 0 1040 478" role="img" aria-labelledby="title desc" font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+  <title id="title">回答模型熔断与恢复</title>
+  <desc id="desc">上游限流后暂停 15 秒，连续三次服务异常或超时后暂停 30 秒，欠费后暂停 60 秒。到期后由下一次真实请求试探。</desc>
+  <defs>
+    <marker id="arr577e79" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 10 6 1 11" fill="none" stroke="#577e79" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="arr06705e" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 10 6 1 11" fill="none" stroke="#06705e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="arr975409" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 10 6 1 11" fill="none" stroke="#975409" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <rect x="1" y="1" width="1038" height="476" rx="23" fill="#f5f9f8" stroke="#c7ddd9" stroke-width="2"/>
+  <text x="31" y="49" font-size="30" fill="#133544" font-weight="720">上游出错后，什么时候再发请求？</text>
+  <text x="1007" y="48" font-size="22" fill="#48636d" font-weight="570" text-anchor="end">回答模型  ·  默认设置</text>
+  <rect x="31" y="85" width="387" height="64" rx="12" fill="#ffffff" stroke="#c9dcd9" stroke-width="2"/>
+  <text x="49" y="126" font-size="22" fill="#133544" font-weight="620">HTTP 429  ·  服务限流</text>
+  <rect x="307" y="99" width="95" height="36" rx="18" fill="#fff1d6"/>
+<text x="354.5" y="124" font-size="21" fill="#975409" font-weight="650" text-anchor="middle">15 秒</text>
+  <rect x="31" y="168" width="387" height="64" rx="12" fill="#ffffff" stroke="#c9dcd9" stroke-width="2"/>
+  <text x="49" y="209" font-size="22" fill="#133544" font-weight="620">连续 3 次异常或超时</text>
+  <rect x="307" y="182" width="95" height="36" rx="18" fill="#fff1d6"/>
+<text x="354.5" y="207" font-size="21" fill="#975409" font-weight="650" text-anchor="middle">30 秒</text>
+  <rect x="31" y="251" width="387" height="64" rx="12" fill="#ffffff" stroke="#c9dcd9" stroke-width="2"/>
+  <text x="49" y="292" font-size="22" fill="#133544" font-weight="620">HTTP 402  ·  余额不足</text>
+  <rect x="307" y="265" width="95" height="36" rx="18" fill="#fff1d6"/>
+<text x="354.5" y="290" font-size="21" fill="#975409" font-weight="650" text-anchor="middle">60 秒</text>
+  <path d="M419 117H451V283H419M419 200H451" fill="none" stroke="#839c9b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M451 200H490" fill="none" stroke="#577e79" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr577e79)"/>
+  <rect x="499" y="84" width="219" height="232" rx="18" fill="#fff1d6"/>
+  <circle cx="608" cy="139" r="30" fill="#ffffff"/>
+  <path d="M608 121V139l12 7" fill="none" stroke="#975409" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="608" cy="139" r="23" fill="none" stroke="#975409" stroke-width="2.5"/>
+  <text x="608" y="207" font-size="27" fill="#975409" font-weight="730" text-anchor="middle">暂停生成</text>
+  <text x="608" y="245" font-size="22" fill="#975409" font-weight="500" text-anchor="middle">快速返回</text>
+  <text x="608" y="278" font-size="22" fill="#975409" font-weight="650" text-anchor="middle">circuit_open</text>
+  <path d="M726 200H780" fill="none" stroke="#06705e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr06705e)"/>
+  <rect x="788" y="84" width="221" height="232" rx="18" fill="#ddf5ec"/>
+  <circle cx="898" cy="139" r="30" fill="#ffffff"/>
+  <path d="M883 139h7l6-13 6 25 6-12h7" fill="none" stroke="#06705e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="898" y="207" font-size="27" fill="#06705e" font-weight="730" text-anchor="middle">冷却结束</text>
+  <text x="898" y="245" font-size="22" fill="#06705e" font-weight="600" text-anchor="middle">下一次实际调用</text>
+  <text x="898" y="278" font-size="22" fill="#06705e" font-weight="600" text-anchor="middle">单独试探恢复</text>
+  <path d="M898 319V361H759V377" fill="none" stroke="#06705e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr06705e)"/>
+  <path d="M759 361H608V320" fill="none" stroke="#975409" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr975409)"/>
+  <text x="586" y="370" font-size="22" fill="#975409" font-weight="570" text-anchor="end">再次触发相应故障，重新冷却</text>
+  <rect x="635" y="384" width="250" height="49" rx="24" fill="#06705e"/>
+  <text x="760" y="417" font-size="23" fill="#ffffff" font-weight="700" text-anchor="middle">成功后恢复放行</text>
+  <text x="33" y="416" font-size="22" fill="#48636d" font-weight="560">不会自动重发原问题，也不会定时调用模型。</text>
+  <text x="33" y="450" font-size="21" fill="#48636d" font-weight="540">欠费需先补足余额。主动停止、空响应和长度截断不触发冷却。</text>
+</svg>

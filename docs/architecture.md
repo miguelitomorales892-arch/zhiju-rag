@@ -8,6 +8,11 @@
 
 [Compose](../compose.yaml) 的 `app` 配置启动七个服务。浏览器访问同一个 Web 入口。上传与建索引可以后台执行，流式问答由 API 在当前请求内完成。
 
+[![本地 Compose 部署拓扑，在线问答与后台入库共享存储，模型端点单独配置](assets/deployment.svg)](assets/deployment.svg)
+
+<details>
+<summary>按服务名查看具体连接与数据流向</summary>
+
 ```mermaid
 flowchart TB
     Browser["浏览器 · Vue 3"] --> Web["web · Nginx"]
@@ -24,6 +29,8 @@ flowchart TB
     API -.->|回答、向量、可选重排| Models["配置的模型服务"]
     Worker -.->|文档向量| Models
 ```
+
+</details>
 
 图中共享目录由宿主机挂载。模型服务由部署者配置，虚线表示资料可能离开本机的调用。启用网页导入后，API 还会访问允许列表中的目标站点。
 
@@ -43,6 +50,8 @@ flowchart TB
 
 ## 一份手册怎样发布
 
+[![从上传到发布，以及提问时怎样查到带编号的证据](assets/pipeline.svg)](assets/pipeline.svg)
+
 同名文件可以属于不同的知识库。即使在同一个库里，上传原件、用户看到的逻辑文档、可供检索的一次索引构建，也各有独立标识。
 
 | 对象 | 记录什么 | 它回答的问题 |
@@ -58,6 +67,8 @@ flowchart TB
 4. **切换发布版本。** [发布逻辑](../backend/src/zhiju/knowledge_base/indexing.py)先确认向量和全文点数都与片段数相符，再在 PostgreSQL 事务中复核权限、任务状态和租约，写入片段，将旧代次标为 `retired`，更新当前指针并将新代次标为 `published`。
 
 ### 为什么更新失败后旧手册仍能查到
+
+[![候选索引在校验通过前不参与检索，切换成功后历史引用仍按原代次读取](assets/publication.svg)](assets/publication.svg)
 
 PostgreSQL 与 Qdrant 独立提交。检索先从数据库取得可见的已发布代次，再用这些 ID 过滤向量和全文检索。即使新向量只写了一半，普通检索也不会使用这批候选点。每份文档同时最多有一个排队中或构建中的候选代次。租约失效后迟到的任务无法切换发布指针。
 

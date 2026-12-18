@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="447" viewBox="0 0 1040 447" role="img" aria-labelledby="title desc" font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+  <title id="title">星桥和 Nova 的重试次数如何回到原文</title>
+  <desc id="desc">两库问答示例。星桥网关手册第 9 行支持 503 时重试三次，Nova 说明第 2 行只支持两次。Nova 未给出等待时间。</desc>
+  <defs>
+    <marker id="arr06705e" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 10 6 1 11" fill="none" stroke="#06705e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="arr285c9d" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 10 6 1 11" fill="none" stroke="#285c9d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <rect x="1" y="1" width="1038" height="445" rx="23" fill="#f5f9f8" stroke="#c7ddd9" stroke-width="2"/>
+  <text x="32" y="51" font-size="30" fill="#133544" font-weight="720">两份手册都写了重试，哪条规则适用？</text>
+  <text x="1006" y="50" font-size="21" fill="#48636d" font-weight="500" text-anchor="end">跨库引用示例</text>
+  <rect x="597" y="77" width="414" height="254" rx="16" fill="#eaf4f1"/>
+  <path d="M622 204h366" fill="none" stroke="#bad8d0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="30" y="77" width="493" height="118" rx="13" fill="#ffffff" stroke="#c5dbd9" stroke-width="2"/>
+  <path d="M56 105h16l8 8v21H56zM72 105v8h8M62 120h11m-11 7h9" fill="none" stroke="#06705e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="96" y="127" font-size="25" fill="#06705e" font-weight="690">星桥网关手册  ·  第 9 行</text>
+  <text x="55" y="167" font-size="23" fill="#133544" font-weight="510">上游返回 HTTP 503 时，最多重试 3 次。</text>
+  <path d="M535 136H608" fill="none" stroke="#06705e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr06705e)"/>
+  <rect x="624" y="89" width="72" height="36" rx="18" fill="#06705e"/>
+<text x="660" y="114" font-size="22" fill="#ffffff" font-weight="650" text-anchor="middle">E1</text>
+  <text x="715" y="124" font-size="31" fill="#06705e" font-weight="720">星桥最多 3 次</text>
+  <text x="628" y="167" font-size="23" fill="#133544" font-weight="550">每次等待 5 秒，首次请求另计。</text>
+  <rect x="30" y="213" width="493" height="118" rx="13" fill="#ffffff" stroke="#c5dbd9" stroke-width="2"/>
+  <path d="M56 241h16l8 8v21H56zM72 241v8h8M62 256h11m-11 7h9" fill="none" stroke="#285c9d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="96" y="263" font-size="25" fill="#285c9d" font-weight="690">Nova SDK 2.0  ·  第 2 行</text>
+  <text x="55" y="303" font-size="23" fill="#133544" font-weight="510">… retries a failed request at most twice.</text>
+  <path d="M535 272H608" fill="none" stroke="#285c9d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr285c9d)"/>
+  <rect x="624" y="225" width="72" height="36" rx="18" fill="#285c9d"/>
+<text x="660" y="250" font-size="22" fill="#ffffff" font-weight="650" text-anchor="middle">E2</text>
+  <text x="715" y="260" font-size="31" fill="#285c9d" font-weight="720">Nova 最多 2 次</text>
+  <text x="628" y="303" font-size="23" fill="#133544" font-weight="550">手册只规定失败后的重试上限。</text>
+  <rect x="30" y="357" width="980" height="64" rx="12" fill="#fff1d6"/>
+  <circle cx="62" cy="389" r="15" fill="#975409"/>
+  <text x="62" y="397" font-size="23" fill="#ffffff" font-weight="720" text-anchor="middle">?</text>
+  <text x="92" y="398" font-size="23" fill="#975409" font-weight="720">追问</text>
+  <text x="164" y="398" font-size="24" fill="#133544" font-weight="660">Nova 也等 5 秒吗？</text>
+  <path d="M411 374v30" fill="none" stroke="#d9bc80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="445" y="398" font-size="23" fill="#975409" font-weight="590">现有资料没有说明，不能套用星桥的间隔。</text>
+</svg>

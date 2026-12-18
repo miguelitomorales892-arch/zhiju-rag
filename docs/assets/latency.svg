@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="539" viewBox="0 0 1040 539" role="img" aria-labelledby="title desc" font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+  <title id="title">单库和双库各阶段延迟</title>
+  <desc id="desc">检索 P95 分别为 2.70、2.48 秒。首字 P95 为 4.54、4.75 秒。完成或报错 P95 为 5.01、5.19 秒。</desc>
+  <rect x="1" y="1" width="1038" height="537" rx="23" fill="#f5f9f8" stroke="#c7ddd9" stroke-width="2"/>
+  <text x="30" y="49" font-size="31" fill="#133544" font-weight="710">一次提问要等多久？</text>
+  <text x="1008" y="48" font-size="22" fill="#48636d" font-weight="570" text-anchor="end">每组 232 轮  ·  5 个并发账号</text>
+  <circle cx="47" cy="91" r="7" fill="#06705e"/>
+  <text x="63" y="99" font-size="22" fill="#06705e" font-weight="680">单库</text>
+  <circle cx="148" cy="91" r="7" fill="#285c9d"/>
+  <text x="164" y="99" font-size="22" fill="#285c9d" font-weight="680">双库</text>
+  <path d="M270 92H333" fill="none" stroke="#48636d" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M334 92H400" fill="none" stroke="#b4cdcf" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="333" cy="92" r="8" fill="#ffffff" stroke="#48636d" stroke-width="3"/>
+  <circle cx="400" cy="92" r="8" fill="#48636d"/>
+  <text x="425" y="99" font-size="22" fill="#48636d" font-weight="570">白点为中位数 P50，右端为 P95</text>
+  <path d="M238 129V437" fill="none" stroke="#cfdfe0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+  <text x="238" y="462" font-size="20" fill="#48636d" font-weight="580" text-anchor="middle">0 秒</text>
+  <path d="M356 129V437" fill="none" stroke="#cfdfe0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+  <text x="356" y="462" font-size="20" fill="#48636d" font-weight="580" text-anchor="middle">1 秒</text>
+  <path d="M474 129V437" fill="none" stroke="#cfdfe0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+  <text x="474" y="462" font-size="20" fill="#48636d" font-weight="580" text-anchor="middle">2 秒</text>
+  <path d="M592 129V437" fill="none" stroke="#cfdfe0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+  <text x="592" y="462" font-size="20" fill="#48636d" font-weight="580" text-anchor="middle">3 秒</text>
+  <path d="M710 129V437" fill="none" stroke="#cfdfe0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+  <text x="710" y="462" font-size="20" fill="#48636d" font-weight="580" text-anchor="middle">4 秒</text>
+  <path d="M828 129V437" fill="none" stroke="#cfdfe0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+  <text x="828" y="462" font-size="20" fill="#48636d" font-weight="580" text-anchor="middle">5 秒</text>
+  <path d="M946 129V437" fill="none" stroke="#cfdfe0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+  <text x="946" y="462" font-size="20" fill="#48636d" font-weight="580" text-anchor="middle">6 秒</text>
+  <text x="30" y="180" font-size="25" fill="#133544" font-weight="690">整体检索</text>
+  <text x="187" y="163" font-size="21" fill="#06705e" font-weight="630" text-anchor="middle">单库</text>
+  <path d="M238 155H556.482" fill="none" stroke="#a6decf" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M238 155H440.724" fill="none" stroke="#06705e" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="440.724" cy="155" r="9" fill="#ffffff" stroke="#06705e" stroke-width="3"/>
+  <circle cx="556.482" cy="155" r="9" fill="#06705e"/>
+  <rect x="348.724" y="139" width="70" height="32" rx="8" fill="#06705e"/>
+  <text x="383.724" y="163" font-size="22" fill="#ffffff" font-weight="710" text-anchor="middle">1.72</text>
+  <text x="574.482" y="163" font-size="23" fill="#06705e" font-weight="740">2.70</text>
+  <text x="187" y="202" font-size="21" fill="#285c9d" font-weight="630" text-anchor="middle">双库</text>
+  <path d="M238 194H530.758" fill="none" stroke="#b6d2f4" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M238 194H443.674" fill="none" stroke="#285c9d" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="443.674" cy="194" r="9" fill="#ffffff" stroke="#285c9d" stroke-width="3"/>
+  <circle cx="530.758" cy="194" r="9" fill="#285c9d"/>
+  <rect x="351.674" y="178" width="70" height="32" rx="8" fill="#285c9d"/>
+  <text x="386.674" y="202" font-size="22" fill="#ffffff" font-weight="710" text-anchor="middle">1.74</text>
+  <text x="548.758" y="202" font-size="23" fill="#285c9d" font-weight="740">2.48</text>
+  <text x="30" y="285" font-size="25" fill="#133544" font-weight="690">首字等待</text>
+  <text x="187" y="268" font-size="21" fill="#06705e" font-weight="630" text-anchor="middle">单库</text>
+  <path d="M238 260H774.03506" fill="none" stroke="#a6decf" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M238 260H612.6724200000001" fill="none" stroke="#06705e" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="612.6724200000001" cy="260" r="9" fill="#ffffff" stroke="#06705e" stroke-width="3"/>
+  <circle cx="774.03506" cy="260" r="9" fill="#06705e"/>
+  <rect x="520.6724200000001" y="244" width="70" height="32" rx="8" fill="#06705e"/>
+  <text x="555.6724200000001" y="268" font-size="22" fill="#ffffff" font-weight="710" text-anchor="middle">3.18</text>
+  <text x="792.03506" y="268" font-size="23" fill="#06705e" font-weight="740">4.54</text>
+  <text x="187" y="307" font-size="21" fill="#285c9d" font-weight="630" text-anchor="middle">双库</text>
+  <path d="M238 299H797.9229799999999" fill="none" stroke="#b6d2f4" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M238 299H624.5644599999999" fill="none" stroke="#285c9d" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="624.5644599999999" cy="299" r="9" fill="#ffffff" stroke="#285c9d" stroke-width="3"/>
+  <circle cx="797.9229799999999" cy="299" r="9" fill="#285c9d"/>
+  <rect x="532.5644599999999" y="283" width="70" height="32" rx="8" fill="#285c9d"/>
+  <text x="567.5644599999999" y="307" font-size="22" fill="#ffffff" font-weight="710" text-anchor="middle">3.28</text>
+  <text x="815.9229799999999" y="307" font-size="23" fill="#285c9d" font-weight="740">4.75</text>
+  <text x="30" y="390" font-size="25" fill="#133544" font-weight="690">完成或报错</text>
+  <text x="187" y="373" font-size="21" fill="#06705e" font-weight="630" text-anchor="middle">单库</text>
+  <path d="M238 365H828.7846999999999" fill="none" stroke="#a6decf" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M238 365H642.27213" fill="none" stroke="#06705e" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="642.27213" cy="365" r="9" fill="#ffffff" stroke="#06705e" stroke-width="3"/>
+  <circle cx="828.7846999999999" cy="365" r="9" fill="#06705e"/>
+  <rect x="550.27213" y="349" width="70" height="32" rx="8" fill="#06705e"/>
+  <text x="585.27213" y="373" font-size="22" fill="#ffffff" font-weight="710" text-anchor="middle">3.43</text>
+  <text x="846.7846999999999" y="373" font-size="23" fill="#06705e" font-weight="740">5.01</text>
+  <text x="187" y="412" font-size="21" fill="#285c9d" font-weight="630" text-anchor="middle">双库</text>
+  <path d="M238 404H850.1191" fill="none" stroke="#b6d2f4" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M238 404H651.8437" fill="none" stroke="#285c9d" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="651.8437" cy="404" r="9" fill="#ffffff" stroke="#285c9d" stroke-width="3"/>
+  <circle cx="850.1191" cy="404" r="9" fill="#285c9d"/>
+  <rect x="559.8437" y="388" width="70" height="32" rx="8" fill="#285c9d"/>
+  <text x="594.8437" y="412" font-size="22" fill="#ffffff" font-weight="710" text-anchor="middle">3.51</text>
+  <text x="868.1191" y="412" font-size="23" fill="#285c9d" font-weight="740">5.19</text>
+  <path d="M30 482H1010" fill="none" stroke="#c7ddd9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="30" y="516" font-size="22" fill="#48636d" font-weight="560">首字只统计有正文的请求，单库 231 轮，双库 229 轮。各行独立计时，不能相加。</text>
+</svg>

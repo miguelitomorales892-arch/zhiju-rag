@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="433" viewBox="0 0 1040 433" role="img" aria-labelledby="title desc" font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+  <title id="title">RRF 如何合并两个名次</title>
+  <desc id="desc">示例名次。星桥在 BM25 排第一、向量检索排第四，两路贡献相加后约 0.0320。Nova 仅在向量检索排第一，得 0.0164。</desc>
+  <defs>
+    <marker id="arr06705e" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 10 6 1 11" fill="none" stroke="#06705e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="arr285c9d" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 10 6 1 11" fill="none" stroke="#285c9d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <rect x="1" y="1" width="1038" height="431" rx="23" fill="#f5f9f8" stroke="#c7ddd9" stroke-width="2"/>
+  <text x="35" y="50" font-size="30" fill="#133544" font-weight="720">同一片段命中两路，分数怎样相加？</text>
+  <text x="1005" y="50" font-size="22" fill="#48636d" font-weight="580" text-anchor="end">RRF  ·  示例名次</text>
+  <text x="36" y="107" font-size="23" fill="#48636d" font-weight="660">检索通道</text>
+  <text x="290" y="107" font-size="23" fill="#48636d" font-weight="660">片段名次</text>
+  <text x="724" y="107" font-size="23" fill="#48636d" font-weight="660">按片段累加</text>
+  <rect x="30" y="132" width="195" height="65" rx="12" fill="#ffffff" stroke="#c4dcd8" stroke-width="2"/>
+  <text x="128" y="174" font-size="25" fill="#133544" font-weight="690" text-anchor="middle">BM25</text>
+  <rect x="30" y="226" width="195" height="147" rx="12" fill="#ffffff" stroke="#c4dcd8" stroke-width="2"/>
+  <text x="128" y="308" font-size="25" fill="#133544" font-weight="690" text-anchor="middle">向量检索</text>
+  <path d="M225 165H271M225 300H245V253H271M245 300V345H271" fill="none" stroke="#93b9b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="275" y="134" width="226" height="62" rx="11" fill="#ddf5ec"/>
+  <rect x="275" y="222" width="226" height="62" rx="11" fill="#e3eefc"/>
+  <rect x="275" y="314" width="226" height="62" rx="11" fill="#ddf5ec"/>
+  <text x="388" y="174" font-size="25" fill="#06705e" font-weight="690" text-anchor="middle">第 1 名    星桥</text>
+  <text x="388" y="262" font-size="25" fill="#285c9d" font-weight="690" text-anchor="middle">第 1 名    Nova</text>
+  <text x="388" y="354" font-size="25" fill="#06705e" font-weight="690" text-anchor="middle">第 4 名    星桥</text>
+  <path d="M501 165C595 165 585 197 683 197" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M501 165C595 165 585 197 683 197" fill="none" stroke="#06705e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr06705e)"/>
+  <path d="M501 253C583 253 617 324 683 324" fill="none" stroke="#285c9d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr285c9d)"/>
+  <path d="M501 345C604 345 600 217 683 217" fill="none" stroke="#f5f9f8" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M501 345C604 345 600 217 683 217" fill="none" stroke="#06705e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr06705e)"/>
+  <rect x="693" y="133" width="317" height="117" rx="13" fill="#06705e"/>
+  <text x="716" y="180" font-size="26" fill="#ffffff" font-weight="690">星桥</text>
+  <text x="985" y="180" font-size="32" fill="#ffffff" font-weight="730" text-anchor="end">0.0320</text>
+  <text x="717" y="221" font-size="25" fill="#dafff1" font-weight="540">1 / 61  +  1 / 64</text>
+  <rect x="693" y="267" width="317" height="112" rx="13" fill="#285c9d"/>
+  <text x="716" y="313" font-size="26" fill="#ffffff" font-weight="690">Nova</text>
+  <text x="985" y="313" font-size="32" fill="#ffffff" font-weight="730" text-anchor="end">0.0164</text>
+  <text x="717" y="354" font-size="25" fill="#e4f2ff" font-weight="540">1 / 61</text>
+  <text x="34" y="411" font-size="21" fill="#48636d" font-weight="560">单路贡献 = 1 / (60 + 名次)     ·     名次从 1 开始     ·     未命中的通道不加分</text>
+</svg>

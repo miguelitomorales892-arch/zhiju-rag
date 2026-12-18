@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="489" viewBox="0 0 1040 489" role="img" aria-labelledby="title desc" font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+  <title id="title">更新文档期间，新问题会读到哪一版？</title>
+  <desc id="desc">旧版在新索引写入和校验期间继续服务。只有向量和全文索引均通过检查且发布事务成功后，当前指针才切换。更新失败仍查旧版。</desc>
+  <rect x="1" y="1" width="1038" height="487" rx="23" fill="#f5f9f8" stroke="#c7ddd9" stroke-width="2"/>
+  <text x="33" y="51" font-size="30" fill="#133544" font-weight="730">更新手册时，哪一版能被搜到？</text>
+  <text x="1006" y="50" font-size="21" fill="#48636d" font-weight="500" text-anchor="end">同一份文档  ·  两次发布</text>
+  <rect x="31" y="76" width="978" height="285" rx="15" fill="#ffffff" stroke="#d1e1df" stroke-width="2"/>
+  <rect x="676" y="77" width="332" height="283" rx="14" fill="#e8f6ef"/>
+  <text x="255" y="122" font-size="23" fill="#48636d" font-weight="620" text-anchor="middle">批准更新</text>
+  <text x="451" y="122" font-size="23" fill="#48636d" font-weight="620" text-anchor="middle">解析并写入索引</text>
+  <text x="673" y="122" font-size="24" fill="#06705e" font-weight="725" text-anchor="middle">发布成功</text>
+  <text x="891" y="122" font-size="23" fill="#48636d" font-weight="620" text-anchor="middle">后续查询</text>
+  <path d="M255 142V312M450 142V312" fill="none" stroke="#cededb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 7"/>
+  <path d="M674 141V326" fill="none" stroke="#06705e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+  <text x="58" y="190" font-size="25" fill="#285c9d" font-weight="700">旧版</text>
+  <text x="58" y="299" font-size="25" fill="#06705e" font-weight="700">新版</text>
+  <path d="M142 181H674" fill="none" stroke="#285c9d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="255" cy="181" r="9" fill="#ffffff" stroke="#285c9d" stroke-width="5"/>
+  <circle cx="450" cy="181" r="9" fill="#ffffff" stroke="#285c9d" stroke-width="5"/>
+  <text x="422" y="222" font-size="22" fill="#285c9d" font-weight="610" text-anchor="middle">新问题继续查询旧版</text>
+  <path d="M674 181H964" fill="none" stroke="#87a8c3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 9"/>
+  <text x="842" y="217" font-size="22" fill="#285c9d" font-weight="600" text-anchor="middle">历史引用仍指向旧版</text>
+  <path d="M255 290H674" fill="none" stroke="#6db8a6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 8"/>
+  <circle cx="255" cy="290" r="9" fill="#ffffff" stroke="#06705e" stroke-width="4"/>
+  <circle cx="450" cy="290" r="9" fill="#ffffff" stroke="#06705e" stroke-width="4"/>
+  <text x="433" y="333" font-size="22" fill="#48636d" font-weight="500" text-anchor="middle">候选片段暂不参与检索</text>
+  <path d="M674 181V290H967" fill="none" stroke="#06705e" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="674" cy="181" r="10" fill="#ffffff" stroke="#06705e" stroke-width="4"/>
+  <circle cx="674" cy="290" r="11" fill="#ffffff" stroke="#06705e" stroke-width="5"/>
+  <path d="m957 277 13 13-13 13" fill="none" stroke="#06705e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="842" y="333" font-size="23" fill="#06705e" font-weight="720" text-anchor="middle">新问题使用新版</text>
+  <rect x="31" y="382" width="978" height="82" rx="13" fill="#fff1d6"/>
+  <rect x="51" y="405" width="130" height="36" rx="18" fill="#975409"/>
+<text x="116" y="430" font-size="21" fill="#ffffff" font-weight="650" text-anchor="middle">更新失败</text>
+  <text x="210" y="416" font-size="23" fill="#133544" font-weight="640">索引不完整或发布校验失败时，不切换当前版本。</text>
+  <text x="210" y="449" font-size="21" fill="#975409" font-weight="530">旧版继续提供检索。首次入库失败时，还没有可检索的版本。</text>
+</svg>

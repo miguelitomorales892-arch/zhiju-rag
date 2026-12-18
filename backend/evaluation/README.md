@@ -26,6 +26,8 @@
 
 2026 年 11 月 6 日的**历史开发批**使用 205 份文档、360 个片段，采集了 38 题、40 轮真实回答。下表展示当时的自动诊断结果，与上方定版评测分开统计。每格为已评分轮次的均值，括号内为计入均值的轮数。
 
+[![Ragas 开发批三项诊断及已评分的轮数。HotpotQA 未计算事实 F1。](../../docs/assets/ragas.svg)](../../docs/assets/ragas.svg)
+
 | 题目来源 | 总轮数 | [Faithfulness](ragas_evaluation.py) 忠实度 | [AnswerRelevancy](ragas_product.py) 回答相关性 | [FactualCorrectness](ragas_product.py) 事实 F1 |
 | --- | ---: | ---: | ---: | ---: |
 | HotpotQA 公开题 | 20 | 0.9905（15） | 0.8766（15） | 未评分 |
