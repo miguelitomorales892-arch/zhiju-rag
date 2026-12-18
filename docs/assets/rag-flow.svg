@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="830" viewBox="0 0 1080 830" role="img" aria-labelledby="title desc" font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" fill="#153946">
+  <title id="title">知据的 RAG 流程，从文档发布到引用原文</title>
+  <desc id="desc">批准后解析、切分和索引，发布后可查。每轮根据范围和问题检索，回读原文，选择并编号证据，和问题一起交给回答模型。服务核对编号，用户点击引用查看文档原版本。</desc>
+  <rect x="1" y="1" width="1078" height="828" rx="24" fill="#f5f9f8" stroke="#c6ddda" stroke-width="2"/>
+  <text x="30" y="47" font-weight="750" font-size="30">文档入库</text>
+  <text x="174" y="46" font-size="22" fill="#43636b">发布一版资料时，先建好可检索的索引</text>
+  <g fill="#ffffff" stroke="#b7d6cf" stroke-width="2">
+    <rect x="30" y="72" width="306" height="120" rx="16"/>
+    <rect x="387" y="72" width="306" height="120" rx="16"/>
+    <rect x="744" y="72" width="306" height="120" rx="16"/>
+  </g>
+  <g text-anchor="middle">
+    <g font-size="26" fill="#075f53" font-weight="720">
+      <text x="183" y="117">上传与审批</text>
+      <text x="540" y="117">解析与切分</text>
+      <text x="897" y="117">建立索引并发布</text>
+    </g>
+    <g font-size="22">
+      <text x="183" y="159">保存原件，确定文档和版本</text>
+      <text x="540" y="159">按结构分段，记录原文位置</text>
+      <text x="897" y="159">写入向量与词项，核对数量</text>
+    </g>
+  </g>
+  <g stroke="#207366" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M346 132h29m-9-8 9 8-9 8M703 132h29m-9-8 9 8-9 8M897 193v23m-8-8 8 8 8-8"/>
+  </g>
+  <rect x="30" y="222" width="1020" height="94" rx="15" fill="#0b3b41"/>
+  <g text-anchor="middle">
+    <text x="222" y="260" font-size="25" font-weight="700" fill="#fff">PostgreSQL</text>
+    <text x="222" y="293" font-size="21" fill="#d4eee7">发布版本、片段原文和行号</text>
+    <text x="858" y="260" font-size="25" font-weight="700" fill="#fff">Qdrant</text>
+    <text x="858" y="293" font-size="21" fill="#d4eee7">向量和全文检索，按版本过滤</text>
+    <rect x="425" y="246" width="230" height="46" rx="23" fill="#c9f7e7"/>
+    <text x="540" y="277" font-size="21" font-weight="670" fill="#0a4c41">按片段 ID 关联</text>
+    <path d="M376 269h49m230 0h49" stroke="#b4e4d6" stroke-width="2.6"/>
+  </g>
+  <text x="30" y="373" font-weight="750" font-size="30">在线问答</text>
+  <text x="174" y="372" font-size="22" fill="#43636b">每次提问或追问，都在当前可读的已发布资料中重新找依据</text>
+  <rect x="30" y="399" width="1020" height="115" rx="15" fill="#e0f4eb"/>
+  <rect x="30" y="541" width="1020" height="115" rx="15" fill="#e3edfc"/>
+  <rect x="30" y="683" width="1020" height="115" rx="15" fill="#fff0d5"/>
+  <g text-anchor="middle" font-weight="700" fill="#fff">
+    <rect x="30" y="399" width="171" height="115" rx="15" fill="#087664"/>
+    <text x="115" y="451" font-size="29">R · 检索</text>
+    <text x="115" y="486" font-size="20">Retrieval</text>
+    <rect x="30" y="541" width="171" height="115" rx="15" fill="#255d9f"/>
+    <text x="115" y="593" font-size="29">A · 增强</text>
+    <text x="115" y="628" font-size="20">Augmented</text>
+    <rect x="30" y="683" width="171" height="115" rx="15" fill="#945109"/>
+    <text x="115" y="735" font-size="29">G · 生成</text>
+    <text x="115" y="770" font-size="20">Generation</text>
+  </g>
+  <g text-anchor="middle">
+    <g font-size="24" font-weight="700">
+      <text x="340" y="448">问题与库范围</text>
+      <text x="620" y="448">检索候选片段</text>
+      <text x="900" y="448">按 ID 回读原文</text>
+      <text x="340" y="590">挑选证据</text>
+      <text x="620" y="590">逐段编号</text>
+      <text x="900" y="590">组装模型输入</text>
+      <text x="340" y="732">模型依据原文回答</text>
+      <text x="620" y="732">逐段显示正文</text>
+      <text x="900" y="732">点引用回到原文</text>
+    </g>
+    <g font-size="21" fill="#2b4b56">
+      <text x="340" y="484">追问可带上历史原问</text>
+      <text x="620" y="484">向量、关键词或混合</text>
+      <text x="900" y="484">复核来源，可选重排</text>
+      <text x="340" y="626">去重并控制长度</text>
+      <text x="620" y="626">E1、E2 … 最多 5 段</text>
+      <text x="900" y="626">规则、问题和证据</text>
+      <text x="340" y="768">DeepSeek 流式生成</text>
+      <text x="620" y="768">完成时校验引用编号</text>
+      <text x="900" y="768">按文档、代次和行号</text>
+    </g>
+  </g>
+  <g stroke="#41636c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M460 457h27m-8-7 8 7-8 7M750 457h27m-8-7 8 7-8 7"/>
+    <path d="M460 599h27m-8-7 8 7-8 7M750 599h27m-8-7 8 7-8 7"/>
+    <path d="M469 741h22m-8-7 8 7-8 7M750 741h27m-8-7 8 7-8 7"/>
+    <path d="M115 515v20m-7-7 7 7 7-7M115 657v20m-7-7 7 7 7-7"/>
+  </g>
+</svg>
