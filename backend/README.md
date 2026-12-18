@@ -518,17 +518,15 @@ HTTP→Embedding→检索→模型→SSE 链路，分别保留预热和正式样
 
 ### Ragas 官方证据支持评分（独立环境）
 
-完整的分维度定义、拒答适用性、来源/分母、验收目标及校准流程见
-[RAG评价协议v3](evaluation/README.md)。新评测使用
-`evaluation/ragas_protocol.py` 的 `score_response_faithfulness`：先核验绑定输入的回答类型，
-纯拒答记不适用，混合或未知类型等待复核；不会把跳过记为通过。
-下述底层适配器保留用于历史复现，不能绕过新任务的适用性检查。
+知据在独立评测进程中调用 [Ragas 0.4.3](https://github.com/vibrantlabsai/ragas/releases/tag/v0.4.3) 的官方指标，使用 Apache-2.0 许可下的固定依赖。用户正常问答时不会触发评测。指标适用条件和实际样本数见[评价协议](evaluation/README.md#2-各项评价与边界)和[历史开发批示例](evaluation/README.md#ragas-开发批示例)。
 
-`evaluation/ragas_evaluation.py` 调用 Ragas 0.4.3 的
-`ragas.metrics.collections.Faithfulness`：官方提示先把回答拆成事实，再逐项判断
-提供的证据是否支持，返回支持事实数占比。未复制或修改官方语义提示与计分实现；
-Ragas 来源为 [v0.4.3](https://github.com/vibrantlabsai/ragas/releases/tag/v0.4.3)，
-采用 Apache-2.0 许可，以固定依赖方式使用。
+| 诊断 | 评分输入与参数 | 代码入口 | 每条请求上限 |
+| --- | --- | --- | --- |
+| `Faithfulness` | 问题、答复、实际上下文。逐条判断回答中的事实是否有依据 | [类型检查](evaluation/ragas_protocol.py) · [评分](evaluation/ragas_evaluation.py) | 2 次生成 |
+| `AnswerRelevancy` | 问题与答复。使用 `strictness=3` 生成反向问题并计算向量相似度 | [回答相关性](evaluation/ragas_product.py) | 3 次生成、2 次向量化 |
+| `FactualCorrectness` | 答复与完整参考答案。使用 `mode=f1`、`atomicity=high`、`coverage=high` | [事实 F1](evaluation/ragas_product.py) | 4 次生成 |
+
+[批量入口](evaluation/product_scoring.py)先核对回答类型与输入绑定。纯拒答记为不适用，事实与拒答混合或类型未知的回答保留待复核状态。短答案无法提供完整事实清单时，不计算事实 F1。以下安装方式适用于三项指标。
 
 评测依赖组是 `backend/pyproject.toml` 中的 `evaluation`，完整带哈希锁为
 `requirements/evaluation.txt`（Windows x86_64 / Python 3.14.9）。它使用独立虚拟环境。
@@ -553,8 +551,7 @@ uv pip compile --group evaluation --python-version 3.14.9 --python-platform x86_
 后端 CI 的独立 evaluation job 使用同一锁和测试，业务 job 的类型检查将这部分
 交给 evaluation job，业务依赖保持原有组合。
 
-适配器输入仅包含问题、待评回答和证据正文，人工标签不外发。Ragas 使用统计关闭；
-SDK、Instructor 和传输层均无自动重试，每条回答最多两个 HTTP 请求。
+单独计算忠实度时使用 `score_response_faithfulness`。该适配器只发送问题、待评回答和证据正文，人工标签不外发。Ragas 使用统计关闭。SDK、Instructor 和传输层均无自动重试。
 输出截断、无事实、判定缺项、非 0/1 判定或失败均记录为未知，不能当成0分或通过。
 开始标记先持久化；已有样本目录不可重新执行。模型原始响应及用量保存在调用者提供的
 仓库外目录，不记录 Authorization。批量执行方还必须事先取得调用预算授权并限制总量。

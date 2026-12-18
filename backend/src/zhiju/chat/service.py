@@ -46,7 +46,7 @@ from zhiju.knowledge_base.retrieval_types import DeepBudgetExceeded, SearchResul
 from zhiju.model_gateway.chat import ChatModelClient, current_chat_circuit
 from zhiju.settings import Settings
 
-PROMPT_VERSION = "grounded-v23.1"
+PROMPT_VERSION = "grounded-20261217"
 logger = logging.getLogger("zhiju.chat")
 
 # 保留分包末尾可能属于引用或代算开头的部分，其余正文立即交付。

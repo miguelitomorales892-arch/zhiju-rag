@@ -1,19 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="492" height="100" viewBox="0 0 492 100" role="img" aria-labelledby="title" font-family="system-ui, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="white">
-  <title id="title">LangChain 1.4.7 · DeepSeek 流式问答 · 检索 Agent · Vue 3 · TypeScript 6 · Python 3.14 · FastAPI 0.161 · PostgreSQL 18 · Qdrant 1.20 · Redis 8 · Celery 5</title>
+  <title id="title">LangChain 1.4.7 · DeepSeek 问答 · 检索 Agent · Ragas 0.4.3 · Vue 3 · TypeScript 6 · Python 3.14 · FastAPI 0.161 · PostgreSQL 18 · Qdrant 1.20 · Redis 8 · Celery 5</title>
   <g transform="translate(0 0)">
-    <rect width="160" height="28" rx="7" fill="#142f3a"/>
-    <path d="M102 0H153q7 0 7 7v14q0 7-7 7H102Z" fill="#08755d"/>
-    <text x="51" y="19">LangChain</text><text x="131" y="19">1.4.7</text>
+    <rect width="133" height="28" rx="7" fill="#142f3a"/>
+    <path d="M86 0H126q7 0 7 7v14q0 7-7 7H86Z" fill="#08755d"/>
+    <text x="43" y="19">LangChain</text><text x="109.5" y="19">1.4.7</text>
   </g>
-  <g transform="translate(168 0)">
-    <rect width="172" height="28" rx="7" fill="#142f3a"/>
-    <path d="M96 0H165q7 0 7 7v14q0 7-7 7H96Z" fill="#2b56b9"/>
-    <text x="48" y="19">DeepSeek</text><text x="134" y="19">流式问答</text>
+  <g transform="translate(141 0)">
+    <rect width="122" height="28" rx="7" fill="#142f3a"/>
+    <path d="M80 0H115q7 0 7 7v14q0 7-7 7H80Z" fill="#2b56b9"/>
+    <text x="40" y="19">DeepSeek</text><text x="101" y="19">问答</text>
   </g>
-  <g transform="translate(348 0)">
-    <rect width="144" height="28" rx="7" fill="#142f3a"/>
-    <path d="M68 0H137q7 0 7 7v14q0 7-7 7H68Z" fill="#935414"/>
-    <text x="34" y="19">Agent</text><text x="106" y="19">深入检索</text>
+  <g transform="translate(271 0)">
+    <rect width="104" height="28" rx="7" fill="#142f3a"/>
+    <path d="M59 0H97q7 0 7 7v14q0 7-7 7H59Z" fill="#935414"/>
+    <text x="29.5" y="19">Agent</text><text x="81.5" y="19">检索</text>
+  </g>
+  <g transform="translate(383 0)">
+    <rect width="109" height="28" rx="7" fill="#142f3a"/>
+    <path d="M59 0H102q7 0 7 7v14q0 7-7 7H59Z" fill="#614398"/>
+    <text x="29.5" y="19">Ragas</text><text x="84" y="19">0.4.3</text>
   </g>
   <g transform="translate(0 36)">
     <rect width="84" height="28" rx="7" fill="#142f3a"/>
