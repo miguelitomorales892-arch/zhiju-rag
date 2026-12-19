@@ -1,6 +1,8 @@
 # 知据 · 从一个追问到一个能查证的 Agent
 
-[打开学习手册](guide/learning/README.md)　·　[下载完整学习包](https://github.com/miguelitomorales892-arch/zhiju-rag/archive/refs/heads/study.zip)　·　[开始模拟面试](guide/interview-resume.md)　·　[只看题卡](guide/面试官题卡.txt)
+[七天学习计划](guide/week.md)　·　[打开学习手册](guide/learning/README.md)　·　[下载完整学习包](https://github.com/miguelitomorales892-arch/zhiju-rag/archive/refs/heads/study.zip)　·　[开始模拟面试](guide/interview-resume.md)　·　[只看题卡](guide/面试官题卡.txt)
+
+**按天练习**　[七天计划](guide/week.md)把 156 道题分成 35 道重点必做和 121 道选做。每天 3 小时，先做实验，再答 5 道必做题。想记录进度，完整解压 ZIP 后打开 `guide/一周学习计划.html`，可以直接跳到题目和配套读本。打卡记录保存在当前浏览器。
 
 先读 [星桥网关运维手册](app/docs/examples/星桥网关运维手册.md)，试着回答两句话。“401 能自动重试吗？”“那 503 呢？”第二句话只有几个字，系统怎么知道该查哪份手册、沿用什么条件、引用哪一行？这套课从这个例子出发，一直讲到模型自己选择工具、请求确认和处理失败。
 

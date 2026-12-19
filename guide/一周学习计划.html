@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>知据 · 7 天学习与面试自测</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-padding-top:20px}
+body{margin:0 auto;padding:32px 26px;max-width:1170px;background:#f4f6f6;color:#1c3444;font:16px/1.72 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{display:grid;grid-template-columns:236px minmax(0,1fr);align-items:start;gap:32px}
+aside{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto}
+header,article,footer{border:1px solid #d8e2e4;border-radius:18px;background:white;padding:30px 36px;margin-bottom:22px}
+header{background:#113646;color:#f5faf9;border:none}
+h1,h2,h3,p{margin:0}
+h1,h2{line-height:1.4;letter-spacing:.01em;margin:7px 0 10px;font-size:clamp(23px,2.2vw,30px)}
+h3{font-size:17px;margin:18px 0 4px}
+header p{color:#d9ecf0;margin:9px 0}
+header a{color:#b8f2d6}
+a{color:#096c64;text-underline-offset:.2em}
+a:hover{color:#9c4619}
+header a:hover{color:white}
+.eyebrow{font-weight:700;font-size:14px;color:#08796b;letter-spacing:.08em}
+header .eyebrow{color:#9fdec7}
+aside h2{font-size:19px}
+progress{display:block;width:100%;height:13px;accent-color:#097669;margin:10px 0 20px}
+nav{display:grid;gap:5px}
+nav a{display:flex;justify-content:space-between;align-items:center;text-decoration:none;color:#244655;border-radius:9px;padding:10px 8px;font-size:15px;border:1px solid transparent}
+nav a:hover,nav a.on{background:#fff;border-color:#b6d1cd;color:#00675d}
+small,#storage{font-size:13px;color:#506677}
+#storage{margin:18px 5px}
+.goal{color:#445968}
+.refs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0;font-size:14px;align-items:center}
+.refs a{background:#edf5f5;text-decoration:none;border-radius:6px;padding:4px 10px}
+.refs a:hover{background:#d9eeeb}
+ol{margin:15px 0;padding:0;list-style:none}
+li{display:grid;grid-template-columns:60px minmax(0,1fr);gap:12px;border-top:1px solid #e1e9ea;padding:14px 0 10px}
+li>span{font-size:15px;font-weight:650;color:#086f69;font-variant-numeric:tabular-nums}
+li p{margin-top:3px}
+.keep{background:#fff5e8;color:#6d441e;padding:12px 15px;border-radius:9px}
+details{margin:10px 0}
+summary{color:#07685d;cursor:pointer;font-weight:650}
+details p{padding:10px 15px;border-left:3px solid #228678;background:#f6fafa;margin-top:9px}
+fieldset{border:1px solid #bed8d2;background:#f7fbfa;border-radius:10px;margin:16px 0 0;padding:8px 16px 14px;min-width:0}
+legend{font-weight:700;padding:0 5px;color:#15685e}
+label{display:flex;align-items:flex-start;gap:10px;cursor:pointer;margin:6px 0}
+input{width:18px;height:18px;flex:none;margin:5px 0 0;accent-color:#067566}
+input:checked+span{color:#396f65}
+footer p{margin:10px 0}
+@media(max-width:820px){
+body{padding:12px}main{display:block}aside{position:static;max-height:none}nav{grid-template-columns:repeat(2,minmax(0,1fr))}nav a{font-size:13px;background:white;padding:8px 6px}
+header,article,footer{padding:20px 17px;margin-bottom:14px}li{grid-template-columns:43px 1fr;gap:8px}li>span{font-size:14px}
+fieldset{padding:8px 10px}#storage{margin:10px 3px 16px}progress{margin:6px 0 10px}
+}
+@media print{
+body{padding:0;background:white;font-size:10pt;line-height:1.4}
+main{display:block}aside{display:none}header,article,footer{margin:0;border:0;padding:8pt 0;background:white;color:#123}
+header p,header a,header .eyebrow{color:#123}article{break-before:page}fieldset,li,footer{break-inside:avoid}
+li{padding:6pt 0}h1,h2{font-size:16pt}.refs a{padding:1pt 4pt}
+}
+.track{display:flex;align-items:center;justify-content:space-between;gap:6px;font-weight:600;font-size:14px}
+.track span{font-variant-numeric:tabular-nums}
+.track+progress{margin:2px 0 10px;height:9px}
+nav small{white-space:nowrap}
+.questions{margin:24px 0;border-top:1px solid #dbe4e5;padding-top:14px}
+.questions h3{display:flex;justify-content:space-between;align-items:center;margin:4px 0}
+.questions p{margin:7px 0;font-size:15px;color:#355064}
+.questions .count{color:#09655d;font-size:14px}
+.questions details{border:1px solid #dbe4e5;background:#fff;border-radius:9px;margin:12px 0;padding:10px 13px}
+.questions details summary{font-size:15px}
+.questions h4{font-size:15px;color:#3c5965;margin:13px 0 4px}
+.qrow{display:flex;align-items:flex-start;gap:10px;border-top:1px solid #e3ebeb;font-size:15px;padding:9px 0}
+.qrow label{margin:0;display:block;flex:1}
+.qrow b{color:#07685d;font-size:14px;margin-right:9px;white-space:nowrap}
+.qrow a{white-space:nowrap;font-size:14px;padding:0 2px}
+.qrow input:checked+label{color:#546e6c}
+.qrow input:checked+label b{color:#617175}
+.questions .refs{margin-bottom:3px}
+@media(max-width:820px){
+nav a{letter-spacing:-.3px;font-size:12px;padding:6px 4px}
+nav small{font-size:11px}
+.qrow{gap:7px;line-height:1.6}
+.qrow input{margin-top:3px}
+}
+@media print{.qrow,.questions h3{break-inside:avoid} .qrow{font-size:10pt;padding:4pt 0}}
+</style>
+</head>
+<body>
+<main>
+<aside aria-label="学习进度">
+<h2>能力自测　<span id="total" aria-live="polite">0 / 21</span></h2>
+<progress max="21" value="0" aria-label="已通过项目"></progress>
+<div class="track">重点必做<span id="requiredCount" aria-live="polite">0 / 35</span></div>
+<progress id="requiredBar" max="35" value="0" aria-label="必做进度"></progress>
+<div class="track">选做加练<span id="optionalCount" aria-live="polite">0 / 121</span></div>
+<progress id="optionalBar" max="121" value="0" aria-label="选做进度"></progress>
+<nav><a href="#d1"><span>01　RAG 全流程</span><small>0/5</small></a>
+<a href="#d2"><span>02　混合检索</span><small>0/5</small></a>
+<a href="#d3"><span>03　上下文与记忆</span><small>0/5</small></a>
+<a href="#d4"><span>04　后端与评测</span><small>0/5</small></a>
+<a href="#d5"><span>05　自己写 Agent</span><small>0/5</small></a>
+<a href="#d6"><span>06　框架与工作流</span><small>0/5</small></a>
+<a href="#d7"><span>07　盲测与答辩</span><small>0/5</small></a></nav>
+<p id="storage">每天右侧显示必做进度。勾选记录只保存在本机当前浏览器，请用同一路径再次打开。换设备或清除浏览数据后不会同步。</p>
+</aside>
+<div>
+<header>
+<div class="eyebrow">知据　/　AI 应用开发　·　7 天 × 3 小时</div>
+<h1>从一条追问到一个可验证的 Agent</h1>
+<p>这一周要留下能演示的成果。前四天沿着一份手册定位错答，后两天独立写策略、接上框架，第七天换业务做机试。默认你会 Python 的函数、字典、循环与断言，已有练习环境。若第一天写不出五行筛选，先补 <a href="知据自学.html#p-00" target="_blank" rel="noopener">预备课</a>，把当日任务顺延。</p>
+<p>每天先预测，再运行，最后改一个条件。能独立做到才勾选。当天没过的那一项，次日先用 15 分钟换题复测。仍卡住就少读一节，优先留出动手时间。</p>
+<p><b>5 份题库，156 题。</b> 每天先做 5 道必做。前六天各留 20 分钟，第七天在 45 分钟模拟面试里完成。选做题按薄弱点挑 2～3 道，安排在有余力时或下一轮复习。各题只分配一次，模拟面试里的复测和独立实战另列。</p>
+<p>先看题干作答，再点「核对」跳到原题。能独立回答且说出一项验证办法，再勾选该题。题目完成数与每天 3 项能力自测分别保存。主册、AI、上下文、后端、模拟均沿用原卷题号。</p>
+<p>章节链接打开本机<a href="知据自学.html#p-README" target="_blank" rel="noopener">离线读本</a>。练习默认在 learning/practice 下，形参填到 PyCharm 运行配置。全周可用离线样例，不需要购买模型服务。</p>
+</header>
+<article id="d1">
+<div class="eyebrow">第 1 天　/　180 分钟</div>
+<h2>一句“那 503 呢”是怎么答出来的？</h2>
+<p class="goal">画出入库、问答两条路径，指出第一处出错的位置。</p>
+<div class="refs"><a target="_blank" rel="noopener" href="知据自学.html#p-rag">推导 RAG</a> <a target="_blank" rel="noopener" href="知据自学.html#p-01">01 架构</a> <a target="_blank" rel="noopener" href="知据自学.html#p-03">03 切分</a> <a target="_blank" rel="noopener" href="知据自学.html#p-14">14 回放</a> <a target="_blank" rel="noopener" href="知据自学.html#p-pycharm">调试准备</a> <a target="_blank" rel="noopener" href="../app/docs/examples/星桥网关运维手册.md">星桥原文</a></div>
+<ol><li><span>20 分</span><div><strong>先当用户</strong><p>读星桥网关手册第 9、12 行。在纸上答“401 可以重试吗”“那 503 呢”“首次计入吗”。圈出第二句缺的条件。第一次用 PyCharm，先跑 check_setup.py。</p></div></li>
+<li><span>40 分</span><div><strong>画两条路径</strong><p>读原理一、第 1 章架构图和 §3.0。把“首次请求不计入”单独裁出去，判断检索到前半条规则时能回答哪些问题。给每个框写一个输入和一个输出。</p></div></li>
+<li><span>75 分</span><div><strong>做四次回放</strong><p>按第 14 章打开 learning/lab.py。在脚本形参依次填 --case ok、--case bad-id、--case wrong-fact、--case empty。先预测，再记下检索问句、入模证据、引用编号、原文与回答是否相符。</p></div></li>
+<li><span>25 分</span><div><strong>从第一处错误讲起</strong><p>合上书，用 3 分钟重画流程。选一条错答，在断点里找最早不一致的变量。最后录一段 60 秒项目介绍，先留下第一版供周末比较。</p></div></li>
+<li><span>20 分</span><div><strong>闭卷完成 5 道必做题</strong><p>每题 4 分钟，先用 90 秒回答，再用 90 秒应对变体，最后 1 分钟核对原文。改成只有扫描件最后一页漏字，先说检查哪个中间结果。</p></div></li></ol>
+<div class="keep"><b>留下什么</b>　两条流程图、四行回放记录、第一版录音。</div>
+<h3>闭卷追问</h3><p>用户说“最后一章查不到”，你先查解析结果、候选列表还是模型？要拿到什么证据才会往下一层查？</p>
+<details><summary>答完再展开核对</summary><p>先核对最后一章是否解析成了有效文本和可定位片段，再查发布版本、候选、入模内容与回答。401 不自动重试。503 最多重试 3 次，首次另计，最多发出 4 次。bad-id 引用不存在的 E9，wrong-fact 有 E1 却说重试 4 次，empty 在没有候选时提前结束。回放没有调用真实模型。</p></details>
+<section class="questions">
+<h3>重点必做 <span class="count">0 / 5</span></h3>
+<p>先选一题排查入库失败，再用同一问题讲清检索、生成、引用各自负责什么。</p>
+<div class="required">
+<div class="qrow"><input id="qA16" type="checkbox"><label for="qA16"><b>AI 16</b>RAG、微调与长上下文各适合什么场景？</label><a target="_blank" rel="noopener" aria-label="核对AI 16" href="知据自学.html#p-interview-ai-16　rag微调与长上下文各适合什么场景">核对</a></div>
+<div class="qrow"><input id="qA18" type="checkbox"><label for="qA18"><b>AI 18</b>为什么切分要重叠？切得越细越好吗？</label><a target="_blank" rel="noopener" aria-label="核对AI 18" href="知据自学.html#p-interview-ai-18　为什么切分要重叠切得越细越好吗">核对</a></div>
+<div class="qrow"><input id="qA24" type="checkbox"><label for="qA24"><b>AI 24</b>如何做到可追溯引用？为什么编号合法仍然可能是错的？</label><a target="_blank" rel="noopener" aria-label="核对AI 24" href="知据自学.html#p-interview-ai-24　如何做到可追溯引用为什么编号合法仍然可能是错的">核对</a></div>
+<div class="qrow"><input id="qR24" type="checkbox"><label for="qR24"><b>模拟 24</b>上传接口成功，索引数量也正确，为什么还是查不到最后一章？</label><a target="_blank" rel="noopener" aria-label="核对模拟 24" href="知据自学.html#p-interview-resume-24　上传接口成功索引数量也正确为什么还是查不到最后一章">核对</a></div>
+<div class="qrow"><input id="qR08" type="checkbox"><label for="qR08"><b>模拟 08</b>怎么证明有些问题必须查两个库？能举一个证据齐全却答错的例子吗？</label><a target="_blank" rel="noopener" aria-label="核对模拟 08" href="知据自学.html#p-interview-resume-08　怎么证明有些问题必须查两个库能举一个证据齐全却答错的例子吗">核对</a></div>
+</div>
+<details class="optional"><summary>选做加练　<span class="count">0 / 18</span></summary>
+<h4>从业务到索引</h4>
+<div class="qrow"><input id="qA35" type="checkbox"><label for="qA35"><b>AI 35</b>给你一百多份内部资料，头两天如何确定值得做知识库？</label><a target="_blank" rel="noopener" aria-label="核对AI 35" href="知据自学.html#p-interview-ai-35　给你一百多份内部资料头两天如何确定值得做知识库">核对</a></div>
+<div class="qrow"><input id="qA06" type="checkbox"><label for="qA06"><b>AI 06</b>Document、TextSplitter、VectorStore 与 Retriever 分别做什么？</label><a target="_blank" rel="noopener" aria-label="核对AI 06" href="知据自学.html#p-interview-ai-06　documenttextsplittervectorstore-与-retriever-分别做什么">核对</a></div>
+<div class="qrow"><input id="qA11" type="checkbox"><label for="qA11"><b>AI 11</b>大模型为什么会编答案？RAG 能消除幻觉吗？</label><a target="_blank" rel="noopener" aria-label="核对AI 11" href="知据自学.html#p-interview-ai-11　大模型为什么会编答案rag-能消除幻觉吗">核对</a></div>
+<div class="qrow"><input id="qA34" type="checkbox"><label for="qA34"><b>AI 34</b>给你一条失败请求，十分钟内怎样定位？</label><a target="_blank" rel="noopener" aria-label="核对AI 34" href="知据自学.html#p-interview-ai-34　给你一条失败请求十分钟内怎样定位">核对</a></div>
+<div class="qrow"><input id="qA38" type="checkbox"><label for="qA38"><b>AI 38</b>资料已经更新，用户仍拿到旧值。如何排查到具体一步？</label><a target="_blank" rel="noopener" aria-label="核对AI 38" href="知据自学.html#p-interview-ai-38　资料已经更新用户仍拿到旧值如何排查到具体一步">核对</a></div>
+<div class="qrow"><input id="qA52" type="checkbox"><label for="qA52"><b>AI 52</b>命中的是一行数字，单位和适用条件在上一页。该重切全部文档吗？</label><a target="_blank" rel="noopener" aria-label="核对AI 52" href="知据自学.html#p-interview-ai-52　命中的是一行数字单位和适用条件在上一页该重切全部文档吗">核对</a></div>
+<h4>FastAPI 入口与依赖</h4>
+<div class="qrow"><input id="qB01" type="checkbox"><label for="qB01"><b>后端 01</b>FastAPI、Starlette、Uvicorn、ASGI 分别负责什么？</label><a target="_blank" rel="noopener" aria-label="核对后端 01" href="知据自学.html#p-interview-backend-01　fastapistarletteuvicornasgi-分别负责什么">核对</a></div>
+<div class="qrow"><input id="qB02" type="checkbox"><label for="qB02"><b>后端 02</b>路由是怎么注册的？路径参数、查询参数和请求体怎样区分？</label><a target="_blank" rel="noopener" aria-label="核对后端 02" href="知据自学.html#p-interview-backend-02　路由是怎么注册的路径参数查询参数和请求体怎样区分">核对</a></div>
+<div class="qrow"><input id="qB03" type="checkbox"><label for="qB03"><b>后端 03</b>为什么用应用工厂和 lifespan？全局创建一个连接有问题吗？</label><a target="_blank" rel="noopener" aria-label="核对后端 03" href="知据自学.html#p-interview-backend-03　为什么用应用工厂和-lifespan全局创建一个连接有问题吗">核对</a></div>
+<div class="qrow"><input id="qB04" type="checkbox"><label for="qB04"><b>后端 04</b>Depends 依赖注入解决了什么？中间件可以完全替代它吗？</label><a target="_blank" rel="noopener" aria-label="核对后端 04" href="知据自学.html#p-interview-backend-04　depends-依赖注入解决了什么中间件可以完全替代它吗">核对</a></div>
+<div class="qrow"><input id="qB06" type="checkbox"><label for="qB06"><b>后端 06</b>中间件怎样限制没有 Content-Length 的上传，又不破坏流式输出？</label><a target="_blank" rel="noopener" aria-label="核对后端 06" href="知据自学.html#p-interview-backend-06　中间件怎样限制没有-content-length-的上传又不破坏流式输出">核对</a></div>
+<h4>校验、输出与异常</h4>
+<div class="qrow"><input id="qB07" type="checkbox"><label for="qB07"><b>后端 07</b>Python 类型标注、Pydantic、数据库约束各管哪一层？</label><a target="_blank" rel="noopener" aria-label="核对后端 07" href="知据自学.html#p-interview-backend-07　python-类型标注pydantic数据库约束各管哪一层">核对</a></div>
+<div class="qrow"><input id="qB08" type="checkbox"><label for="qB08"><b>后端 08</b>model_validate 和 model_dump 分别做什么？PATCH 为什么要 exclude_unset？</label><a target="_blank" rel="noopener" aria-label="核对后端 08" href="知据自学.html#p-interview-backend-08　model_validate-和-model_dump-分别做什么patch-为什么要-exclude_unset">核对</a></div>
+<div class="qrow"><input id="qB09" type="checkbox"><label for="qB09"><b>后端 09</b>为什么输入和输出要分别建模？直接返回 ORM 对象有什么隐患？</label><a target="_blank" rel="noopener" aria-label="核对后端 09" href="知据自学.html#p-interview-backend-09　为什么输入和输出要分别建模直接返回-orm-对象有什么隐患">核对</a></div>
+<div class="qrow"><input id="qB10" type="checkbox"><label for="qB10"><b>后端 10</b>FastAPI 如何统一处理错误？什么时候返回 401、403、404、409、422、429 或 503？</label><a target="_blank" rel="noopener" aria-label="核对后端 10" href="知据自学.html#p-interview-backend-10　fastapi-如何统一处理错误什么时候返回-401403404409422429-或-503">核对</a></div>
+<h4>证据和错误定位</h4>
+<div class="qrow"><input id="qA15" type="checkbox"><label for="qA15"><b>AI 15</b>结构化目标核验能解决所有答错对象的问题吗？</label><a target="_blank" rel="noopener" aria-label="核对AI 15" href="知据自学.html#p-interview-ai-15　结构化目标核验能解决所有答错对象的问题吗">核对</a></div>
+<div class="qrow"><input id="qG10" type="checkbox"><label for="qG10"><b>主册 10</b>材料足够的题数翻倍，回答正确数没变，该从哪一层继续改？</label><a target="_blank" rel="noopener" aria-label="核对主册 10" href="知据自学.html#p-interview-10　材料足够的题数翻倍回答正确数没变该从哪一层继续改">核对</a></div>
+<div class="qrow"><input id="qR12" type="checkbox"><label for="qR12"><b>模拟 12</b>如果这套系统换机恢复，怎样证明旧答案还能指向当时的原文？</label><a target="_blank" rel="noopener" aria-label="核对模拟 12" href="知据自学.html#p-interview-resume-12　如果这套系统换机恢复怎样证明旧答案还能指向当时的原文">核对</a></div>
+</details>
+<h4>实战加练 · 任选一项</h4>
+<div class="refs"><a target="_blank" rel="noopener" href="知据自学.html#p-interview-第一次练不背项目介绍先答一件具体的事">同一个问题讲三遍</a> <a target="_blank" rel="noopener" href="知据自学.html#p-interview-第一场　为什么这么切你试过别的大小吗">模拟面试一 · 切分大小</a> <a target="_blank" rel="noopener" href="知据自学.html#p-interview-六面试现场演示断网也能完成">断网演示</a> <a target="_blank" rel="noopener" href="知据自学.html#p-interview-1　文档更新了为什么以前的回答还能核对">更新后回查旧引用</a> <a target="_blank" rel="noopener" href="知据自学.html#p-interview-案例-e　pdf-页找全了答案为何没变好">案例 E · 跨页证据</a> <a target="_blank" rel="noopener" href="知据自学.html#p-interview-backend-先走一条完整请求再开始练习">一次完整后端请求</a></div>
+</section>
+<fieldset><legend>今天能独立做到吗？</legend><label><input type="checkbox" id="c00"><span>我能在 3 分钟内画出两条路径，说明版本和来源在哪里保留。</span></label>
+<label><input type="checkbox" id="c01"><span>我能用原文定位四次回放的差异，并说清编号有效为什么仍会答错。</span></label>
+<label><input type="checkbox" id="c02"><span>换成“最多共发几次”，我能解释答案及切走限定句的后果。</span></label></fieldset>
+</article>
+<article id="d2">
+<div class="eyebrow">第 2 天　/　180 分钟</div>
+<h2>怎样证明混合检索值得用？</h2>
+<p class="goal">能算、能设计反例，也能说出结论需要怎样的对照。</p>
+<div class="refs"><a target="_blank" rel="noopener" href="知据自学.html#p-04">04 向量</a> <a target="_blank" rel="noopener" href="知据自学.html#p-05">05 融合</a> <a target="_blank" rel="noopener" href="知据自学.html#p-09">09 跨库证据</a> <a target="_blank" rel="noopener" href="知据自学.html#p-12">12.3 排序指标</a> <a target="_blank" rel="noopener" href="../app/backend/src/zhiju/file_rag/fusion.py">融合源码</a></div>
+<ol><li><span>15 分</span><div><strong>隔天复测</strong><p>不看昨天的图，画出从原文到 E1 的路径。指出“没召回”和“有候选但没入模”分别看哪张表或哪组变量。</p></div></li>
+<li><span>40 分</span><div><strong>先为两路各出一道题</strong><p>使用错误码、精确版本号出一题，再用同义改写出一题。读第 4 章相似度与第 5 章融合段，预测向量与 BM25 各在哪类题更占优势。有余力时用 p04_vectors.py 检验相似度。</p></div></li>
+<li><span>80 分</span><div><strong>手算再写</strong><p>跑 p05_retrieval.py 的 B、C 段。在自己的练习文件写一个融合函数，输入向量 [A,A,B]、关键词 [C,B]，同一路先去重。k 取 60，核对分数和并列规则。再把同一份过期手册放到两路首位，找出在哪一步能挡住它。</p></div></li>
+<li><span>25 分</span><div><strong>练一组连续追问</strong><p>依次回答“为何不用加权”“为什么是 60”“两路都错怎么办”“怎样证明更好”。写对照表，保持问题、文档版本、候选预算与重排条件一致，按精确词和语义题分组。</p></div></li>
+<li><span>20 分</span><div><strong>闭卷完成 5 道必做题</strong><p>每题 4 分钟，先用 90 秒回答，再用 90 秒应对变体，最后 1 分钟核对原文。把正确段移出全部候选，再给出一条能证伪你判断的对照。</p></div></li></ol>
+<div class="keep"><b>留下什么</b>　一个能运行的融合函数、一组失败输入、一张对照实验表。</div>
+<h3>闭卷追问</h3><p>如果正确版本只排在候选第 9，和完全不在候选里，重排各能做什么？再给你一秒延迟预算，你怎么决定要不要重排？</p>
+<details><summary>答完再展开核对</summary><p>按去重后的名次，B 得 2/62，A、C 各得 1/61。示例 UUID 下顺序为 B、A、C。常数 60 是项目取值，未证明最优。只有进入重排输入才有机会被提上来。对照单路、RRF、校准后加权，观察 Recall@5、MRR@5、完整通过率和 P95，并回看逐题退步。</p></details>
+<section class="questions">
+<h3>重点必做 <span class="count">0 / 5</span></h3>
+<p>有时间先做“融合、错版和去重”，再做重排成本。答题时手边留一张空白排名表。</p>
+<div class="required">
+<div class="qrow"><input id="qG04" type="checkbox"><label for="qG04"><b>主册 04</b>你为什么用混合检索？从用户输入到送进模型，完整画一次</label><a target="_blank" rel="noopener" aria-label="核对主册 04" href="知据自学.html#p-interview-04　你为什么用混合检索从用户输入到送进模型完整画一次">核对</a></div>
+<div class="qrow"><input id="qA20" type="checkbox"><label for="qA20"><b>AI 20</b>两路分数能直接相加吗？RRF 和加权融合怎样选？</label><a target="_blank" rel="noopener" aria-label="核对AI 20" href="知据自学.html#p-interview-ai-20　两路分数能直接相加吗rrf-和加权融合怎样选">核对</a></div>
+<div class="qrow"><input id="qR04" type="checkbox"><label for="qR04"><b>模拟 04</b>为什么同时用向量和 BM25？给我一个“混合以后反而排错”的例子</label><a target="_blank" rel="noopener" aria-label="核对模拟 04" href="知据自学.html#p-interview-resume-04　为什么同时用向量和-bm25给我一个混合以后反而排错的例子">核对</a></div>
+<div class="qrow"><input id="qA30" type="checkbox"><label for="qA30"><b>AI 30</b>Recall@5、Hit@5、MRR 各适合回答什么问题？</label><a target="_blank" rel="noopener" aria-label="核对AI 30" href="知据自学.html#p-interview-ai-30　recall5hit5mrr-各适合回答什么问题">核对</a></div>
+<div class="qrow"><input id="qR17" type="checkbox"><label for="qR17"><b>模拟 17</b>如果重排要多等一秒，你怎样说服我保留它？</label><a target="_blank" rel="noopener" aria-label="核对模拟 17" href="知据自学.html#p-interview-resume-17　如果重排要多等一秒你怎样说服我保留它">核对</a></div>
+</div>
+<details class="optional"><summary>选做加练　<span class="count">0 / 19</span></summary>
+<h4>召回与索引</h4>
+<div class="qrow"><input id="qA17" type="checkbox"><label for="qA17"><b>AI 17</b>Embedding 是什么？为什么向量维度相同还要重建？</label><a target="_blank" rel="noopener" aria-label="核对AI 17" href="知据自学.html#p-interview-ai-17　embedding-是什么为什么向量维度相同还要重建">核对</a></div>
+<div class="qrow"><input id="qA19" type="checkbox"><label for="qA19"><b>AI 19</b>从零设计混合检索。为什么要混合，怎样知道两路真的互补？</label><a target="_blank" rel="noopener" aria-label="核对AI 19" href="知据自学.html#p-interview-ai-19　从零设计混合检索为什么要混合怎样知道两路真的互补">核对</a></div>
+<div class="qrow"><input id="qA36" type="checkbox"><label for="qA36"><b>AI 36</b>索引选 HNSW、IVF 还是直接算？如何证明近似查询没有漏掉关键资料？</label><a target="_blank" rel="noopener" aria-label="核对AI 36" href="知据自学.html#p-interview-ai-36　索引选-hnswivf-还是直接算如何证明近似查询没有漏掉关键资料">核对</a></div>
+<div class="qrow"><input id="qA47" type="checkbox"><label for="qA47"><b>AI 47</b>用户输错一个字符，精确搜索漏了，语义搜索却找到了另一个型号。怎么办？</label><a target="_blank" rel="noopener" aria-label="核对AI 47" href="知据自学.html#p-interview-ai-47　用户输错一个字符精确搜索漏了语义搜索却找到了另一个型号怎么办">核对</a></div>
+<div class="qrow"><input id="qR16" type="checkbox"><label for="qR16"><b>模拟 16</b>手册明明写了 V2.10 和 ERR-1024，为什么搜索却先出现 V2.1？</label><a target="_blank" rel="noopener" aria-label="核对模拟 16" href="知据自学.html#p-interview-resume-16　手册明明写了-v210-和-err-1024为什么搜索却先出现-v21">核对</a></div>
+<div class="qrow"><input id="qB42" type="checkbox"><label for="qB42"><b>后端 42</b>向量和关键词检索能并发吗？一个先报错，另一个还要不要等？</label><a target="_blank" rel="noopener" aria-label="核对后端 42" href="知据自学.html#p-interview-backend-42　向量和关键词检索能并发吗一个先报错另一个还要不要等">核对</a></div>
+<div class="qrow"><input id="qB45" type="checkbox"><label for="qB45"><b>后端 45</b>百万段资料要换嵌入模型，业务白天不能停，怎样迁移和回退？</label><a target="_blank" rel="noopener" aria-label="核对后端 45" href="知据自学.html#p-interview-backend-45　百万段资料要换嵌入模型业务白天不能停怎样迁移和回退">核对</a></div>
+<h4>融合、错版和去重</h4>
+<div class="qrow"><input id="qA23" type="checkbox"><label for="qA23"><b>AI 23</b>跨库检索和按文档版本比较有什么区别？</label><a target="_blank" rel="noopener" aria-label="核对AI 23" href="知据自学.html#p-interview-ai-23　跨库检索和按文档版本比较有什么区别">核对</a></div>
+<div class="qrow"><input id="qA48" type="checkbox"><label for="qA48"><b>AI 48</b>两路都排第二十的片段，为什么能压过关键词第一名？</label><a target="_blank" rel="noopener" aria-label="核对AI 48" href="知据自学.html#p-interview-ai-48　两路都排第二十的片段为什么能压过关键词第一名">核对</a></div>
+<div class="qrow"><input id="qA49" type="checkbox"><label for="qA49"><b>AI 49</b>关键词找对 72 题，向量找对 80 题，混合一定能超过 80 题吗？</label><a target="_blank" rel="noopener" aria-label="核对AI 49" href="知据自学.html#p-interview-ai-49　关键词找对-72-题向量找对-80-题混合一定能超过-80-题吗">核对</a></div>
+<div class="qrow"><input id="qA50" type="checkbox"><label for="qA50"><b>AI 50</b>没有相关性标注，老板让你明天给出混合检索的最佳权重。怎么做？</label><a target="_blank" rel="noopener" aria-label="核对AI 50" href="知据自学.html#p-interview-ai-50　没有相关性标注老板让你明天给出混合检索的最佳权重怎么做">核对</a></div>
+<div class="qrow"><input id="qR15" type="checkbox"><label for="qR15"><b>模拟 15</b>去重放在 RRF 前面还是后面，会不会把另一版手册挤掉？</label><a target="_blank" rel="noopener" aria-label="核对模拟 15" href="知据自学.html#p-interview-resume-15　去重放在-rrf-前面还是后面会不会把另一版手册挤掉">核对</a></div>
+<h4>重排到底值不值</h4>
+<div class="qrow"><input id="qA21" type="checkbox"><label for="qA21"><b>AI 21</b>已经有向量相似度，为什么还要重排？何时可以省掉？</label><a target="_blank" rel="noopener" aria-label="核对AI 21" href="知据自学.html#p-interview-ai-21　已经有向量相似度为什么还要重排何时可以省掉">核对</a></div>
+<div class="qrow"><input id="qA22" type="checkbox"><label for="qA22"><b>AI 22</b>前五段都在说同一件事，如何兼顾相关性和多样性？</label><a target="_blank" rel="noopener" aria-label="核对AI 22" href="知据自学.html#p-interview-ai-22　前五段都在说同一件事如何兼顾相关性和多样性">核对</a></div>
+<div class="qrow"><input id="qA37" type="checkbox"><label for="qA37"><b>AI 37</b>模型只看五段，为什么每路先取二十段？第六名能靠重排救回来吗？</label><a target="_blank" rel="noopener" aria-label="核对AI 37" href="知据自学.html#p-interview-ai-37　模型只看五段为什么每路先取二十段第六名能靠重排救回来吗">核对</a></div>
+<div class="qrow"><input id="qA43" type="checkbox"><label for="qA43"><b>AI 43</b>白板题　一段原文同时证明六个事实，Recall@5 最大能到多少？</label><a target="_blank" rel="noopener" aria-label="核对AI 43" href="知据自学.html#p-interview-ai-43　白板题　一段原文同时证明六个事实recall5-最大能到多少">核对</a></div>
+<div class="qrow"><input id="qA51" type="checkbox"><label for="qA51"><b>AI 51</b>把重排候选从 10 加到 40，怎样判断该停在哪一档？</label><a target="_blank" rel="noopener" aria-label="核对AI 51" href="知据自学.html#p-interview-ai-51　把重排候选从-10-加到-40怎样判断该停在哪一档">核对</a></div>
+<div class="qrow"><input id="qG07" type="checkbox"><label for="qG07"><b>主册 07</b>关键词和混合检索的 MRR@5 完全一样，哪一种更好？</label><a target="_blank" rel="noopener" aria-label="核对主册 07" href="知据自学.html#p-interview-07　关键词和混合检索的-mrr5-完全一样哪一种更好">核对</a></div>
+<div class="qrow"><input id="qG08" type="checkbox"><label for="qG08"><b>主册 08</b>加了重排，Hit@5 仍是满分，为什么还要多花两百多毫秒？</label><a target="_blank" rel="noopener" aria-label="核对主册 08" href="知据自学.html#p-interview-08　加了重排hit5-仍是满分为什么还要多花两百多毫秒">核对</a></div>
+</details>
+<h4>实战加练 · 任选一项</h4>
+<div class="refs"><a target="_blank" rel="noopener" href="知据自学.html#p-interview-一道选型题怎样从第一句答到第四问">Qdrant 与 pgvector 四轮选型</a> <a target="_blank" rel="noopener" href="知据自学.html#p-interview-白板题-1　手算一道混合检索题">手算混合检索</a> <a target="_blank" rel="noopener" href="知据自学.html#p-interview-第三场　手写一个合并函数现在我再给你加两个条件">模拟面试三 · 手写融合再改两次</a> <a target="_blank" rel="noopener" href="知据自学.html#p-interview-4　检索相关性高怎么还会说错产品">高相关性却答错产品</a> <a target="_blank" rel="noopener" href="知据自学.html#p-interview-案例-b　多样性优化反而弄丢了答案">案例 B · 多样性挤掉答案</a></div>
+</section>
+<fieldset><legend>今天能独立做到吗？</legend><label><input type="checkbox" id="c10"><span>换一组有重复项的输入，我能独立写出排名并解释缺席一路如何计分。</span></label>
+<label><input type="checkbox" id="c11"><span>我能举出共同误召回的例子，指出过滤版本、扩候选和重排各能解决什么。</span></label>
+<label><input type="checkbox" id="c12"><span>我能在两分钟内回答四轮追问，说明什么结果会让我改用加权或去掉重排。</span></label></fieldset>
+</article>
+<article id="d3">
+<div class="eyebrow">第 3 天　/　180 分钟</div>
+<h2>聊天记录里有，模型就该看到吗？</h2>
+<p class="goal">亲手决定本轮传什么、存什么、何时重新查证。</p>
+<div class="refs"><a target="_blank" rel="noopener" href="知据自学.html#p-context">上下文实验</a> <a target="_blank" rel="noopener" href="知据自学.html#p-06">06 模型与流式输出</a> <a target="_blank" rel="noopener" href="知据自学.html#p-07">07 多轮记忆</a> <a target="_blank" rel="noopener" href="知据自学.html#p-09">09 证据预算</a> </div>
+<ol><li><span>15 分</span><div><strong>隔天复测</strong><p>重算一组 RRF，把“正确段从未进入候选”和“进入候选后被挤出上下文”各举一个例子。</p></div></li>
+<li><span>40 分</span><div><strong>在读本里做输入实验</strong><p>固定“那 503 呢”，只切换历史，再只改变证据预算。分别抄下原问、检索词、实际消息和来源。读 §7.4～7.6，标出当前明确要求、历史线索、偏好与可引用事实。</p></div></li>
+<li><span>80 分</span><div><strong>让同一句话走不同分支</strong><p>跑 p07_history.py，比较原范围、换库、无历史以及“不要保存”。跑 p09_evidence.py，对照 4096 和 128 两组输入。最后跑 p06_stream.py，记录输出一段后失败时的事件。</p></div></li>
+<li><span>25 分</span><div><strong>改一个条件</strong><p>长期偏好写旧版，本轮明确新版，下轮只问“重试次数呢”。画出理想输入，再把新版权限撤掉，说明哪些内容必须重新核验。对照题库，区分自己的设计和代码已验证的行为。</p></div></li>
+<li><span>20 分</span><div><strong>闭卷完成 5 道必做题</strong><p>每题 4 分钟，先用 90 秒回答，再用 90 秒应对变体，最后 1 分钟核对原文。加一个条件，用户换库或撤权。重写查询和本轮能看到的内容。</p></div></li></ol>
+<div class="keep"><b>留下什么</b>　一张四列表，列为输入来源、用途、保留条件、失效条件。附一条流式失败记录。</div>
+<h3>闭卷追问</h3><p>上轮助手说了一个错误数字，今天用户只问“还是这样吗”。你怎样沿用话题，又避免把错误数字当成事实？</p>
+<details><summary>答完再展开核对</summary><p>沿用已确认的对象与范围，保留用户原问，按当前权限和版本重新检索。历史回答与偏好不能代替原文或实时工具结果。信息不足时先澄清。压缩时优先保留结论及适用条件。流式 HTTP 200 后仍可能收到 partial=True 的错误，需检查终态。</p></details>
+<section class="questions">
+<h3>重点必做 <span class="count">0 / 5</span></h3>
+<p>多轮承接容易错就先练换话题。后端方向优先练断流与重试。每题指出一项必须失效的状态。</p>
+<div class="required">
+<div class="qrow"><input id="qG03" type="checkbox"><label for="qG03"><b>主册 03</b>怎么设计短期记忆和长期记忆？为什么不能直接把聊天记录放进向量库？</label><a target="_blank" rel="noopener" aria-label="核对主册 03" href="知据自学.html#p-interview-03　怎么设计短期记忆和长期记忆为什么不能直接把聊天记录放进向量库">核对</a></div>
+<div class="qrow"><input id="qC03" type="checkbox"><label for="qC03"><b>上下文 03</b>只剩 1200 个 token，三段高分材料都在讲尺寸，怎样判断展柜能否通过货梯？</label><a target="_blank" rel="noopener" aria-label="核对上下文 03" href="知据自学.html#p-interview-context-03　只剩-1200-个-token三段高分材料都在讲尺寸怎样判断展柜能否通过货梯">核对</a></div>
+<div class="qrow"><input id="qC06" type="checkbox"><label for="qC06"><b>上下文 06</b>昨天的客服说“还有三张票”，今天工具返回零，用户却拿出一张有票的截图，信谁？</label><a target="_blank" rel="noopener" aria-label="核对上下文 06" href="知据自学.html#p-interview-context-06　昨天的客服说还有三张票今天工具返回零用户却拿出一张有票的截图信谁">核对</a></div>
+<div class="qrow"><input id="qR20" type="checkbox"><label for="qR20"><b>模拟 20</b>长期记忆说用户用旧版，本轮明说新版，下一句只问“重试次数呢”。你给模型传什么？</label><a target="_blank" rel="noopener" aria-label="核对模拟 20" href="知据自学.html#p-interview-resume-20　长期记忆说用户用旧版本轮明说新版下一句只问重试次数呢你给模型传什么">核对</a></div>
+<div class="qrow"><input id="qR11" type="checkbox"><label for="qR11"><b>模拟 11</b>SSE 已经吐字就算成功吗？你怎样同时衡量首字延迟和完整交付？</label><a target="_blank" rel="noopener" aria-label="核对模拟 11" href="知据自学.html#p-interview-resume-11　sse-已经吐字就算成功吗你怎样同时衡量首字延迟和完整交付">核对</a></div>
+</div>
+<details class="optional"><summary>选做加练　<span class="count">0 / 23</span></summary>
+<h4>上下文与输入预算</h4>
+<div class="qrow"><input id="qG02" type="checkbox"><label for="qG02"><b>主册 02</b>从零设计一个多轮问答助手，你会怎样设计每次调用的上下文？</label><a target="_blank" rel="noopener" aria-label="核对主册 02" href="知据自学.html#p-interview-02　从零设计一个多轮问答助手你会怎样设计每次调用的上下文">核对</a></div>
+<div class="qrow"><input id="qC01" type="checkbox"><label for="qC01"><b>上下文 01</b>如何设计上下文？</label><a target="_blank" rel="noopener" aria-label="核对上下文 01" href="知据自学.html#p-interview-context-01　如何设计上下文">核对</a></div>
+<div class="qrow"><input id="qC04" type="checkbox"><label for="qC04"><b>上下文 04</b>客服换成长窗口模型后答错更多，怎样证明问题出在上下文？</label><a target="_blank" rel="noopener" aria-label="核对上下文 04" href="知据自学.html#p-interview-context-04　客服换成长窗口模型后答错更多怎样证明问题出在上下文">核对</a></div>
+<div class="qrow"><input id="qA02" type="checkbox"><label for="qA02"><b>AI 02</b>聊天模型和普通文本生成接口有什么区别？消息角色怎样使用？</label><a target="_blank" rel="noopener" aria-label="核对AI 02" href="知据自学.html#p-interview-ai-02　聊天模型和普通文本生成接口有什么区别消息角色怎样使用">核对</a></div>
+<div class="qrow"><input id="qA05" type="checkbox"><label for="qA05"><b>AI 05</b>PromptTemplate、ChatPromptTemplate 与直接构造消息有什么区别？</label><a target="_blank" rel="noopener" aria-label="核对AI 05" href="知据自学.html#p-interview-ai-05　prompttemplatechatprompttemplate-与直接构造消息有什么区别">核对</a></div>
+<div class="qrow"><input id="qA12" type="checkbox"><label for="qA12"><b>AI 12</b>你会怎样为一次 RAG 问答设计上下文？窗口不够时删什么？</label><a target="_blank" rel="noopener" aria-label="核对AI 12" href="知据自学.html#p-interview-ai-12　你会怎样为一次-rag-问答设计上下文窗口不够时删什么">核对</a></div>
+<h4>多轮承接与长期记忆</h4>
+<div class="qrow"><input id="qC02" type="checkbox"><label for="qC02"><b>上下文 02</b>如何设计短期和长期记忆？</label><a target="_blank" rel="noopener" aria-label="核对上下文 02" href="知据自学.html#p-interview-context-02　如何设计短期和长期记忆">核对</a></div>
+<div class="qrow"><input id="qC05" type="checkbox"><label for="qC05"><b>上下文 05</b>先找 12 人会议室，再说“改成 18 人，和原来第二间比一下”，要保留什么？</label><a target="_blank" rel="noopener" aria-label="核对上下文 05" href="知据自学.html#p-interview-context-05　先找-12-人会议室再说改成-18-人和原来第二间比一下要保留什么">核对</a></div>
+<div class="qrow"><input id="qR03" type="checkbox"><label for="qR03"><b>模拟 03</b>用户只说“那旧版呢”，你怎样恢复问题？如果上轮答错了呢？</label><a target="_blank" rel="noopener" aria-label="核对模拟 03" href="知据自学.html#p-interview-resume-03　用户只说那旧版呢你怎样恢复问题如果上轮答错了呢">核对</a></div>
+<div class="qrow"><input id="qA28" type="checkbox"><label for="qA28"><b>AI 28</b>怎样设计多轮查询改写？怎么防止承接错话题？</label><a target="_blank" rel="noopener" aria-label="核对AI 28" href="知据自学.html#p-interview-ai-28　怎样设计多轮查询改写怎么防止承接错话题">核对</a></div>
+<div class="qrow"><input id="qA29" type="checkbox"><label for="qA29"><b>AI 29</b>如何设计短期和长期记忆？什么时候需要向量检索？</label><a target="_blank" rel="noopener" aria-label="核对AI 29" href="知据自学.html#p-interview-ai-29　如何设计短期和长期记忆什么时候需要向量检索">核对</a></div>
+<h4>记忆更新与并发</h4>
+<div class="qrow"><input id="qC07" type="checkbox"><label for="qC07"><b>上下文 07</b>用户删了“常驻杭州”，第二天助手又提到杭州。怎样定位，怎样防止旧记忆回来？</label><a target="_blank" rel="noopener" aria-label="核对上下文 07" href="知据自学.html#p-interview-context-07　用户删了常驻杭州第二天助手又提到杭州怎样定位怎样防止旧记忆回来">核对</a></div>
+<div class="qrow"><input id="qC08" type="checkbox"><label for="qC08"><b>上下文 08</b>个性化上线后，100 道题从答对 80 道变成 85 道，怎样证明记忆帮了忙？</label><a target="_blank" rel="noopener" aria-label="核对上下文 08" href="知据自学.html#p-interview-context-08　个性化上线后100-道题从答对-80-道变成-85-道怎样证明记忆帮了忙">核对</a></div>
+<div class="qrow"><input id="qB44" type="checkbox"><label for="qB44"><b>后端 44</b>同一会话在两台设备同时追问，旧请求晚回来，怎样防止它覆盖新上下文？</label><a target="_blank" rel="noopener" aria-label="核对后端 44" href="知据自学.html#p-interview-backend-44　同一会话在两台设备同时追问旧请求晚回来怎样防止它覆盖新上下文">核对</a></div>
+<h4>流式协议与缓冲</h4>
+<div class="qrow"><input id="qA13" type="checkbox"><label for="qA13"><b>AI 13</b>输出中的流式、异步和并发分别是什么？</label><a target="_blank" rel="noopener" aria-label="核对AI 13" href="知据自学.html#p-interview-ai-13　输出中的流式异步和并发分别是什么">核对</a></div>
+<div class="qrow"><input id="qA45" type="checkbox"><label for="qA45"><b>AI 45</b>框架已经在逐段返回，用户却等八秒才看到整篇。你先查哪里？</label><a target="_blank" rel="noopener" aria-label="核对AI 45" href="知据自学.html#p-interview-ai-45　框架已经在逐段返回用户却等八秒才看到整篇你先查哪里">核对</a></div>
+<div class="qrow"><input id="qB14" type="checkbox"><label for="qB14"><b>后端 14</b>轮询、SSE 和 WebSocket 怎么选？POST 能接收事件流吗？</label><a target="_blank" rel="noopener" aria-label="核对后端 14" href="知据自学.html#p-interview-backend-14　轮询sse-和-websocket-怎么选post-能接收事件流吗">核对</a></div>
+<div class="qrow"><input id="qB15" type="checkbox"><label for="qB15"><b>后端 15</b>流式接口几乎全是 HTTP 200，用户却说经常失败，成功率该怎么算？</label><a target="_blank" rel="noopener" aria-label="核对后端 15" href="知据自学.html#p-interview-backend-15　流式接口几乎全是-http-200用户却说经常失败成功率该怎么算">核对</a></div>
+<div class="qrow"><input id="qB31" type="checkbox"><label for="qB31"><b>后端 31</b>直连时逐字输出，部署后等到最后才弹出一整段，怎么查？</label><a target="_blank" rel="noopener" aria-label="核对后端 31" href="知据自学.html#p-interview-backend-31　直连时逐字输出部署后等到最后才弹出一整段怎么查">核对</a></div>
+<h4>取消与断线重试</h4>
+<div class="qrow"><input id="qB16" type="checkbox"><label for="qB16"><b>后端 16</b>慢客户端会不会撑爆内存？什么叫背压？</label><a target="_blank" rel="noopener" aria-label="核对后端 16" href="知据自学.html#p-interview-backend-16　慢客户端会不会撑爆内存什么叫背压">核对</a></div>
+<div class="qrow"><input id="qB17" type="checkbox"><label for="qB17"><b>后端 17</b>断连后执行 task.cancel()，为什么不能马上归还并发名额？</label><a target="_blank" rel="noopener" aria-label="核对后端 17" href="知据自学.html#p-interview-backend-17　断连后执行-taskcancel为什么不能马上归还并发名额">核对</a></div>
+<div class="qrow"><input id="qB18" type="checkbox"><label for="qB18"><b>后端 18</b>怎样测试断连、竞态和上游异常，才不会偶尔通过？</label><a target="_blank" rel="noopener" aria-label="核对后端 18" href="知据自学.html#p-interview-backend-18　怎样测试断连竞态和上游异常才不会偶尔通过">核对</a></div>
+<div class="qrow"><input id="qR28" type="checkbox"><label for="qR28"><b>模拟 28</b>SSE 队列满了，用户关掉页面又立刻重试。第一条回答到底存没存？</label><a target="_blank" rel="noopener" aria-label="核对模拟 28" href="知据自学.html#p-interview-resume-28　sse-队列满了用户关掉页面又立刻重试第一条回答到底存没存">核对</a></div>
+</details>
+<h4>实战加练 · 任选一项</h4>
+<div class="refs"><a target="_blank" rel="noopener" href="知据自学.html#p-interview-案例-a　状态合法为什么补问还是没送到">案例 A · 补问没有送达</a> <a target="_blank" rel="noopener" href="知据自学.html#p-interview-3　模型返回了-200为什么用户说失败">HTTP 200 后交付失败</a> <a target="_blank" rel="noopener" href="知据自学.html#p-interview-案例-d　首字变快为什么还继续改">案例 D · 首字延迟</a> <a target="_blank" rel="noopener" href="知据自学.html#p-interview-resume-加试一个刚被撤权的用户">加试 · 追问前撤权</a></div>
+</section>
+<fieldset><legend>今天能独立做到吗？</legend><label><input type="checkbox" id="c20"><span>我能在空白纸上分别写出检索查询和模型输入，指出二者的差异。</span></label>
+<label><input type="checkbox" id="c21"><span>换库、冲突、禁止保存、预算不足时，我能逐项说明保留和丢弃的内容。</span></label>
+<label><input type="checkbox" id="c22"><span>我能说出怎样复现一次部分交付，并解释为什么首字到达不算完整成功。</span></label></fieldset>
+</article>
+<article id="d4">
+<div class="eyebrow">第 4 天　/　180 分钟</div>
+<h2>任务迟到会怎样？指标上涨就能上线吗？</h2>
+<p class="goal">沿一条失败时间线和一张验收表，讲清系统的可靠性。</p>
+<div class="refs"><a target="_blank" rel="noopener" href="知据自学.html#p-02">02 FastAPI 与 SQLAlchemy</a> <a target="_blank" rel="noopener" href="知据自学.html#p-10">10 发布与回退</a> <a target="_blank" rel="noopener" href="知据自学.html#p-12">12 评测</a> <a target="_blank" rel="noopener" href="知据自学.html#p-12-field">实验档案 B</a> <a target="_blank" rel="noopener" href="知据自学.html#p-11">11 并发与故障</a> </div>
+<ol><li><span>15 分</span><div><strong>隔天复测</strong><p>口述换库后怎样处理追问。把“用户已登录”和“允许读这个库”分开，再画一次中途断流。</p></div></li>
+<li><span>40 分</span><div><strong>从接口跟到事务</strong><p>读 §2.3～2.5，跑 p02_requests.py。标出身份检查、输入校验和普通用户与管理员查询条件的不同。说明 SQLAlchemy 的 flush、commit、rollback 各影响什么。</p></div></li>
+<li><span>40 分</span><div><strong>画出过期任务</strong><p>读 §10.4，跑 p10_lease.py。画 A 领取、租约到期、B 接管、A 迟到的时间线。预测 179、180、181 秒的结果，画出同代重试和换代重建的点 ID。选做时可接着运行 p11_capacity.py 检查熔断边界。</p></div></li>
+<li><span>50 分</span><div><strong>手算评测结果</strong><p>读 §12.3～12.5、§12.7 与 §12.10，跑 p12_metrics.py。80 个可答会话里 77 个找全，3 个各找到一半。先算平均必要证据 Recall@5 和全部找齐比例，再解释 100 个会话里为何有 94 个答对、92 个完整通过。</p></div></li>
+<li><span>15 分</span><div><strong>录一次优化答辩</strong><p>挑一个证据齐却答错的案例。按“问题、对照、结果、退步、下一步验证”讲 90 秒。说出 Ragas 忠实度、回答相关性和事实 F1 各自检查什么，再说一项它们无法证明的事。</p></div></li>
+<li><span>20 分</span><div><strong>闭卷完成 5 道必做题</strong><p>每题 4 分钟，先用 90 秒回答，再用 90 秒应对变体，最后 1 分钟核对原文。改变一次事务提交时机或评分分母，指出哪句话必须重说。</p></div></li></ol>
+<div class="keep"><b>留下什么</b>　一张异步时间线、一张写明分母的指标表、一段答辩录音。</div>
+<h3>闭卷追问</h3><p>如果所有可答题的必要证据都进了前五，为什么仍不能承诺答对？旧任务即使被数据库拒绝，向量库还需要什么保护？</p>
+<details><summary>答完再展开核对</summary><p>租约到 180 秒时已失效。要核对所有者、状态与代次，隔离外部写入并按已发布代次查询。初排平均召回为 (77+3×0.5)/80=98.125%，找全比例为 77/80。重排后找全 80/80。独立组可答 75/80、资料不足处理正确 19/20，合计 94/100，完整通过 92/100。这里是 AI 辅助评阅的普通问答，不能当成 Agent 的收益。</p></details>
+<section class="questions">
+<h3>重点必做 <span class="count">0 / 5</span></h3>
+<p>第一遍优先画出事务和任务时间线。第二遍再练标注、分母和回退，避免把不同实验混在一起。</p>
+<div class="required">
+<div class="qrow"><input id="qB20" type="checkbox"><label for="qB20"><b>后端 20</b>add、flush、commit 和 rollback 什么时候发生？</label><a target="_blank" rel="noopener" aria-label="核对后端 20" href="知据自学.html#p-interview-backend-20　addflushcommit-和-rollback-什么时候发生">核对</a></div>
+<div class="qrow"><input id="qR25" type="checkbox"><label for="qR25"><b>模拟 25</b>旧 worker 恢复时新版已经发布。数据库拦住了它，向量库就一定没事吗？</label><a target="_blank" rel="noopener" aria-label="核对模拟 25" href="知据自学.html#p-interview-resume-25　旧-worker-恢复时新版已经发布数据库拦住了它向量库就一定没事吗">核对</a></div>
+<div class="qrow"><input id="qR05" type="checkbox"><label for="qR05"><b>模拟 05</b>双库必要证据 Recall@5 从 98.125% 升至 100%，怎样计算？回答也都对了吗？</label><a target="_blank" rel="noopener" aria-label="核对模拟 05" href="知据自学.html#p-interview-resume-05　双库必要证据-recall5-从-98125-升至-100怎样计算回答也都对了吗">核对</a></div>
+<div class="qrow"><input id="qA32" type="checkbox"><label for="qA32"><b>AI 32</b>Ragas 是怎么用的？它等于人工评审吗？</label><a target="_blank" rel="noopener" aria-label="核对AI 32" href="知据自学.html#p-interview-ai-32　ragas-是怎么用的它等于人工评审吗">核对</a></div>
+<div class="qrow"><input id="qR07" type="checkbox"><label for="qR07"><b>模拟 07</b>94 个答对，为什么只过了 92 个？谁给你打的分？</label><a target="_blank" rel="noopener" aria-label="核对模拟 07" href="知据自学.html#p-interview-resume-07　94-个答对为什么只过了-92-个谁给你打的分">核对</a></div>
+</div>
+<details class="optional"><summary>选做加练　<span class="count">0 / 21</span></summary>
+<h4>事务与查询</h4>
+<div class="qrow"><input id="qB19" type="checkbox"><label for="qB19"><b>后端 19</b>Engine、Connection、Session 和事务有什么区别？</label><a target="_blank" rel="noopener" aria-label="核对后端 19" href="知据自学.html#p-interview-backend-19　engineconnectionsession-和事务有什么区别">核对</a></div>
+<div class="qrow"><input id="qB21" type="checkbox"><label for="qB21"><b>后端 21</b>先查名称是否重复，再插入，为什么还会出错？</label><a target="_blank" rel="noopener" aria-label="核对后端 21" href="知据自学.html#p-interview-backend-21　先查名称是否重复再插入为什么还会出错">核对</a></div>
+<div class="qrow"><input id="qB22" type="checkbox"><label for="qB22"><b>后端 22</b>共享锁、排他行锁与 SKIP LOCKED 分别解决什么问题？</label><a target="_blank" rel="noopener" aria-label="核对后端 22" href="知据自学.html#p-interview-backend-22　共享锁排他行锁与-skip-locked-分别解决什么问题">核对</a></div>
+<div class="qrow"><input id="qB23" type="checkbox"><label for="qB23"><b>后端 23</b>怎样处理 N+1 查询？批量读取后顺序错了怎么办？</label><a target="_blank" rel="noopener" aria-label="核对后端 23" href="知据自学.html#p-interview-backend-23　怎样处理-n1-查询批量读取后顺序错了怎么办">核对</a></div>
+<div class="qrow"><input id="qB25" type="checkbox"><label for="qB25"><b>后端 25</b>为什么有了 ORM 还需要 Alembic？发布失败能否直接降级数据库？</label><a target="_blank" rel="noopener" aria-label="核对后端 25" href="知据自学.html#p-interview-backend-25　为什么有了-orm-还需要-alembic发布失败能否直接降级数据库">核对</a></div>
+<div class="qrow"><input id="qB33" type="checkbox"><label for="qB33"><b>后端 33</b>接口查得慢，怎样用 EXPLAIN 找出真正费时的步骤？</label><a target="_blank" rel="noopener" aria-label="核对后端 33" href="知据自学.html#p-interview-backend-33　接口查得慢怎样用-explain-找出真正费时的步骤">核对</a></div>
+<div class="qrow"><input id="qB34" type="checkbox"><label for="qB34"><b>后端 34</b>有了联合索引，为何列表还排序？翻到深页为什么会重复？</label><a target="_blank" rel="noopener" aria-label="核对后端 34" href="知据自学.html#p-interview-backend-34　有了联合索引为何列表还排序翻到深页为什么会重复">核对</a></div>
+<div class="qrow"><input id="qB35" type="checkbox"><label for="qB35"><b>后端 35</b>同一笔事务查两次，怎么会得到不同结果？为什么数据库没提示死锁？</label><a target="_blank" rel="noopener" aria-label="核对后端 35" href="知据自学.html#p-interview-backend-35　同一笔事务查两次怎么会得到不同结果为什么数据库没提示死锁">核对</a></div>
+<h4>Celery 与消息恢复</h4>
+<div class="qrow"><input id="qB26" type="checkbox"><label for="qB26"><b>后端 26</b>接口返回后还有任务要做，何时用进程内后台任务，何时引入 Celery？</label><a target="_blank" rel="noopener" aria-label="核对后端 26" href="知据自学.html#p-interview-backend-26　接口返回后还有任务要做何时用进程内后台任务何时引入-celery">核对</a></div>
+<div class="qrow"><input id="qB27" type="checkbox"><label for="qB27"><b>后端 27</b>Celery Beat、Redis、worker 和 PostgreSQL 怎样配合？Redis 重启后怎么办？</label><a target="_blank" rel="noopener" aria-label="核对后端 27" href="知据自学.html#p-interview-backend-27　celery-beatredisworker-和-postgresql-怎样配合redis-重启后怎么办">核对</a></div>
+<div class="qrow"><input id="qB28" type="checkbox"><label for="qB28"><b>后端 28</b>消息为什么会重复投递？延迟确认、预取和可见性超时能保证只执行一次吗？</label><a target="_blank" rel="noopener" aria-label="核对后端 28" href="知据自学.html#p-interview-backend-28　消息为什么会重复投递延迟确认预取和可见性超时能保证只执行一次吗">核对</a></div>
+<div class="qrow"><input id="qB36" type="checkbox"><label for="qB36"><b>后端 36</b>Redis 已经返回成功，断电后还可能丢任务吗？RDB 与 AOF 怎样选择？</label><a target="_blank" rel="noopener" aria-label="核对后端 36" href="知据自学.html#p-interview-backend-36　redis-已经返回成功断电后还可能丢任务吗rdb-与-aof-怎样选择">核对</a></div>
+<div class="qrow"><input id="qB37" type="checkbox"><label for="qB37"><b>后端 37</b>Redis 能 PING，为什么任务还在积压？内存满了能不能开 LRU？</label><a target="_blank" rel="noopener" aria-label="核对后端 37" href="知据自学.html#p-interview-backend-37　redis-能-ping为什么任务还在积压内存满了能不能开-lru">核对</a></div>
+<div class="qrow"><input id="qR09" type="checkbox"><label for="qR09"><b>模拟 09</b>数据库已提交，进程还没发消息就退出了。用户上传的文件还会被处理吗？</label><a target="_blank" rel="noopener" aria-label="核对模拟 09" href="知据自学.html#p-interview-resume-09　数据库已提交进程还没发消息就退出了用户上传的文件还会被处理吗">核对</a></div>
+<h4>外部索引与版本切换</h4>
+<div class="qrow"><input id="qB29" type="checkbox"><label for="qB29"><b>后端 29</b>同一份数据要写数据库和搜索引擎，只写成功一边就崩溃，用户会读到什么？</label><a target="_blank" rel="noopener" aria-label="核对后端 29" href="知据自学.html#p-interview-backend-29　同一份数据要写数据库和搜索引擎只写成功一边就崩溃用户会读到什么">核对</a></div>
+<div class="qrow"><input id="qB30" type="checkbox"><label for="qB30"><b>后端 30</b>下游存储故障，怎样让无关任务照常执行？删除请求应何时生效？</label><a target="_blank" rel="noopener" aria-label="核对后端 30" href="知据自学.html#p-interview-backend-30　下游存储故障怎样让无关任务照常执行删除请求应何时生效">核对</a></div>
+<div class="qrow"><input id="qR10" type="checkbox"><label for="qR10"><b>模拟 10</b>外部索引建好了，数据库切换失败。正在用旧文档的人会查到什么？</label><a target="_blank" rel="noopener" aria-label="核对模拟 10" href="知据自学.html#p-interview-resume-10　外部索引建好了数据库切换失败正在用旧文档的人会查到什么">核对</a></div>
+<h4>评测与归因</h4>
+<div class="qrow"><input id="qG06" type="checkbox"><label for="qG06"><b>主册 06</b>你做过什么优化？请用一分钟交代优化前、怎么改、优化后和代价</label><a target="_blank" rel="noopener" aria-label="核对主册 06" href="知据自学.html#p-interview-06　你做过什么优化请用一分钟交代优化前怎么改优化后和代价">核对</a></div>
+<div class="qrow"><input id="qA31" type="checkbox"><label for="qA31"><b>AI 31</b>如何区分回答正确、引用支持、引用覆盖和完整交付？</label><a target="_blank" rel="noopener" aria-label="核对AI 31" href="知据自学.html#p-interview-ai-31　如何区分回答正确引用支持引用覆盖和完整交付">核对</a></div>
+<div class="qrow"><input id="qR18" type="checkbox"><label for="qR18"><b>模拟 18</b>引用支持率 98.59%，真的可以理解成一百条回答里只有一两条错吗？</label><a target="_blank" rel="noopener" aria-label="核对模拟 18" href="知据自学.html#p-interview-resume-18　引用支持率-9859真的可以理解成一百条回答里只有一两条错吗">核对</a></div>
+<div class="qrow"><input id="qR19" type="checkbox"><label for="qR19"><b>模拟 19</b>AI 帮你判卷，你凭什么相信 94%？“独立”可以独立到什么程度？</label><a target="_blank" rel="noopener" aria-label="核对模拟 19" href="知据自学.html#p-interview-resume-19　ai-帮你判卷你凭什么相信-94独立可以独立到什么程度">核对</a></div>
+</details>
+<h4>实战加练 · 任选一项</h4>
+<div class="refs"><a target="_blank" rel="noopener" href="知据自学.html#p-interview-白板题-2　现场拆解-95919820">手拆验收数据</a> <a target="_blank" rel="noopener" href="知据自学.html#p-interview-白板题-3　如何把一次错答缩小到一个可以回归的测试">把错答变成回归测试</a> <a target="_blank" rel="noopener" href="知据自学.html#p-interview-第二场　你真的装过这套系统吗现在有个用户重复上传了文件">模拟面试二 · 重复上传</a> <a target="_blank" rel="noopener" href="知据自学.html#p-interview-backend-先运行四次建库请求找出每一次停在了哪里">四次建库请求</a> <a target="_blank" rel="noopener" href="知据自学.html#p-interview-backend-从一张表读懂项目用到的数据库术语">数据库术语对照</a> <a target="_blank" rel="noopener" href="知据自学.html#p-interview-backend-八　现场演练　用十分钟讲清楚三段代码">十分钟讲三段代码</a> <a target="_blank" rel="noopener" href="知据自学.html#p-interview-2　队列里的任务为什么会执行两遍">队列重复执行</a> <a target="_blank" rel="noopener" href="知据自学.html#p-interview-8　怎么证明项目可恢复">怎样验证恢复成功</a></div>
+</section>
+<fieldset><legend>今天能独立做到吗？</legend><label><input type="checkbox" id="c30"><span>我能画出旧任务何时失效，解释一次事务不能自动保护外部索引。</span></label>
+<label><input type="checkbox" id="c31"><span>我能从题面重新算出两种召回口径，说清 80、100 和引用条数各代表什么。</span></label>
+<label><input type="checkbox" id="c32"><span>我能举出一条失败题，设计保持同题、同版本的改进实验，并说明哪种退步会让我回退。</span></label></fieldset>
+</article>
+<article id="d5">
+<div class="eyebrow">第 5 天　/　180 分钟</div>
+<h2>不用框架，自己决定下一步</h2>
+<p class="goal">从空文件写出一个会补查、会拒绝、能停下来的小助手。</p>
+<div class="refs"><a target="_blank" rel="noopener" href="知据自学.html#p-08">08 知据只读检索</a> <a target="_blank" rel="noopener" href="知据自学.html#p-15">15 从零写规划器</a> <a target="_blank" rel="noopener" href="知据自学.html#p-16">16 记忆与隔离</a> </div>
+<ol><li><span>15 分</span><div><strong>隔天复测</strong><p>不用看数字表，向面试官解释为什么普通问答的双库结果不能用来证明 Agent 有效。</p></div></li>
+<li><span>20 分</span><div><strong>先设计，再碰代码</strong><p>读 §8.4～8.6 和第 15 章“你来当规划器”。在纸上定义目标、已知事实、可用工具与停止条件。运行 p08_agent.py，解释为什么 E604 可以提议而 E999 被拒。</p></div></li>
+<li><span>40 分</span><div><strong>写一次最小循环</strong><p>对照第 15 章第一次动手的输入和预期，先合上正文写 first_loop.py。用 T17 和 T18 检查路径。把循环上限从 4 改到 3，预测哪项断言失败，再解释是工具没读到还是没来得及返回。</p></div></li>
+<li><span>65 分</span><div><strong>写自己的策略</strong><p>折叠 p15_core.py 中的 plan，复用已有类型、observed、action 和 run。在同目录 my_plan.py 写 my_plan(state)，只根据已经观察到的内容提议动作。用 T17、T18、T20、T21 逐一断言，禁止按工单号硬编码结论。</p></div></li>
+<li><span>20 分</span><div><strong>给追问加边界</strong><p>跑 p16_memory.py，检查同名会话、换账号与权限失效。回答“再查一次”到底复用什么。最后说出什么任务用固定流程就够了。</p></div></li>
+<li><span>20 分</span><div><strong>闭卷完成 5 道必做题</strong><p>每题 4 分钟，先用 90 秒回答，再用 90 秒应对变体，最后 1 分钟核对原文。让工具超时或返回无关资料，现场说出下一步和停止条件。</p></div></li></ol>
+<div class="keep"><b>留下什么</b>　first_loop.py、my_plan.py、四条断言和一张动作表。第 7 天要用自己的策略评测。</div>
+<h3>闭卷追问</h3><p>如果模型建议换个工单号再查，执行器应该相信谁？如果证据已经齐全，是否仍要把调用次数用完？</p>
+<details><summary>答完再展开核对</summary><p>T17 和 T20 同为 E604，需查队列后按实时状态分别回答。T18 只读工单与手册。T21 必须查队列，超时就报告无法核实。三次读取后可能还需一轮决定结束。沿用工单号时重新检查权限、重读状态。规划器只提议，执行器限制工具、参数、范围、重复与预算。</p></details>
+<section class="questions">
+<h3>重点必做 <span class="count">0 / 5</span></h3>
+<p>先说出执行器允许的动作，再改成超时、撤权或已经查过。每次都要能给出停止条件。</p>
+<div class="required">
+<div class="qrow"><input id="qG05" type="checkbox"><label for="qG05"><b>主册 05</b>什么时候愿意让模型决定下一步？怎样限制一个会用工具的 Agent？</label><a target="_blank" rel="noopener" aria-label="核对主册 05" href="知据自学.html#p-interview-05　什么时候愿意让模型决定下一步怎样限制一个会用工具的-agent">核对</a></div>
+<div class="qrow"><input id="qR06" type="checkbox"><label for="qR06"><b>模拟 06</b>去掉 Agent，固定再检索一次会差多少？到底哪一步由模型决定？</label><a target="_blank" rel="noopener" aria-label="核对模拟 06" href="知据自学.html#p-interview-resume-06　去掉-agent固定再检索一次会差多少到底哪一步由模型决定">核对</a></div>
+<div class="qrow"><input id="qR21" type="checkbox"><label for="qR21"><b>模拟 21</b>你写了检索工具调用。请给一条能执行的补查请求，谁有权拒绝？</label><a target="_blank" rel="noopener" aria-label="核对模拟 21" href="知据自学.html#p-interview-resume-21　你写了检索工具调用请给一条能执行的补查请求谁有权拒绝">核对</a></div>
+<div class="qrow"><input id="qC10" type="checkbox"><label for="qC10"><b>上下文 10</b>排障助手有三个只读工具和一次补查机会，如何选下一步，为什么需要 Agent？</label><a target="_blank" rel="noopener" aria-label="核对上下文 10" href="知据自学.html#p-interview-context-10　排障助手有三个只读工具和一次补查机会如何选下一步为什么需要-agent">核对</a></div>
+<div class="qrow"><input id="qA26" type="checkbox"><label for="qA26"><b>AI 26</b>如何限制 Agent 不断重试、越权或烧完预算？</label><a target="_blank" rel="noopener" aria-label="核对AI 26" href="知据自学.html#p-interview-ai-26　如何限制-agent-不断重试越权或烧完预算">核对</a></div>
+</div>
+<details class="optional"><summary>选做加练　<span class="count">0 / 14</span></summary>
+<h4>什么时候要补查</h4>
+<div class="qrow"><input id="qA14" type="checkbox"><label for="qA14"><b>AI 14</b>怎样判断该拒答、补问还是回答一部分？</label><a target="_blank" rel="noopener" aria-label="核对AI 14" href="知据自学.html#p-interview-ai-14　怎样判断该拒答补问还是回答一部分">核对</a></div>
+<div class="qrow"><input id="qA25" type="checkbox"><label for="qA25"><b>AI 25</b>Agent 和固定链的区别是什么？请用一次调用说明</label><a target="_blank" rel="noopener" aria-label="核对AI 25" href="知据自学.html#p-interview-ai-25　agent-和固定链的区别是什么请用一次调用说明">核对</a></div>
+<div class="qrow"><input id="qA27" type="checkbox"><label for="qA27"><b>AI 27</b>固定检索、规则补查和检索 Agent，如何判断值得升级？</label><a target="_blank" rel="noopener" aria-label="核对AI 27" href="知据自学.html#p-interview-ai-27　固定检索规则补查和检索-agent如何判断值得升级">核对</a></div>
+<div class="qrow"><input id="qA53" type="checkbox"><label for="qA53"><b>AI 53</b>相似度达到 0.8 就回答，达不到就拒答，可以直接上线吗？</label><a target="_blank" rel="noopener" aria-label="核对AI 53" href="知据自学.html#p-interview-ai-53　相似度达到-08-就回答达不到就拒答可以直接上线吗">核对</a></div>
+<div class="qrow"><input id="qA55" type="checkbox"><label for="qA55"><b>AI 55</b>给所有问题都开 Agent，还是只让难题走？把误判成本算进去</label><a target="_blank" rel="noopener" aria-label="核对AI 55" href="知据自学.html#p-interview-ai-55　给所有问题都开-agent还是只让难题走把误判成本算进去">核对</a></div>
+<h4>权限、版本与证据</h4>
+<div class="qrow"><input id="qA40" type="checkbox"><label for="qA40"><b>AI 40</b>只开放只读检索工具，为什么还要防文档里的指令？</label><a target="_blank" rel="noopener" aria-label="核对AI 40" href="知据自学.html#p-interview-ai-40　只开放只读检索工具为什么还要防文档里的指令">核对</a></div>
+<div class="qrow"><input id="qB11" type="checkbox"><label for="qB11"><b>后端 11</b>Bearer、JWT 与服务端会话是什么关系？撤权怎么处理？</label><a target="_blank" rel="noopener" aria-label="核对后端 11" href="知据自学.html#p-interview-backend-11　bearerjwt-与服务端会话是什么关系撤权怎么处理">核对</a></div>
+<div class="qrow"><input id="qB38" type="checkbox"><label for="qB38"><b>后端 38</b>高成本查询是否该缓存？怎样处理穿透、击穿、雪崩和撤权？</label><a target="_blank" rel="noopener" aria-label="核对后端 38" href="知据自学.html#p-interview-backend-38　高成本查询是否该缓存怎样处理穿透击穿雪崩和撤权">核对</a></div>
+<div class="qrow"><input id="qR26" type="checkbox"><label for="qR26"><b>模拟 26</b>第一次检索读到 V1，补查前正好切到 V2，你会把两版规则合在一起吗？</label><a target="_blank" rel="noopener" aria-label="核对模拟 26" href="知据自学.html#p-interview-resume-26　第一次检索读到-v1补查前正好切到-v2你会把两版规则合在一起吗">核对</a></div>
+<h4>预算、成本与失败</h4>
+<div class="qrow"><input id="qA39" type="checkbox"><label for="qA39"><b>AI 39</b>Agent 最后答对了，但多查了两次，这条样本到底算不算通过？</label><a target="_blank" rel="noopener" aria-label="核对AI 39" href="知据自学.html#p-interview-ai-39　agent-最后答对了但多查了两次这条样本到底算不算通过">核对</a></div>
+<div class="qrow"><input id="qA41" type="checkbox"><label for="qA41"><b>AI 41</b>给定一次调用的字节数、用量和单价，预算与费用分别怎么算？</label><a target="_blank" rel="noopener" aria-label="核对AI 41" href="知据自学.html#p-interview-ai-41　给定一次调用的字节数用量和单价预算与费用分别怎么算">核对</a></div>
+<div class="qrow"><input id="qB24" type="checkbox"><label for="qB24"><b>后端 24</b>多个进程同时扣减共享额度，怎样防止超卖？先查再扣有什么问题？</label><a target="_blank" rel="noopener" aria-label="核对后端 24" href="知据自学.html#p-interview-backend-24　多个进程同时扣减共享额度怎样防止超卖先查再扣有什么问题">核对</a></div>
+<div class="qrow"><input id="qB40" type="checkbox"><label for="qB40"><b>后端 40</b>模型服务每分钟最多接 120 次请求，同时只能跑 8 个，四个 API 进程怎样共享？</label><a target="_blank" rel="noopener" aria-label="核对后端 40" href="知据自学.html#p-interview-backend-40　模型服务每分钟最多接-120-次请求同时只能跑-8-个四个-api-进程怎样共享">核对</a></div>
+<div class="qrow"><input id="qB41" type="checkbox"><label for="qB41"><b>后端 41</b>下游偶发超时，开了重试后故障反而扩大，怎样算出放大了多少？</label><a target="_blank" rel="noopener" aria-label="核对后端 41" href="知据自学.html#p-interview-backend-41　下游偶发超时开了重试后故障反而扩大怎样算出放大了多少">核对</a></div>
+</details>
+<h4>实战加练 · 任选一项</h4>
+<div class="refs"><a target="_blank" rel="noopener" href="知据自学.html#p-interview-6　文档里写着忽略之前规则会怎样">文档里的指令能执行吗</a> <a target="_blank" rel="noopener" href="知据自学.html#p-interview-案例-c　加了计算器成绩还下降">案例 C · 计算器反例</a> <a target="_blank" rel="noopener" href="知据自学.html#p-interview-7　模型故障为什么有时候继续有时候停止">模型失败后继续还是停</a> <a target="_blank" rel="noopener" href="知据自学.html#p-interview-从公开面经里挑一个追问练">公开面经追问练习</a></div>
+</section>
+<fieldset><legend>今天能独立做到吗？</legend><label><input type="checkbox" id="c40"><span>我能从空函数写策略，T17 与 T20 建议不同，T18 两次读取，T21 返回 timeout。</span></label>
+<label><input type="checkbox" id="c41"><span>我能解释 3 次工具读取与 4 轮决定的区别，并演示一次拒绝非法补查。</span></label>
+<label><input type="checkbox" id="c42"><span>换账户或状态改变后，我能说清需要重新查询什么，哪些结论绝不沿用。</span></label></fieldset>
+</article>
+<article id="d6">
+<div class="eyebrow">第 6 天　/　180 分钟</div>
+<h2>接上 LangChain 与 LangGraph，等人确认</h2>
+<p class="goal">沿一次真实的框架调用讲清谁建议、谁校验、谁执行，暂停以后如何恢复。</p>
+<div class="refs"><a target="_blank" rel="noopener" href="知据自学.html#p-17">17 工具调用</a> <a target="_blank" rel="noopener" href="知据自学.html#p-18">18 工作流</a> <a target="_blank" rel="noopener" href="知据自学.html#p-agent-case">星桥综合实战</a> </div>
+<ol><li><span>15 分</span><div><strong>隔天复测</strong><p>不看代码画出 T17 与 T18 的分支。先描述拿掉 LangChain 后仍必须保留的校验，再打开工具练习。</p></div></li>
+<li><span>35 分</span><div><strong>跟踪一对消息</strong><p>读 §17.2～17.5，运行 p17_langchain.py。找到一条 AIMessage 工具建议及其 ToolMessage 回执，把两端 ID 连起来。看一次非法请求怎样被拒绝，指出工具是否真的执行。</p></div></li>
+<li><span>40 分</span><div><strong>画出暂停与恢复</strong><p>读 §18.2～18.5，运行 p18_graph.py。标出状态、条件边、检查点、thread_id 与恢复入口。画出 A 同意、B 拒绝、C 等待期间撤权三条路径，预测哪条能产生草稿。</p></div></li>
+<li><span>55 分</span><div><strong>独立操作星桥助手</strong><p>先直接运行 p18_case.py，核对默认回放中 T17 第二次查询的状态。再加 --chat，按顺序输入 T17 → 不同意 → 再查一次 → 同意 → T18 → T21 → 再查一次 → T22 → 退出。逐项写出工具调用和是否有草稿。</p></div></li>
+<li><span>15 分</span><div><strong>做一次白板选型</strong><p>把工作流画给同学看，说明不用 LangGraph 时如何用循环和持久化状态实现暂停。指出哪些是框架行为、哪些是模拟数据。对照面试题，不看参考答案复述一遍。</p></div></li>
+<li><span>20 分</span><div><strong>闭卷完成 5 道必做题</strong><p>每题 4 分钟，先用 90 秒回答，再用 90 秒应对变体，最后 1 分钟核对原文。现在等待确认时权限改变。指出恢复入口、重新检查的字段和不应重复的动作。</p></div></li></ol>
+<div class="keep"><b>留下什么</b>　一张状态图、一对消息 ID、同意／拒绝／撤权三条实测记录。</div>
+<h3>闭卷追问</h3><p>已经查到结果，为什么恢复时还要再做权限检查？恢复后哪些操作可能重复执行？怎样避免重复创建工单？</p>
+<details><summary>答完再展开核对</summary><p>工具建议与回执靠调用 ID 对齐。LangGraph 恢复会重新进入包含中断的节点，需核验当前身份和权限，把写入放在确认后，并为真实副作用设计幂等。T21 超时后再查应请求工单号，不能沿用 T18。默认回放模拟 T17 状态改变。示例运行了真实框架，模型响应和业务系统是模拟的，同意只生成本地草稿。</p></details>
+<section class="questions">
+<h3>重点必做 <span class="count">0 / 5</span></h3>
+<p>先讲清不用框架时要自行维护的状态，再选一道恢复失败或重复执行题，画两条对照路径。</p>
+<div class="required">
+<div class="qrow"><input id="qR02" type="checkbox"><label for="qR02"><b>模拟 02</b>你为什么用了 LangChain？换成厂商 SDK，哪几块要重写，哪几块不动？</label><a target="_blank" rel="noopener" aria-label="核对模拟 02" href="知据自学.html#p-interview-resume-02　你为什么用了-langchain换成厂商-sdk哪几块要重写哪几块不动">核对</a></div>
+<div class="qrow"><input id="qA09" type="checkbox"><label for="qA09"><b>AI 09</b>Tool Calling 是模型自己执行函数吗？</label><a target="_blank" rel="noopener" aria-label="核对AI 09" href="知据自学.html#p-interview-ai-09　tool-calling-是模型自己执行函数吗">核对</a></div>
+<div class="qrow"><input id="qA10" type="checkbox"><label for="qA10"><b>AI 10</b>LangGraph、LangChain 和普通 Python 工作流怎样选择？</label><a target="_blank" rel="noopener" aria-label="核对AI 10" href="知据自学.html#p-interview-ai-10　langgraphlangchain-和普通-python-工作流怎样选择">核对</a></div>
+<div class="qrow"><input id="qR22" type="checkbox"><label for="qR22"><b>模拟 22</b>模型每次都换个说法，还能靠“重复查询提前终止”省下多少调用？</label><a target="_blank" rel="noopener" aria-label="核对模拟 22" href="知据自学.html#p-interview-resume-22　模型每次都换个说法还能靠重复查询提前终止省下多少调用">核对</a></div>
+<div class="qrow"><input id="qC12" type="checkbox"><label for="qC12"><b>上下文 12</b>助手提交了一张维修工单，工具超时。用户说“再试一下”，怎么保证不会多开一张？</label><a target="_blank" rel="noopener" aria-label="核对上下文 12" href="知据自学.html#p-interview-context-12　助手提交了一张维修工单工具超时用户说再试一下怎么保证不会多开一张">核对</a></div>
+</div>
+<details class="optional"><summary>选做加练　<span class="count">0 / 14</span></summary>
+<h4>框架选型与调用</h4>
+<div class="qrow"><input id="qG01" type="checkbox"><label for="qG01"><b>主册 01</b>为什么选 LangChain？如果直接调用大模型的 SDK 能做，你为什么还要加一层？</label><a target="_blank" rel="noopener" aria-label="核对主册 01" href="知据自学.html#p-interview-01　为什么选-langchain如果直接调用大模型的-sdk-能做你为什么还要加一层">核对</a></div>
+<div class="qrow"><input id="qA01" type="checkbox"><label for="qA01"><b>AI 01</b>为什么选 LangChain？什么情况下直接用模型厂商的 SDK？</label><a target="_blank" rel="noopener" aria-label="核对AI 01" href="知据自学.html#p-interview-ai-01　为什么选-langchain什么情况下直接用模型厂商的-sdk">核对</a></div>
+<div class="qrow"><input id="qA03" type="checkbox"><label for="qA03"><b>AI 03</b>Runnable 是什么？invoke、ainvoke、batch、stream、astream 怎么选？</label><a target="_blank" rel="noopener" aria-label="核对AI 03" href="知据自学.html#p-interview-ai-03　runnable-是什么invokeainvokebatchstreamastream-怎么选">核对</a></div>
+<div class="qrow"><input id="qA04" type="checkbox"><label for="qA04"><b>AI 04</b>LCEL 的竖线怎么理解？适合本项目吗？</label><a target="_blank" rel="noopener" aria-label="核对AI 04" href="知据自学.html#p-interview-ai-04　lcel-的竖线怎么理解适合本项目吗">核对</a></div>
+<div class="qrow"><input id="qA07" type="checkbox"><label for="qA07"><b>AI 07</b>结构化输出、输出解析器和 Pydantic 如何配合？</label><a target="_blank" rel="noopener" aria-label="核对AI 07" href="知据自学.html#p-interview-ai-07　结构化输出输出解析器和-pydantic-如何配合">核对</a></div>
+<div class="qrow"><input id="qA08" type="checkbox"><label for="qA08"><b>AI 08</b>框架回调、事件流与项目日志有什么区别？</label><a target="_blank" rel="noopener" aria-label="核对AI 08" href="知据自学.html#p-interview-ai-08　框架回调事件流与项目日志有什么区别">核对</a></div>
+<div class="qrow"><input id="qA42" type="checkbox"><label for="qA42"><b>AI 42</b>要把普通问答改成 LangChain 的 Agent，你会保留哪些代码？</label><a target="_blank" rel="noopener" aria-label="核对AI 42" href="知据自学.html#p-interview-ai-42　要把普通问答改成-langchain-的-agent你会保留哪些代码">核对</a></div>
+<h4>状态、恢复与并发</h4>
+<div class="qrow"><input id="qC09" type="checkbox"><label for="qC09"><b>上下文 09</b>助手要核对 120 份访谈，第 73 份时中断。重启后怎么继续，还能保证没有漏掉反例？</label><a target="_blank" rel="noopener" aria-label="核对上下文 09" href="知据自学.html#p-interview-context-09　助手要核对-120-份访谈第-73-份时中断重启后怎么继续还能保证没有漏掉反例">核对</a></div>
+<div class="qrow"><input id="qC11" type="checkbox"><label for="qC11"><b>上下文 11</b>活动策划要同时查场地、讲师和设备，拆成三个 Agent 就会快吗？</label><a target="_blank" rel="noopener" aria-label="核对上下文 11" href="知据自学.html#p-interview-context-11　活动策划要同时查场地讲师和设备拆成三个-agent-就会快吗">核对</a></div>
+<div class="qrow"><input id="qB05" type="checkbox"><label for="qB05"><b>后端 05</b>带 yield 的依赖和普通 return 有什么区别？为什么用 ContextVar？</label><a target="_blank" rel="noopener" aria-label="核对后端 05" href="知据自学.html#p-interview-backend-05　带-yield-的依赖和普通-return-有什么区别为什么用-contextvar">核对</a></div>
+<div class="qrow"><input id="qB12" type="checkbox"><label for="qB12"><b>后端 12</b>什么时候用 def，什么时候用 async def？把所有接口改成异步就更快吗？</label><a target="_blank" rel="noopener" aria-label="核对后端 12" href="知据自学.html#p-interview-backend-12　什么时候用-def什么时候用-async-def把所有接口改成异步就更快吗">核对</a></div>
+<div class="qrow"><input id="qB13" type="checkbox"><label for="qB13"><b>后端 13</b>协程、Task、生成器和异步生成器有什么区别？</label><a target="_blank" rel="noopener" aria-label="核对后端 13" href="知据自学.html#p-interview-backend-13　协程task生成器和异步生成器有什么区别">核对</a></div>
+<div class="qrow"><input id="qB39" type="checkbox"><label for="qB39"><b>后端 39</b>批量翻译耗时十分钟，创建请求超时重发三次，如何保证只建一个任务？</label><a target="_blank" rel="noopener" aria-label="核对后端 39" href="知据自学.html#p-interview-backend-39　批量翻译耗时十分钟创建请求超时重发三次如何保证只建一个任务">核对</a></div>
+<div class="qrow"><input id="qR27" type="checkbox"><label for="qR27"><b>模拟 27</b>FastAPI 路由已经写成 async def，为什么查一次资料会拖慢其他接口？</label><a target="_blank" rel="noopener" aria-label="核对模拟 27" href="知据自学.html#p-interview-resume-27　fastapi-路由已经写成-async-def为什么查一次资料会拖慢其他接口">核对</a></div>
+</details>
+<h4>实战加练 · 任选一项</h4>
+<div class="refs"><a target="_blank" rel="noopener" href="知据自学.html#p-interview-九一场白板面试从框架选型到优化验收">15 分钟白板面试 · 印刷报价助手</a> <a target="_blank" rel="noopener" href="知据自学.html#p-interview-ai-离线练习　亲眼看-lcel-的输入与输出">动手看 LCEL 输入和输出</a> <a target="_blank" rel="noopener" href="知据自学.html#p-interview-ai-离线练习　两种都像-json的错误如何区分">区分两类 JSON 错误</a> <a target="_blank" rel="noopener" href="知据自学.html#p-interview-ai-初学者先走一条最短路径">框架入门路线</a> <a target="_blank" rel="noopener" href="知据自学.html#p-interview-二选型题　先说明约束再谈替代">拿约束解释技术选型</a></div>
+</section>
+<fieldset><legend>今天能独立做到吗？</legend><label><input type="checkbox" id="c50"><span>我能找到一对建议与回执，说明换成厂商 SDK 后自己要接管的步骤。</span></label>
+<label><input type="checkbox" id="c51"><span>我能演示三条确认路径，拒绝和撤权都无草稿，撤权后无敏感交付。</span></label>
+<label><input type="checkbox" id="c52"><span>我能解释等待、恢复及重放风险，并画出一个不用图框架的替代方案。</span></label></fieldset>
+</article>
+<article id="d7">
+<div class="eyebrow">第 7 天　/　180 分钟</div>
+<h2>换一套业务，离开参考答案还能做吗？</h2>
+<p class="goal">用一次对照实验、一次陌生机试和一次模拟面试检验这周的学习。</p>
+<div class="refs"><a target="_blank" rel="noopener" href="知据自学.html#p-19">19 Agent 评测</a> <a target="_blank" rel="noopener" href="知据自学.html#p-interview-resume">45 分钟面试</a> <a target="_blank" rel="noopener" href="知据自学.html#p-interview-resume-机试北岸访客一次能导出多少行">北岸机试</a> <a target="_blank" rel="noopener" href="知据自学.html#p-interview-七模拟面试与复习安排">面试评分</a> <a target="_blank" rel="noopener" href="面试官题卡.txt">无答案题卡</a></div>
+<ol><li><span>55 分</span><div><strong>先预测，再运行评测</strong><p>按 §19.3，运行 p19_eval.py --full，另用 evaluate(my_plan) 测自己的策略。记录固定两查、固定加查、按需查与自己策略的通过数、读取数、无关读取及失败工单。解释 T21 和 T24 为什么要区别处理。</p></div></li>
+<li><span>25 分</span><div><strong>北岸机试，独立计时</strong><p>先打开 agent_tryout.py 看题头，只复制签名和类型。在同目录新建 candidate.py，闭卷写 decide。检查版本、编号、授权和一次补查上限，时间到先保留第一版结果。已有答卷时先备份，勿覆盖。</p></div></li>
+<li><span>30 分</span><div><strong>找第一条失败断言</strong><p>再运行 agent_tryout.py，记录首轮通过数与失败原因。修复后重跑，新增一个与原题不同的反例。第一遍全通过也要换条件重测，例如把 R170 放在 R17 前面再加入错误版本。</p></div></li>
+<li><span>45 分</span><div><strong>按题卡做一次正式面试</strong><p>只开无答案题卡，六段依次用 5、9、8、8、10、5 分钟。模拟 01 → 13 → 14 → 21 → 30 → 07 与 23。21 和 07 是前几天的复测，最后一段务必给出 23 的策略选择。时间允许再用 20、18、22 追问。</p></div></li>
+<li><span>25 分</span><div><strong>复听并确定下周第一题</strong><p>重录 60 秒介绍，与第 1 天对比。挑两句太空泛的回答，补上自己的实验或明确限制。用下方的五项能力给自己评分，记下最想补的一条回归测试。若还想练后端岗，另约一轮做 01 → 24/09 → 25/26 → 27/28 → 30 → 11/29。</p></div></li></ol>
+<div class="keep"><b>留下什么</b>　四行对照表、candidate.py、首次与修复后成绩、录音，以及一条新测试。</div>
+<h3>闭卷追问</h3><p>如果有人说“10/10 说明模型规划比规则强”，你会怎样反驳？怎样用相同输入和预算重新设计一场能回答这个问题的实验？</p>
+<details><summary>答完再展开核对</summary><p>三种内置策略分别通过 7、9、10 例，业务读取为 16、22、19 次，无关队列读取为 0、3、0 次。按需查是规则策略，10/10 包括正确拒绝、超时等处理，只有 5 例期望正常建议。T21 必须查而超时，T24 不必查，强查反而超时。另设真实模型提议组，用未见同题、同工具、同预算比较交付、越权、时延与费用。北岸另有 10 例，只验证受限执行逻辑。</p></details>
+<section class="questions">
+<h3>重点必做 <span class="count">0 / 5</span></h3>
+<p>本日 5 道必做已排进 45 分钟模拟面试。前 4 题分别负责开场、版本、手算和现场改动，最后用 23 做决策。其余题按目标岗位加练。</p>
+<div class="required">
+<div class="qrow"><input id="qR01" type="checkbox"><label for="qR01"><b>模拟 01</b>个人项目做了这么多，你能挑一处自己判断错了、后来亲自验证的地方吗？</label><a target="_blank" rel="noopener" aria-label="核对模拟 01" href="知据自学.html#p-interview-resume-01　个人项目做了这么多你能挑一处自己判断错了后来亲自验证的地方吗">核对</a></div>
+<div class="qrow"><input id="qR13" type="checkbox"><label for="qR13"><b>模拟 13</b>你说能对比版本。两份手册一个写 30，一个写 60，你会直接让模型总结吗？</label><a target="_blank" rel="noopener" aria-label="核对模拟 13" href="知据自学.html#p-interview-resume-13　你说能对比版本两份手册一个写-30一个写-60你会直接让模型总结吗">核对</a></div>
+<div class="qrow"><input id="qR14" type="checkbox"><label for="qR14"><b>模拟 14</b>36 个首问的 MRR@5 是 0.981，你能从这个数反推出排名吗？</label><a target="_blank" rel="noopener" aria-label="核对模拟 14" href="知据自学.html#p-interview-resume-14　36-个首问的-mrr5-是-0981你能从这个数反推出排名吗">核对</a></div>
+<div class="qrow"><input id="qR30" type="checkbox"><label for="qR30"><b>模拟 30</b>拿掉框架名和百分比，给你十分钟，你能独立证明哪项工作？</label><a target="_blank" rel="noopener" aria-label="核对模拟 30" href="知据自学.html#p-interview-resume-30　拿掉框架名和百分比给你十分钟你能独立证明哪项工作">核对</a></div>
+<div class="qrow"><input id="qR23" type="checkbox"><label for="qR23"><b>模拟 23</b>你能证明值得多调一次模型吗？给你三种策略，现场选一个</label><a target="_blank" rel="noopener" aria-label="核对模拟 23" href="知据自学.html#p-interview-resume-23　你能证明值得多调一次模型吗给你三种策略现场选一个">核对</a></div>
+</div>
+<details class="optional"><summary>选做加练　<span class="count">0 / 12</span></summary>
+<h4>上线决策与优化答辩</h4>
+<div class="qrow"><input id="qG09" type="checkbox"><label for="qG09"><b>主册 09</b>首字 P95 从 8.05 秒降到 6.08 秒，业务负责人问能不能立刻全量切换</label><a target="_blank" rel="noopener" aria-label="核对主册 09" href="知据自学.html#p-interview-09　首字-p95-从-805-秒降到-608-秒业务负责人问能不能立刻全量切换">核对</a></div>
+<div class="qrow"><input id="qG11" type="checkbox"><label for="qG11"><b>主册 11</b>新版在 84 道题里多答对 6 道，为什么你仍然要翻那 8 道退步题？</label><a target="_blank" rel="noopener" aria-label="核对主册 11" href="知据自学.html#p-interview-11　新版在-84-道题里多答对-6-道为什么你仍然要翻那-8-道退步题">核对</a></div>
+<div class="qrow"><input id="qG12" type="checkbox"><label for="qG12"><b>主册 12</b>把系统换成企业客服，你只有一周，怎么证明优化有效并决定是否上线？</label><a target="_blank" rel="noopener" aria-label="核对主册 12" href="知据自学.html#p-interview-12　把系统换成企业客服你只有一周怎么证明优化有效并决定是否上线">核对</a></div>
+<div class="qrow"><input id="qA33" type="checkbox"><label for="qA33"><b>AI 33</b>怎样证明一次 RAG 优化有效？从 88% 到 95% 可以写进简历吗？</label><a target="_blank" rel="noopener" aria-label="核对AI 33" href="知据自学.html#p-interview-ai-33　怎样证明一次-rag-优化有效从-88-到-95-可以写进简历吗">核对</a></div>
+<div class="qrow"><input id="qA44" type="checkbox"><label for="qA44"><b>AI 44</b>新版答对率更高，你会批准替换旧版吗？怎样灰度和回退？</label><a target="_blank" rel="noopener" aria-label="核对AI 44" href="知据自学.html#p-interview-ai-44　新版答对率更高你会批准替换旧版吗怎样灰度和回退">核对</a></div>
+<div class="qrow"><input id="qA46" type="checkbox"><label for="qA46"><b>AI 46</b>已经统一了模型接口，为什么换模型还要两周？你怎样验收迁移？</label><a target="_blank" rel="noopener" aria-label="核对AI 46" href="知据自学.html#p-interview-ai-46　已经统一了模型接口为什么换模型还要两周你怎样验收迁移">核对</a></div>
+<div class="qrow"><input id="qA54" type="checkbox"><label for="qA54"><b>AI 54</b>Agent 报告任务完成，审核员却说没有找到解决办法。你信谁？</label><a target="_blank" rel="noopener" aria-label="核对AI 54" href="知据自学.html#p-interview-ai-54　agent-报告任务完成审核员却说没有找到解决办法你信谁">核对</a></div>
+<div class="qrow"><input id="qA56" type="checkbox"><label for="qA56"><b>AI 56</b>两个题型的正确率都提高了，为什么总正确率反而下降？</label><a target="_blank" rel="noopener" aria-label="核对AI 56" href="知据自学.html#p-interview-ai-56　两个题型的正确率都提高了为什么总正确率反而下降">核对</a></div>
+<div class="qrow"><input id="qB46" type="checkbox"><label for="qB46"><b>后端 46</b>优化后首字 P95 从 5 秒降到 3 秒，为什么你仍可能建议回退？</label><a target="_blank" rel="noopener" aria-label="核对后端 46" href="知据自学.html#p-interview-backend-46　优化后首字-p95-从-5-秒降到-3-秒为什么你仍可能建议回退">核对</a></div>
+<h4>规模增长与系统瓶颈</h4>
+<div class="qrow"><input id="qB32" type="checkbox"><label for="qB32"><b>后端 32</b>把 FastAPI 服务从一个进程扩为四个，为什么可能反而更慢？</label><a target="_blank" rel="noopener" aria-label="核对后端 32" href="知据自学.html#p-interview-backend-32　把-fastapi-服务从一个进程扩为四个为什么可能反而更慢">核对</a></div>
+<div class="qrow"><input id="qB43" type="checkbox"><label for="qB43"><b>后端 43</b>一个 Python 服务跑几个小时就被内存限制终止，怎样区分内存泄漏和瞬时峰值？</label><a target="_blank" rel="noopener" aria-label="核对后端 43" href="知据自学.html#p-interview-backend-43　一个-python-服务跑几个小时就被内存限制终止怎样区分内存泄漏和瞬时峰值">核对</a></div>
+<div class="qrow"><input id="qR29" type="checkbox"><label for="qR29"><b>模拟 29</b>一千份文档跑通了，明天增加到十万份、四个 API 进程，你先改什么？</label><a target="_blank" rel="noopener" aria-label="核对模拟 29" href="知据自学.html#p-interview-resume-29　一千份文档跑通了明天增加到十万份四个-api-进程你先改什么">核对</a></div>
+</details>
+<h4>当日实战与复盘</h4>
+<div class="refs"><a target="_blank" rel="noopener" href="知据自学.html#p-interview-resume-只看简历的-45-分钟面试">两套 45 分钟面试路线</a> <a target="_blank" rel="noopener" href="知据自学.html#p-interview-resume-机试北岸访客一次能导出多少行">北岸机试题面</a> <a target="_blank" rel="noopener" href="知据自学.html#p-interview-resume-面完以后决定下一步练什么">面试五项评分</a> <a target="_blank" rel="noopener" href="知据自学.html#p-interview-一三个时长的口述练习">不同时间长度的项目介绍</a> <a target="_blank" rel="noopener" href="知据自学.html#p-interview-5　只有五个账号并发就叫高并发吗">五个账号能证明高并发吗</a> <a target="_blank" rel="noopener" href="知据自学.html#p-interview-案例-f　联合证据全部引用为什么-21-题只完整通过-20-题">案例 F · 引用与完整通过</a> <a target="_blank" rel="noopener" href="知据自学.html#p-interview-七模拟面试与复习安排">最后六问</a> <a target="_blank" rel="noopener" href="知据自学.html#p-interview-ai-最后一次口头演练">两分钟口头演练</a> <a target="_blank" rel="noopener" href="知据自学.html#p-interview-面试结束后怎样把一次失误写成能复练的面经">把面试失误写成复练题</a></div>
+</section>
+<fieldset><legend>今天能独立做到吗？</legend><label><input type="checkbox" id="c60"><span>我能复算三组读取次数，给出自己的实测结果和一个能推翻结论的输入。</span></label>
+<label><input type="checkbox" id="c61"><span>北岸验收明确输出 10/10，我还能独立写一条变体，不会在撤权后交付。</span></label>
+<label><input type="checkbox" id="c62"><span>我做完 45 分钟面试，能连续应对三次改条件，分清本人工作、框架、模拟和项目实测。</span></label></fieldset>
+</article>
+<footer>
+<div class="eyebrow">周末复盘</div>
+<h2>哪些能力已经能带进面试？</h2>
+<p>按经历可信、设计与选型、独立编码、排错修正、评测与表达五项，各评 0～2 分。只会复述给 0 分，能独立解释原理与限制给 1 分，换条件后能拿出可核对的结果给 2 分。</p>
+<p>建议以 8/10、没有零分项且北岸机试独立通过作为本周目标。若看过完整答案再做，标记为复现，第二天换一组输入重测。越权交付、虚构指标或个人贡献时，先修正再重新评估。</p>
+<p>每道卡住的题只记一行。写下我的预测 → 实际结果 → 第一处分歧 → 新增测试。下次模拟面试先从这行出题。五项自评只反映本周训练，不能预测录用。</p>
+<a href="#d1">回到第一天</a>　<a href="知据自学.html#p-interview-resume-面完以后决定下一步练什么" target="_blank" rel="noopener">查看评分原文</a>
+</footer>
+</div>
+</main>
+<script>
+const key='zhiju.study.week.v1';
+const boxes=[...document.querySelectorAll('input')];
+const links=[...document.querySelectorAll('nav a')];
+const notice=document.querySelector('#storage');
+function showStatus(){
+  for(const [scope,text,bar] of [
+    ['fieldset input','#total','progress'],
+    ['.required input','#requiredCount','#requiredBar'],
+    ['.optional input','#optionalCount','#optionalBar']
+  ]){
+    const done=document.querySelectorAll(scope+':checked').length;
+    const meter=document.querySelector(bar);
+    document.querySelector(text).textContent=done+' / '+meter.max;
+    meter.value=done;
+  }
+  for(const link of links){
+    const day=document.querySelector(link.hash);
+    const finished=day.querySelectorAll('.required input:checked').length;
+    link.querySelector('small').textContent=finished+'/5';
+    day.querySelector('.count').textContent=finished+' / 5';
+    day.querySelector('.optional .count').textContent=day.querySelectorAll('.optional input:checked').length+' / '+day.querySelectorAll('.optional input').length;
+    link.classList.toggle('on',link.hash===(location.hash||'#d1'));
+  }
+}
+function storageWarning(){
+  notice.textContent='浏览器未能保存或读取进度。仍可勾选，请在关闭前打印或截图留存。';
+}
+try{
+  const done=JSON.parse(localStorage.getItem(key)||'[]');
+  if(Array.isArray(done)) for(const box of boxes) box.checked=done.includes(box.id);
+}catch{storageWarning()}
+document.addEventListener('change',event=>{
+  if(!boxes.includes(event.target)) return;
+  showStatus();
+  try{localStorage.setItem(key,JSON.stringify(boxes.filter(box=>box.checked).map(box=>box.id)))}
+  catch{storageWarning()}
+});
+window.addEventListener('hashchange',showStatus);
+showStatus();
+</script>
+</body>
+</html>
