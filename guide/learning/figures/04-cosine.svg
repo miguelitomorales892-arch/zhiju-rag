@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="520" viewBox="0 0 1050 520" role="img" font-family="Microsoft YaHei, sans-serif">
+<title>在单位圆上比较三条向量和查询的夹角</title>
+<rect width="1050" height="520" rx="18" fill="#f3f7fa"/>
+<text x="40" y="52" font-size="28" font-weight="700" fill="#17374b">二维示例　方向越接近，余弦值越大</text>
+<path d="M92 120A300 300 0 0 1 392 420L92 420Z" fill="#fff" stroke="#b9c8d7" stroke-width="2"/>
+<path d="M92 240H332V420" fill="none" stroke="#508592" stroke-width="2.5" stroke-dasharray="7 5"/>
+<path d="M92 420V120" stroke="#ab5617" stroke-width="5"/><path d="M92 107l-10 19h20Z" fill="#ab5617"/>
+<path d="M92 420H392" stroke="#097a69" stroke-width="6"/><path d="M408 420l-20 -10v20Z" fill="#097a69"/>
+<path d="M92 420L332 240" stroke="#2c5caa" stroke-width="5"/><path d="M342 233l-23 4 12 16Z" fill="#2c5caa"/>
+<path d="M170 420 A78 78 0 0 0 154.4 373.2" stroke="#728299" fill="none" stroke-width="3"/>
+<g font-size="19" fill="#253e59">
+<text x="110" y="112" fill="#9b4a10">B (0, 1)</text><text x="346" y="227" fill="#254d99">C (0.8, 0.6)</text><text x="343" y="456" fill="#036c60">Q 和 A (1, 0)</text>
+<text x="36" y="450">(0, 0)</text><text x="43" y="247">0.6</text><text x="295" y="456">0.8</text><text x="177" y="402">约 37°</text>
+<text x="96" y="492">横轴代表故障重试，纵轴代表账号权限</text></g>
+<rect x="505" y="92" width="510" height="382" fill="#fff" rx="16"/>
+<g font-size="21" fill="#27475c"><text font-weight="bold" x="539" y="140">看每个点在 Q 方向上的投影</text>
+<text x="540" y="198">A　与 Q 重合</text><text x="971" y="198" text-anchor="end">1.0</text>
+<text x="540" y="275">C　横坐标为 0.8</text><text x="971" y="275" text-anchor="end">0.8</text>
+<text x="540" y="352">B　与 Q 垂直</text><text x="971" y="352" text-anchor="end">0.0</text>
+<text x="540" y="415" font-size="18">图中三条向量的长度都为 1，查询沿横轴。</text>
+<text x="540" y="445" font-size="18">改变向量长度后，要先除以长度再比较。</text></g>
+<path d="M540 218H965M540 295H965M540 372H965" stroke="#e7edf4" stroke-width="13"/>
+<path d="M540 218H965" stroke="#097a69" stroke-width="13"/><path d="M540 295H880" stroke="#2c5caa" stroke-width="13"/>
+</svg>

@@ -1,0 +1,39 @@
+{
+  "id": "synthetic-smoke-v1",
+  "purpose": "development",
+  "provenance": {
+    "kind": "offline_synthetic_demonstration",
+    "warning": "All examples are invented. Recorded response is a fixture, not a real product result."
+  },
+  "documents": [
+    {
+      "id": "nova",
+      "path": "corpus/nova.md",
+      "group": "demo",
+      "sha256": "22142703eb404266ffbd4a8671d0c5995e9642b0019f02dbd4e7c49ea7e851f1"
+    }
+  ],
+  "cases": [
+    {
+      "id": "demo-1",
+      "group": "demo",
+      "stratum": "business",
+      "label_source": "ai_assisted",
+      "turns": [
+        {
+          "question": "How often does Nova SDK 2.0 retry a failed request?",
+          "reference": "Nova SDK 2.0 retries a failed request at most twice.",
+          "qrels": {
+            "nova": 1
+          },
+          "evidence": [
+            {
+              "document": "nova",
+              "quote": "at most twice"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

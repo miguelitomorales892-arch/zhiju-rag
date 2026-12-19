@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="432" viewBox="0 0 1080 432" role="img" aria-labelledby="title desc" font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" fill="#153946">
+  <title id="title">单库实测，1,146 个片段中哪些能送到回答模型？</title>
+  <desc id="desc">向量与关键词各取至多 20 个命中，合并后复核来源，再对至多 20 个候选重排，按最终预算保留至多 5 段。80 个可答会话里，初排前 5 段找齐证据的有 77 个，重排后有 80 个，进入上下文后仍有 80 个。</desc>
+  <rect x="1" y="1" width="1078" height="430" rx="24" fill="#f5f9f8" stroke="#c6ddda" stroke-width="2"/>
+  <text x="30" y="48" font-size="29" font-weight="740">从 1,146 个片段中选出最多 5 段原文</text>
+  <text x="1050" y="47" text-anchor="end" font-size="22" fill="#45636b">单库实测 · 混合检索与重排</text>
+  <g stroke="#5a7a7b" stroke-width="3" stroke-linejoin="round" fill="none" stroke-linecap="round">
+    <path d="M184 159h17v-46h20m-7-6 7 6-7 6M201 159v50h20m-7-6 7 6-7 6"/>
+    <path d="M419 113h16v96h-16M435 159h20m-7-6 7 6-7 6"/>
+    <path d="M635 159h23m-7-6 7 6-7 6M839 159h24m-7-6 7 6-7 6"/>
+  </g>
+  <rect x="30" y="78" width="154" height="166" rx="16" fill="#123f45"/>
+  <rect x="226" y="78" width="193" height="71" rx="12" fill="#e0ebfc"/>
+  <rect x="226" y="174" width="193" height="70" rx="12" fill="#e0ebfc"/>
+  <rect x="460" y="78" width="171" height="166" rx="16" fill="#e0ebfc"/>
+  <rect x="663" y="78" width="172" height="166" rx="16" fill="#ffefd1"/>
+  <rect x="868" y="78" width="182" height="166" rx="16" fill="#d5f3e8"/>
+  <g text-anchor="middle">
+    <g fill="#fff">
+      <text x="107" y="124" font-size="22">1,000 份文档</text>
+      <text x="107" y="175" font-size="35" font-weight="740">1,146</text>
+      <text x="107" y="214" font-size="22">个片段</text>
+    </g>
+    <g fill="#245799" font-size="21" font-weight="620">
+      <text x="322" y="107">向量 · 语义相近</text>
+      <text x="322" y="135">最多 20 段</text>
+      <text x="322" y="203">BM25 · 词项匹配</text>
+      <text x="322" y="231">最多 20 段</text>
+    </g>
+    <g font-weight="720" font-size="24">
+      <text x="545" y="123" fill="#245799">RRF 融合</text>
+      <text x="749" y="123" fill="#864807">千问重排</text>
+      <text x="959" y="123" fill="#046657">组装上下文</text>
+    </g>
+    <g font-size="21">
+      <text x="545" y="168">合并同一片段</text>
+      <text x="545" y="208">回读核对原文</text>
+      <text x="749" y="168">最多 20 段</text>
+      <text x="749" y="208">按相关性排序</text>
+      <text x="959" y="168">去重、控制长度</text>
+      <text x="959" y="208" font-weight="720" fill="#046657">最多 5 段</text>
+    </g>
+  </g>
+  <path d="M30 271H1050" stroke="#b7d2cf" stroke-width="2"/>
+  <text x="30" y="311" font-size="23" font-weight="690">80 个可答会话中，有多少找齐了全部必要证据？</text>
+  <g text-anchor="middle" font-size="22" font-weight="610">
+    <rect x="30" y="334" width="312" height="68" rx="13" fill="#e0ebfc"/>
+    <text x="186" y="377" fill="#245799">初排前 5 段　77 / 80</text>
+    <rect x="384" y="334" width="312" height="68" rx="13" fill="#ffefd1"/>
+    <text x="540" y="377" fill="#864807">重排后前 5 段　80 / 80</text>
+    <rect x="738" y="334" width="312" height="68" rx="13" fill="#d5f3e8"/>
+    <text x="894" y="377" fill="#046657">送入模型　80 / 80</text>
+  </g>
+</svg>

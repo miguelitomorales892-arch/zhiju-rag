@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 539" width="1060" height="539" role="img" aria-labelledby="title desc"><title id="title">同一套问答方案，不同业务题应分开报告</title><desc id="desc">左侧为困难业务 PDF 的历史同题，右侧为冻结方案在技术文档上的本机复测。</desc><g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="1060" height="539" rx="20" fill="#F6F9FC"/>
+<rect x="0" y="0" width="8" height="539" rx="4" fill="#006D66"/>
+<text x="34" y="50" font-size="29" font-weight="700" fill="#19334B" text-anchor="start">同一套问答方案，不同业务题应分开报告</text>
+<text x="34" y="86" font-size="19" font-weight="400" fill="#45617A" text-anchor="start">左侧为困难业务 PDF 的历史同题，右侧为冻结方案在技术文档上的本机复测。</text>
+<rect x="34" y="117" width="483" height="323" rx="14" fill="#E7EFF8"/>
+<rect x="535" y="117" width="483" height="323" rx="14" fill="#DDF4EB"/>
+<text x="56" y="155" font-size="22" font-weight="700" fill="#19334B" text-anchor="start">业务 PDF  ·  84 道共同题</text>
+<text x="561" y="155" font-size="22" font-weight="700" fill="#19334B" text-anchor="start">技术手册  ·  100 个独立会话</text>
+<text x="56" y="192" font-size="18" font-weight="400" fill="#45617A" text-anchor="start">低推理，按相同原问、历史与参考配对</text>
+<text x="561" y="192" font-size="18" font-weight="400" fill="#45617A" text-anchor="start">5 个账号，单次普通问答，800 token 上限</text>
+<text x="56" y="238" font-size="19" font-weight="600" fill="#19334B" text-anchor="start">v20</text>
+<rect x="133" y="220" width="278" height="21" rx="4" fill="white"/>
+<rect x="133" y="220" width="165.47619047619048" height="21" rx="4" fill="#466C93"/>
+<text x="425" y="238" font-size="18" font-weight="600" fill="#19334B" text-anchor="start">50 / 84</text>
+<text x="56" y="280" font-size="19" font-weight="600" fill="#19334B" text-anchor="start">v21</text>
+<rect x="133" y="262" width="278" height="21" rx="4" fill="white"/>
+<rect x="133" y="262" width="185.33333333333334" height="21" rx="4" fill="#466C93"/>
+<text x="425" y="280" font-size="18" font-weight="600" fill="#19334B" text-anchor="start">56 / 84</text>
+<text x="56" y="322" font-size="19" font-weight="600" fill="#19334B" text-anchor="start">v22</text>
+<rect x="133" y="304" width="278" height="21" rx="4" fill="white"/>
+<rect x="133" y="304" width="198.57142857142858" height="21" rx="4" fill="#466C93"/>
+<text x="425" y="322" font-size="18" font-weight="600" fill="#19334B" text-anchor="start">60 / 84</text>
+<text x="56" y="364" font-size="19" font-weight="600" fill="#19334B" text-anchor="start">v23.1</text>
+<rect x="133" y="346" width="278" height="21" rx="4" fill="white"/>
+<rect x="133" y="346" width="201.88095238095238" height="21" rx="4" fill="#466C93"/>
+<text x="425" y="364" font-size="18" font-weight="600" fill="#19334B" text-anchor="start">61 / 84</text>
+<text x="561" y="238" font-size="18" font-weight="600" fill="#19334B" text-anchor="start">单库答对</text>
+<rect x="654" y="220" width="259" height="21" rx="4" fill="white"/>
+<rect x="654" y="220" width="246.05" height="21" rx="4" fill="#46A39B"/>
+<text x="922" y="238" font-size="17" font-weight="600" fill="#19334B" text-anchor="start">95 / 100</text>
+<text x="561" y="280" font-size="18" font-weight="600" fill="#19334B" text-anchor="start">完整通过</text>
+<rect x="654" y="262" width="259" height="21" rx="4" fill="white"/>
+<rect x="654" y="262" width="235.69" height="21" rx="4" fill="#006D66"/>
+<text x="922" y="280" font-size="17" font-weight="600" fill="#19334B" text-anchor="start">91 / 100</text>
+<text x="561" y="322" font-size="18" font-weight="600" fill="#19334B" text-anchor="start">双库答对</text>
+<rect x="654" y="304" width="259" height="21" rx="4" fill="white"/>
+<rect x="654" y="304" width="243.46" height="21" rx="4" fill="#46A39B"/>
+<text x="922" y="322" font-size="17" font-weight="600" fill="#19334B" text-anchor="start">94 / 100</text>
+<text x="561" y="364" font-size="18" font-weight="600" fill="#19334B" text-anchor="start">完整通过</text>
+<rect x="654" y="346" width="259" height="21" rx="4" fill="white"/>
+<rect x="654" y="346" width="238.28" height="21" rx="4" fill="#006D66"/>
+<text x="922" y="364" font-size="17" font-weight="600" fill="#19334B" text-anchor="start">92 / 100</text>
+<text x="56" y="413" font-size="18" font-weight="600" fill="#954718" text-anchor="start">最近两版跨页题均完整通过 13 / 27</text>
+<text x="561" y="413" font-size="18" font-weight="600" fill="#006D66" text-anchor="start">必须两库联合取证的 21 题中，20 题完整通过</text>
+<text x="34" y="482" font-size="20" font-weight="700" fill="#19334B" text-anchor="start">为什么不画一条从 61 到 95 的上升曲线？</text>
+<text x="34" y="516" font-size="18" font-weight="400" fill="#45617A" text-anchor="start">资料、问题类型、输出预算和分母都变了。两组结果分别回答该场景中的表现，不能相减估算收益。</text>
+</g></svg>

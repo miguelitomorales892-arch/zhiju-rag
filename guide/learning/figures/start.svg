@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 658" width="1080" height="658" role="img" aria-labelledby="title desc" font-family="Microsoft YaHei UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+  <title id="title">从手册第 9 行到一条有依据的回答</title>
+  <desc id="desc">资料经过审批和切分才能被找到。问题补全后找到星桥网关的 503 规则。若四次请求均失败，每次重试前等五秒，三次重试加一次首次请求，共四次请求。程序核对引用编号，读者还要核对事实。</desc>
+  <defs>
+    <marker id="tip" orient="auto" markerWidth="8" markerHeight="8" refX="6.5" refY="3.5">
+      <path d="M0 0 7 3.5 0 7 2 3.5Z" fill="#527180"/>
+    </marker>
+  </defs>
+  <rect width="1080" height="658" rx="20" fill="#f1f6f7"/>
+  <g fill="#17364a" font-weight="700">
+    <text x="35" y="52" font-size="32">「那 503 呢？」先找到依据，再核对数字</text>
+    <text x="36" y="104" font-size="21" fill="#006c64">01　资料更新时</text>
+    <text x="36" y="258" font-size="21" fill="#284e89">02　同事提问时</text>
+  </g>
+  <g fill="#fff" stroke="#bfd4d8" stroke-width="1.5">
+    <rect x="36" y="120" width="284" height="93" rx="10"/>
+    <rect x="395" y="120" width="291" height="93" rx="10"/>
+    <rect x="760" y="120" width="284" height="93" rx="10" fill="#d9f1eb"/>
+    <rect x="36" y="274" width="284" height="94" rx="10"/>
+    <rect x="395" y="274" width="291" height="94" rx="10"/>
+    <rect x="760" y="274" width="284" height="94" rx="10" fill="#e0ebfa"/>
+  </g>
+  <g fill="none" stroke-width="3" stroke="#527180" marker-end="url(#tip)">
+    <path d="M327 167H386"/><path d="M693 167H751"/>
+    <path d="M327 321H386"/><path d="M693 321H751"/>
+    <path d="M902 218V266"/>
+  </g>
+  <g font-size="23" font-weight="700" text-anchor="middle" fill="#17364a">
+    <text x="178" y="157">提交星桥手册</text><text x="541" y="157">按标题切分</text><text x="902" y="157">建好索引，发布</text>
+    <text x="178" y="311">接着 401 追问</text><text x="541" y="311">补清对象再查</text><text x="902" y="311">找到第 8～10 行</text>
+  </g>
+  <g font-size="19" text-anchor="middle" fill="#3c586b">
+    <text x="178" y="192">审批通过，读出原文</text><text x="541" y="192">保留标题、文字与行号</text><text x="902" y="192">第 9 行的规则可以被查到</text>
+    <text x="178" y="346">「那 503 呢？」</text><text x="541" y="346">星桥网关 · HTTP 503</text><text x="902" y="346">本轮给这个片段编号 E1</text>
+  </g>
+  <rect x="36" y="397" width="1008" height="230" rx="12" fill="#fff"/>
+  <text x="60" y="438" fill="#8f4f08" font-size="22" font-weight="700">03　对照第 9 行，假设一直失败且用完所有重试</text>
+  <g stroke="#c48135" fill="none" stroke-dasharray="5 6" stroke-width="3">
+    <path d="M153 495H372M437 495H646M710 495H929"/>
+  </g>
+  <g fill="#087568">
+    <circle cx="120" cy="495" r="28" fill="#264d66"/><circle cx="400" cy="495" r="28"/>
+    <circle cx="680" cy="495" r="28"/><circle cx="960" cy="495" r="28"/>
+  </g>
+  <g text-anchor="middle" font-size="22" fill="#fff" font-weight="700">
+    <text x="120" y="503">0</text><text x="400" y="503">1</text><text x="680" y="503">2</text><text x="960" y="503">3</text>
+  </g>
+  <g text-anchor="middle" fill="#8f4f08" font-size="18">
+    <text x="260" y="481">等 5 秒</text><text x="540" y="481">等 5 秒</text><text x="820" y="481">等 5 秒</text>
+  </g>
+  <g text-anchor="middle" fill="#17364a" font-size="20">
+    <text x="120" y="554">首次请求</text><text x="400" y="554">第 1 次重试</text><text x="680" y="554">第 2 次重试</text><text x="960" y="554">第 3 次重试</text>
+    <text x="540" y="601" fill="#006c64" font-weight="700">一共发出 4 次请求，重试 3 次。等待合计 15 秒，另加每次请求本身的耗时。</text>
+  </g>
+</svg>

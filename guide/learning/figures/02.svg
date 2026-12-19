@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" role="img" aria-labelledby="title description">
+<title id="title">知识库接口的四个检查点</title>
+<desc id="description">假设使用脚本访问知识库，按每一行的输入预测结果。出错即返回，无需执行后续业务。</desc>
+
+<rect width="1200" height="800" rx="22" fill="#f6f9fb"/>
+<rect width="1200" height="138" rx="22" fill="#17364b"/>
+<rect y="95" width="1200" height="43" fill="#17364b"/>
+<text font-size="35" font-weight="700" x="43" y="60" text-anchor="start" fill="#ffffff">02   /   知识库接口的四个检查点</text>
+<text font-size="22" font-weight="400" x="45" y="105" text-anchor="start" fill="#d7e9ef">假设使用脚本访问知识库，按每一行的输入预测结果。出错即返回，无需执行后续业务。</text>
+<text font-size="23" font-weight="700" x="42" y="184" text-anchor="start" fill="#086258">输入或操作</text>
+<text font-size="23" font-weight="700" x="428" y="184" text-anchor="start" fill="#2b5196">程序依据</text>
+<text font-size="23" font-weight="700" x="814" y="184" text-anchor="start" fill="#904b0a">可观察的结果</text>
+<rect fill="#e6f3f2" x="38" y="208" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="56" y="248" text-anchor="start" fill="#086258">没有会话令牌</text>
+<text font-size="19" font-weight="400" x="56" y="285" text-anchor="start" fill="#20364b">GET /knowledge-bases</text><path fill="none" stroke="#708797" stroke-width="3" d="M 393 258 h24 m-9 -8 l9 8 -9 8"/>
+<rect fill="#eaf0fb" x="424" y="208" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="442" y="248" text-anchor="start" fill="#2b5196">get_token</text>
+<text font-size="19" font-weight="400" x="442" y="285" text-anchor="start" fill="#20364b">检查身份凭据</text><path fill="none" stroke="#708797" stroke-width="3" d="M 779 258 h24 m-9 -8 l9 8 -9 8"/>
+<rect fill="#fff0d9" x="810" y="208" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="828" y="248" text-anchor="start" fill="#904b0a">401  请先登录</text>
+<text font-size="19" font-weight="400" x="828" y="285" text-anchor="start" fill="#20364b">WWW-Authenticate 为 Bearer</text>
+<rect fill="#e6f3f2" x="38" y="334" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="56" y="374" text-anchor="start" fill="#086258">成员已经登录</text>
+<text font-size="19" font-weight="400" x="56" y="411" text-anchor="start" fill="#20364b">请求创建知识库</text><path fill="none" stroke="#708797" stroke-width="3" d="M 393 384 h24 m-9 -8 l9 8 -9 8"/>
+<rect fill="#eaf0fb" x="424" y="334" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="442" y="374" text-anchor="start" fill="#2b5196">get_admin</text>
+<text font-size="19" font-weight="400" x="442" y="411" text-anchor="start" fill="#20364b">从数据库核对当前角色</text><path fill="none" stroke="#708797" stroke-width="3" d="M 779 384 h24 m-9 -8 l9 8 -9 8"/>
+<rect fill="#fff0d9" x="810" y="334" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="828" y="374" text-anchor="start" fill="#904b0a">403  权限不足</text>
+<text font-size="19" font-weight="400" x="828" y="411" text-anchor="start" fill="#20364b">该用户没有建库权限</text>
+<rect fill="#e6f3f2" x="38" y="460" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="56" y="500" text-anchor="start" fill="#086258">管理员申请建库</text>
+<text font-size="19" font-weight="400" x="56" y="537" text-anchor="start" fill="#20364b">名称与某个归档库相同</text><path fill="none" stroke="#708797" stroke-width="3" d="M 393 510 h24 m-9 -8 l9 8 -9 8"/>
+<rect fill="#eaf0fb" x="424" y="460" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="442" y="500" text-anchor="start" fill="#2b5196">事务中的唯一约束</text>
+<text font-size="19" font-weight="400" x="442" y="537" text-anchor="start" fill="#20364b">归档后仍占用这个名称</text><path fill="none" stroke="#708797" stroke-width="3" d="M 779 510 h24 m-9 -8 l9 8 -9 8"/>
+<rect fill="#fff0d9" x="810" y="460" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="828" y="500" text-anchor="start" fill="#904b0a">409  名称冲突</text>
+<text font-size="19" font-weight="400" x="828" y="537" text-anchor="start" fill="#20364b">本次新增操作回滚</text>
+<rect fill="#e6f3f2" x="38" y="586" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="56" y="626" text-anchor="start" fill="#086258">成员正常查询列表</text>
+<text font-size="19" font-weight="400" x="56" y="663" text-anchor="start" fill="#20364b">从第 1 条开始，最多取 2 条</text><path fill="none" stroke="#708797" stroke-width="3" d="M 393 636 h24 m-9 -8 l9 8 -9 8"/>
+<rect fill="#eaf0fb" x="424" y="586" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="442" y="626" text-anchor="start" fill="#2b5196">list_knowledge_bases</text>
+<text font-size="19" font-weight="400" x="442" y="663" text-anchor="start" fill="#20364b">先按状态过滤，再排序分页</text><path fill="none" stroke="#708797" stroke-width="3" d="M 779 636 h24 m-9 -8 l9 8 -9 8"/>
+<rect fill="#fff0d9" x="810" y="586" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="828" y="626" text-anchor="start" fill="#904b0a">200  返回数组</text>
+<text font-size="19" font-weight="400" x="828" y="663" text-anchor="start" fill="#20364b">只包含当前开放的库</text>
+<rect x="38" y="718" width="1122" height="58" rx="10" fill="#17364b"/>
+<text font-size="20" font-weight="500" x="58" y="755" text-anchor="start" fill="#f7fbfc">检查点    API 入口检查身份，业务查询约束资源范围，关键写事务再核验角色，数据库约束防止并发冲突。</text>
+</svg>

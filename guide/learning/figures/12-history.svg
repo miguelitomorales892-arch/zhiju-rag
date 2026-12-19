@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 698" width="1060" height="698" role="img" aria-labelledby="title desc"><title id="title">同样是答错，先确认在哪一步失败</title><desc id="desc">从同一轮原问和实际收到的输出开始。每一步先查记录，再决定是否进入下一步。</desc><g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="1060" height="698" rx="20" fill="#F6F9FC"/>
+<rect x="0" y="0" width="8" height="698" rx="4" fill="#006D66"/>
+<text x="34" y="50" font-size="29" font-weight="700" fill="#19334B" text-anchor="start">同样是答错，先确认在哪一步失败</text>
+<text x="34" y="86" font-size="19" font-weight="400" fill="#45617A" text-anchor="start">从同一轮原问和实际收到的输出开始。每一步先查记录，再决定是否进入下一步。</text>
+<text x="37" y="130" font-size="20" font-weight="700" fill="#19334B" text-anchor="start">检查顺序</text>
+<text x="439" y="130" font-size="20" font-weight="700" fill="#19334B" text-anchor="start">遇到问题，做什么最小实验？</text>
+<rect x="34" y="147" width="337" height="74" rx="14" fill="#DDF4EB"/>
+<text x="50" y="192" font-size="19" font-weight="600" fill="#006D66" text-anchor="start">有没有正文并且能回读？</text>
+<path transform="translate(406 184) rotate(0)" d="M-12 0 H11 M3 -8 L11 0 L3 8" stroke="#5D7D94" stroke-width="3" fill="none" stroke-linecap="round"/>
+<text x="406" y="168" font-size="15" font-weight="600" fill="#954718" text-anchor="middle">否</text>
+<rect x="439" y="147" width="579" height="74" rx="14" fill="#E8EFF7"/>
+<text x="456" y="176" font-size="19" font-weight="700" fill="#19334B" text-anchor="start">看状态和结束原因</text>
+<text x="456" y="205" font-size="18" font-weight="400" fill="#45617A" text-anchor="start">N15 先核对生成与取消顺序，用受控时序复现。</text>
+<path transform="translate(185 237) rotate(90)" d="M-12 0 H11 M3 -8 L11 0 L3 8" stroke="#5D7D94" stroke-width="3" fill="none" stroke-linecap="round"/>
+<text x="206" y="243" font-size="15" font-weight="600" fill="#006D66" text-anchor="start">是</text>
+<rect x="34" y="253" width="337" height="74" rx="14" fill="#DDF4EB"/>
+<text x="50" y="298" font-size="19" font-weight="600" fill="#006D66" text-anchor="start">候选内有全部必要原句吗？</text>
+<path transform="translate(406 290) rotate(0)" d="M-12 0 H11 M3 -8 L11 0 L3 8" stroke="#5D7D94" stroke-width="3" fill="none" stroke-linecap="round"/>
+<text x="406" y="274" font-size="15" font-weight="600" fill="#954718" text-anchor="middle">否</text>
+<rect x="439" y="253" width="579" height="74" rx="14" fill="#E8EFF7"/>
+<text x="456" y="282" font-size="19" font-weight="700" fill="#19334B" text-anchor="start">定位资料与排序</text>
+<text x="456" y="311" font-size="18" font-weight="400" fill="#45617A" text-anchor="start">先查版本、原文和切分，再看向量与关键词名次。</text>
+<path transform="translate(185 343) rotate(90)" d="M-12 0 H11 M3 -8 L11 0 L3 8" stroke="#5D7D94" stroke-width="3" fill="none" stroke-linecap="round"/>
+<text x="206" y="349" font-size="15" font-weight="600" fill="#006D66" text-anchor="start">是</text>
+<rect x="34" y="359" width="337" height="74" rx="14" fill="#DDF4EB"/>
+<text x="50" y="404" font-size="19" font-weight="600" fill="#006D66" text-anchor="start">原句最终送入模型了吗？</text>
+<path transform="translate(406 396) rotate(0)" d="M-12 0 H11 M3 -8 L11 0 L3 8" stroke="#5D7D94" stroke-width="3" fill="none" stroke-linecap="round"/>
+<text x="406" y="380" font-size="15" font-weight="600" fill="#954718" text-anchor="middle">否</text>
+<rect x="439" y="359" width="579" height="74" rx="14" fill="#E8EFF7"/>
+<text x="456" y="388" font-size="19" font-weight="700" fill="#19334B" text-anchor="start">重放选段</text>
+<text x="456" y="417" font-size="18" font-weight="400" fill="#45617A" text-anchor="start">U01 检查同一文档两个必要小节是否被分组挤掉。</text>
+<path transform="translate(185 449) rotate(90)" d="M-12 0 H11 M3 -8 L11 0 L3 8" stroke="#5D7D94" stroke-width="3" fill="none" stroke-linecap="round"/>
+<text x="206" y="455" font-size="15" font-weight="600" fill="#006D66" text-anchor="start">是</text>
+<rect x="34" y="465" width="337" height="74" rx="14" fill="#DDF4EB"/>
+<text x="50" y="510" font-size="19" font-weight="600" fill="#006D66" text-anchor="start">答案用对对象和条件了吗？</text>
+<path transform="translate(406 502) rotate(0)" d="M-12 0 H11 M3 -8 L11 0 L3 8" stroke="#5D7D94" stroke-width="3" fill="none" stroke-linecap="round"/>
+<text x="406" y="486" font-size="15" font-weight="600" fill="#954718" text-anchor="middle">否</text>
+<rect x="439" y="465" width="579" height="74" rx="14" fill="#E8EFF7"/>
+<text x="456" y="494" font-size="19" font-weight="700" fill="#19334B" text-anchor="start">对照最小反例</text>
+<text x="456" y="523" font-size="18" font-weight="400" fill="#45617A" text-anchor="start">R01 删掉第二跳，看模型会不会拿别人的属性填空。</text>
+<path transform="translate(185 555) rotate(90)" d="M-12 0 H11 M3 -8 L11 0 L3 8" stroke="#5D7D94" stroke-width="3" fill="none" stroke-linecap="round"/>
+<text x="206" y="561" font-size="15" font-weight="600" fill="#006D66" text-anchor="start">是</text>
+<rect x="34" y="571" width="337" height="74" rx="14" fill="#DDF4EB"/>
+<text x="50" y="616" font-size="19" font-weight="600" fill="#006D66" text-anchor="start">每个事实都由所引原文支持吗？</text>
+<path transform="translate(406 608) rotate(0)" d="M-12 0 H11 M3 -8 L11 0 L3 8" stroke="#5D7D94" stroke-width="3" fill="none" stroke-linecap="round"/>
+<text x="406" y="592" font-size="15" font-weight="600" fill="#954718" text-anchor="middle">否</text>
+<rect x="439" y="571" width="579" height="74" rx="14" fill="#E8EFF7"/>
+<text x="456" y="600" font-size="19" font-weight="700" fill="#19334B" text-anchor="start">逐个编号回查</text>
+<text x="456" y="629" font-size="18" font-weight="400" fill="#45617A" text-anchor="start">故意交换两份引文，观察结论正确但出处错误的情况。</text>
+</g></svg>

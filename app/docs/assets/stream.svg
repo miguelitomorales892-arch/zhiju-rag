@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="408" viewBox="0 0 1040 408" role="img" aria-labelledby="title desc" font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+  <title id="title">流式回答从进度到完整交付</title>
+  <desc id="desc">普通问答的成功路径是进度、证据、增量正文、最终回答。首字只计算实际答案。途中若返回错误或断流，已出现的文字不计为完整交付。</desc>
+  <defs>
+    <marker id="arr285c9d" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 10 6 1 11" fill="none" stroke="#285c9d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="arr06705e" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 10 6 1 11" fill="none" stroke="#06705e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <rect x="1" y="1" width="1038" height="406" rx="23" fill="#f5f9f8" stroke="#c7ddd9" stroke-width="2"/>
+  <text x="31" y="50" font-size="31" fill="#133544" font-weight="730">什么时候算收到答案？</text>
+  <text x="1008" y="49" font-size="22" fill="#48636d" font-weight="580" text-anchor="end">SSE  ·  普通问答示意</text>
+  <rect x="30" y="89" width="210" height="98" rx="15" fill="#e3eefc"/>
+  <text x="135" y="129" font-size="27" fill="#285c9d" font-weight="700" text-anchor="middle">status</text>
+  <text x="135" y="165" font-size="22" fill="#133544" font-weight="590" text-anchor="middle">显示进度</text>
+  <path d="M249 138H276" fill="none" stroke="#285c9d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr285c9d)"/>
+  <rect x="287" y="89" width="210" height="98" rx="15" fill="#e3eefc"/>
+  <text x="392" y="129" font-size="27" fill="#285c9d" font-weight="700" text-anchor="middle">evidence</text>
+  <text x="392" y="165" font-size="22" fill="#133544" font-weight="590" text-anchor="middle">收到候选证据</text>
+  <path d="M506 138H533" fill="none" stroke="#06705e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr06705e)"/>
+  <rect x="544" y="89" width="210" height="98" rx="15" fill="#ddf5ec"/>
+  <text x="649" y="129" font-size="27" fill="#06705e" font-weight="700" text-anchor="middle">delta</text>
+  <text x="649" y="165" font-size="22" fill="#133544" font-weight="590" text-anchor="middle">逐段显示正文</text>
+  <path d="M763 138H790" fill="none" stroke="#06705e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr06705e)"/>
+  <rect x="801" y="89" width="210" height="98" rx="15" fill="#ddf5ec"/>
+  <text x="906" y="129" font-size="27" fill="#06705e" font-weight="700" text-anchor="middle">done</text>
+  <text x="906" y="165" font-size="22" fill="#133544" font-weight="590" text-anchor="middle">收到最终结果</text>
+  <path d="M31 212V223H649V212" fill="none" stroke="#06705e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="340" y="260" font-size="23" fill="#06705e" font-weight="630" text-anchor="middle">从提交问题到首段正文，进度提示不计时</text>
+  <path d="M763 153v121q0 16-16 16H307q-14 0-14 15" fill="none" stroke="#a13846" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 7"/>
+  <path d="m286 298 7 8 7-8" fill="none" stroke="#a13846" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="31" y="313" width="978" height="67" rx="13" fill="#fce8e6"/>
+  <rect x="48" y="328" width="175" height="36" rx="18" fill="#a13846"/>
+<text x="135.5" y="353" font-size="21" fill="#ffffff" font-weight="650" text-anchor="middle">error 或断流</text>
+  <text x="249" y="355" font-size="22" fill="#843242" font-weight="600">出现文字后仍可能中断。评测时还要核对最终状态并从会话读回正文。</text>
+</svg>

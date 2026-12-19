@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="638" viewBox="0 0 1180 638" role="img" aria-labelledby="t d">
+<title id="t">一条回答经过两层流</title>
+<desc id="d">沿箭头读普通问答主线。第二行从右向左，底部是三种需要分清的结果。</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="7.5" refY="4.5" orient="auto"><path d="M0 1 L8 4.5 L0 8 Z" fill="#546b80"/></marker></defs>
+<rect width="1180" height="638" rx="19" fill="#f8fafc"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="45" y="48" text-anchor="start" font-size="29" fill="#142f49" font-weight="650">第 6 章    /    一条回答经过两层流</text>
+<text x="45" y="85" text-anchor="start" font-size="19" fill="#445a70" font-weight="400">沿箭头读普通问答主线。第二行从右向左，底部是三种需要分清的结果。</text>
+<path d="M378 173 H421" stroke="#546b80" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M758 173 H801" stroke="#546b80" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M970 232 V262" stroke="#546b80" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M802 322 H759" stroke="#546b80" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M422 322 H379" stroke="#546b80" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M210 381 V411" stroke="#546b80" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M590 232 V247 H400 V396 H590 V411" stroke="#546b80" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M970 381 V411" stroke="#546b80" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="45" y="117" width="330" height="112" rx="14" fill="#e5f3ef"/>
+<text x="210" y="147" text-anchor="middle" font-size="21" fill="#137560" font-weight="650">① POST /chat/stream</text>
+<text x="210" y="178" text-anchor="middle" font-size="18" fill="#22384c" font-weight="400">提交原问与库列表</text>
+<text x="210" y="205" text-anchor="middle" font-size="18" fill="#22384c" font-weight="400">鉴权、校验、占用任务名额</text>
+<rect x="425" y="117" width="330" height="112" rx="14" fill="#e5f3ef"/>
+<text x="590" y="147" text-anchor="middle" font-size="21" fill="#137560" font-weight="650">② 检索与证据选择</text>
+<text x="590" y="178" text-anchor="middle" font-size="18" fill="#22384c" font-weight="400">复查可见范围，给证据编号</text>
+<text x="590" y="205" text-anchor="middle" font-size="18" fill="#22384c" font-weight="400">发出 evidence 事件</text>
+<rect x="805" y="117" width="330" height="112" rx="14" fill="#e5f3ef"/>
+<text x="970" y="147" text-anchor="middle" font-size="21" fill="#137560" font-weight="650">③ LangChain 消息</text>
+<text x="970" y="178" text-anchor="middle" font-size="18" fill="#22384c" font-weight="400">SystemMessage 传约束</text>
+<text x="970" y="205" text-anchor="middle" font-size="18" fill="#22384c" font-weight="400">HumanMessage 传问题和依据</text>
+<rect x="805" y="266" width="330" height="112" rx="14" fill="#e7eefb"/>
+<text x="970" y="296" text-anchor="middle" font-size="21" fill="#26589b" font-weight="650">④ 模型 → 知据</text>
+<text x="970" y="327" text-anchor="middle" font-size="18" fill="#22384c" font-weight="400">ChatDeepSeek.astream</text>
+<text x="970" y="354" text-anchor="middle" font-size="18" fill="#22384c" font-weight="400">读取文本块、结束原因、用量</text>
+<rect x="425" y="266" width="330" height="112" rx="14" fill="#e7eefb"/>
+<text x="590" y="296" text-anchor="middle" font-size="21" fill="#26589b" font-weight="650">⑤ AnswerParser</text>
+<text x="590" y="327" text-anchor="middle" font-size="18" fill="#22384c" font-weight="400">等 JSON 状态头完整</text>
+<text x="590" y="354" text-anchor="middle" font-size="18" fill="#22384c" font-weight="400">合并跨包引用，保留可见正文</text>
+<rect x="45" y="266" width="330" height="112" rx="14" fill="#e7eefb"/>
+<text x="210" y="296" text-anchor="middle" font-size="21" fill="#26589b" font-weight="650">⑥ 知据 → 调用者</text>
+<text x="210" y="327" text-anchor="middle" font-size="18" fill="#22384c" font-weight="400">SSE 逐段发送 delta</text>
+<text x="210" y="354" text-anchor="middle" font-size="18" fill="#22384c" font-weight="400">完整正文再核对引用编号</text>
+<rect x="45" y="415" width="330" height="112" rx="14" fill="#f1ebfb"/>
+<text x="210" y="445" text-anchor="middle" font-size="21" fill="#624293" font-weight="650">有终态，仍要读 status</text>
+<text x="210" y="476" text-anchor="middle" font-size="18" fill="#22384c" font-weight="400">done 可为 answered</text>
+<text x="210" y="503" text-anchor="middle" font-size="18" fill="#22384c" font-weight="400">也可能是 citation_invalid</text>
+<rect x="425" y="415" width="330" height="112" rx="14" fill="#fff1dd"/>
+<text x="590" y="445" text-anchor="middle" font-size="21" fill="#985314" font-weight="650">无证据且无指代</text>
+<text x="590" y="476" text-anchor="middle" font-size="18" fill="#22384c" font-weight="400">跳过回答模型，直接返回</text>
+<text x="590" y="503" text-anchor="middle" font-size="18" fill="#22384c" font-weight="400">done · insufficient_evidence</text>
+<rect x="805" y="415" width="330" height="112" rx="14" fill="#fff1dd"/>
+<text x="970" y="445" text-anchor="middle" font-size="21" fill="#985314" font-weight="650">模型中断或异常</text>
+<text x="970" y="476" text-anchor="middle" font-size="18" fill="#22384c" font-weight="400">已有正文也可能未完成</text>
+<text x="970" y="503" text-anchor="middle" font-size="18" fill="#22384c" font-weight="400">由运行器发送 error</text>
+<rect x="45" y="559" width="1090" height="54" rx="12" fill="#173852"/>
+<text x="590" y="593" text-anchor="middle" font-size="19" fill="white" font-weight="650">判断一次回答要分别看是否收到正文、是否完整结束，以及原文能否支持结论。</text></g>
+</svg>

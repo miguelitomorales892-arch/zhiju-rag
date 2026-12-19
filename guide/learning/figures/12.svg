@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 564" width="1060" height="564" role="img" aria-labelledby="title desc"><title id="title">从召回到交付，数字在哪一步改变？</title><desc id="desc">12 月 18 日单库复测  ·  100 个独立会话  ·  箭头表示同一批问题经过的检查点</desc><g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="1060" height="564" rx="20" fill="#F6F9FC"/>
+<rect x="0" y="0" width="8" height="564" rx="4" fill="#006D66"/>
+<text x="34" y="50" font-size="29" font-weight="700" fill="#19334B" text-anchor="start">从召回到交付，数字在哪一步改变？</text>
+<text x="34" y="86" font-size="19" font-weight="400" fill="#45617A" text-anchor="start">12 月 18 日单库复测  ·  100 个独立会话  ·  箭头表示同一批问题经过的检查点</text>
+<rect x="34" y="119" width="218" height="160" rx="14" fill="#DDF4EB"/>
+<text x="143" y="155" font-size="20" font-weight="600" fill="#19334B" text-anchor="middle">有答案的问题</text>
+<text x="143" y="217" font-size="49" font-weight="700" fill="#006D66" text-anchor="middle">80</text>
+<text x="143" y="255" font-size="17" font-weight="400" fill="#45617A" text-anchor="middle">仅这一组评召回</text>
+<path transform="translate(269 197) rotate(0)" d="M-12 0 H11 M3 -8 L11 0 L3 8" stroke="#5D7D94" stroke-width="3" fill="none" stroke-linecap="round"/>
+<rect x="288" y="119" width="218" height="160" rx="14" fill="#DDF4EB"/>
+<text x="397" y="155" font-size="20" font-weight="600" fill="#19334B" text-anchor="middle">初排前五齐全</text>
+<text x="397" y="217" font-size="49" font-weight="700" fill="#006D66" text-anchor="middle">77</text>
+<text x="397" y="255" font-size="17" font-weight="400" fill="#45617A" text-anchor="middle">其余 3 题各拿到一半</text>
+<path transform="translate(523 197) rotate(0)" d="M-12 0 H11 M3 -8 L11 0 L3 8" stroke="#5D7D94" stroke-width="3" fill="none" stroke-linecap="round"/>
+<rect x="542" y="119" width="218" height="160" rx="14" fill="#DDF4EB"/>
+<text x="651" y="155" font-size="20" font-weight="600" fill="#19334B" text-anchor="middle">重排及入模齐全</text>
+<text x="651" y="217" font-size="49" font-weight="700" fill="#006D66" text-anchor="middle">80</text>
+<text x="651" y="255" font-size="17" font-weight="400" fill="#45617A" text-anchor="middle">80 题全部找齐</text>
+<path transform="translate(777 197) rotate(0)" d="M-12 0 H11 M3 -8 L11 0 L3 8" stroke="#5D7D94" stroke-width="3" fill="none" stroke-linecap="round"/>
+<rect x="796" y="119" width="218" height="160" rx="14" fill="#FFF0DD"/>
+<text x="905" y="155" font-size="20" font-weight="600" fill="#19334B" text-anchor="middle">语义答对</text>
+<text x="905" y="217" font-size="49" font-weight="700" fill="#954718" text-anchor="middle">77</text>
+<text x="905" y="255" font-size="17" font-weight="400" fill="#45617A" text-anchor="middle">材料全也可能用错</text>
+<rect x="34" y="298" width="980" height="58" rx="14" fill="#E8EFF7"/>
+<text x="50" y="335" font-size="20" font-weight="400" fill="#19334B" text-anchor="start">资料不足的 20 个会话另算，其中 18 个正确说明缺口。</text>
+<text x="990" y="335" font-size="24" font-weight="700" fill="#006D66" text-anchor="end">77 + 18 = 95</text>
+<text x="34" y="401" font-size="21" font-weight="700" fill="#19334B" text-anchor="start">按会话统计整题结果</text>
+<rect x="34" y="422" width="980" height="28" rx="5" fill="#DF8551"/>
+<rect x="34" y="422" width="931" height="28" rx="5" fill="#EABB60"/>
+<rect x="34" y="422" width="892" height="28" rx="5" fill="#006D66"/>
+<rect x="34" y="478" width="17" height="17" rx="3" fill="#006D66"/>
+<text x="61" y="495" font-size="20" font-weight="600" fill="#19334B" text-anchor="start">91 个完整通过</text>
+<rect x="337" y="478" width="17" height="17" rx="3" fill="#B7791A"/>
+<text x="364" y="495" font-size="20" font-weight="600" fill="#19334B" text-anchor="start">4 个答对但引文不足</text>
+<rect x="705" y="478" width="17" height="17" rx="3" fill="#BA5A24"/>
+<text x="732" y="495" font-size="20" font-weight="600" fill="#19334B" text-anchor="start">5 个未答对或未交付</text>
+<text x="34" y="538" font-size="18" font-weight="400" fill="#45617A" text-anchor="start">初排前 5 段的必要证据平均召回为 98.125%；77/80 = 96.25% 描述的是全部证据都找齐的会话占比。</text>
+</g></svg>

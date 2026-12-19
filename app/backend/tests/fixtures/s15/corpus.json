@@ -1,0 +1,285 @@
+{
+  "description": "S15公开虚构语料；仅用于受控验收，不是产品事实",
+  "documents": [
+    {
+      "id": "dev-01-config",
+      "split": "dev",
+      "text": "# 松塔缓存 2.0 config\n\n松塔缓存 2.0 的 cache_deadline 默认值为 13 秒。\n\n松塔缓存 2.0 的监听端口为 8400。\n\n松塔缓存 2.0 的并行任务上限为 5。\n\n松塔缓存 2.0 在 ZJ-310 错误时最多重试 2 次。\n",
+      "sha256": "c3ee4b88273edb5d988f074000c2158b6b0d37762e41ce426aa77a4a8f7815c5",
+      "version": "2.0"
+    },
+    {
+      "id": "dev-01-security",
+      "split": "dev",
+      "text": "# 松塔缓存 2.0 security\n\n松塔缓存 2.0 由管理员执行重新发布；普通成员只允许查询。\n\n松塔缓存 2.0 的日志保留 17 天，到期由轮转任务清理。\n\n松塔缓存 2.0 的脱敏字段是 access_token，禁止写入日志。\n\n松塔缓存 2.0 的审批命令为 zj approve --service=1。\n",
+      "sha256": "f70b5fa997a8d0d0c7e4a81fdd999a25779b1854f49aa8e2c644a54007607da9",
+      "version": "2.0"
+    },
+    {
+      "id": "dev-01-ops",
+      "split": "dev",
+      "text": "# 松塔缓存 2.0 ops\n\n松塔缓存 2.0 出现 ZJ-310 时先检查证书有效期，再检查服务时钟。\n\n松塔缓存 2.0 完成重试仍失败时，隔离该任务并通知值班管理员。\n\n松塔缓存 2.0 发布前依次完成原文校验、权限复核和索引计数比对。\n\n松塔缓存 2.0 回退命令为 zj rollback --revision=previous。\n",
+      "sha256": "baae2d74b95b6d2e29ffdd81f4ffffb71bd0a76d5a07b83608be2b8956c6e27f",
+      "version": "2.0"
+    },
+    {
+      "id": "dev-01-legacy",
+      "split": "dev",
+      "text": "# 松塔缓存 1.0 legacy\n\n松塔缓存 1.0 的 cache_deadline 默认值为 32 秒。\n\n松塔缓存 1.0 的日志保留 25 天。\n\n松塔缓存 1.0 的监听端口为 8100。\n\n松塔缓存 1.0 不支持按版本回退，必须重新发布原文。\n",
+      "sha256": "7b6027ae6ea973ccb0c480453f9d56bdaf50e71eeac4760341b5c320de96fdab",
+      "version": "1.0"
+    },
+    {
+      "id": "dev-02-config",
+      "split": "dev",
+      "text": "# 星桥队列 2.0 config\n\n星桥队列 2.0 的 queue_deadline 默认值为 20 秒。\n\n星桥队列 2.0 的监听端口为 8411。\n\n星桥队列 2.0 的并行任务上限为 6。\n\n星桥队列 2.0 在 ZJ-311 错误时最多重试 3 次。\n",
+      "sha256": "e566a26663fc9b0446bf573576b5d17780f81561092508a54dfb53d956a68d18",
+      "version": "2.0"
+    },
+    {
+      "id": "dev-02-security",
+      "split": "dev",
+      "text": "# 星桥队列 2.0 security\n\n星桥队列 2.0 由管理员执行重新发布；普通成员只允许查询。\n\n星桥队列 2.0 的日志保留 20 天，到期由轮转任务清理。\n\n星桥队列 2.0 的脱敏字段是 access_token，禁止写入日志。\n\n星桥队列 2.0 的审批命令为 zj approve --service=2。\n",
+      "sha256": "4e350ae6efbf143d55b6d93fc7d5af6e8bf51cd3e416dfd6d71c0494b6b99084",
+      "version": "2.0"
+    },
+    {
+      "id": "dev-02-ops",
+      "split": "dev",
+      "text": "# 星桥队列 2.0 ops\n\n星桥队列 2.0 出现 ZJ-311 时先检查证书有效期，再检查服务时钟。\n\n星桥队列 2.0 完成重试仍失败时，隔离该任务并通知值班管理员。\n\n星桥队列 2.0 发布前依次完成原文校验、权限复核和索引计数比对。\n\n星桥队列 2.0 回退命令为 zj rollback --revision=previous。\n",
+      "sha256": "efc18c3171cbf30701f6afa3468cdb898198d13ffdbefc4a1d3365a3ec83f950",
+      "version": "2.0"
+    },
+    {
+      "id": "dev-02-legacy",
+      "split": "dev",
+      "text": "# 星桥队列 1.0 legacy\n\n星桥队列 1.0 的 queue_deadline 默认值为 39 秒。\n\n星桥队列 1.0 的日志保留 28 天。\n\n星桥队列 1.0 的监听端口为 8111。\n\n星桥队列 1.0 不支持按版本回退，必须重新发布原文。\n",
+      "sha256": "183d40e87175f9a7939d34f48cf9f137e67e5ca8415dd00e7f423c065ec2e561",
+      "version": "1.0"
+    },
+    {
+      "id": "dev-03-config",
+      "split": "dev",
+      "text": "# 云杉解析 2.0 config\n\n云杉解析 2.0 的 parse_deadline 默认值为 27 秒。\n\n云杉解析 2.0 的监听端口为 8422。\n\n云杉解析 2.0 的并行任务上限为 7。\n\n云杉解析 2.0 在 ZJ-312 错误时最多重试 4 次。\n",
+      "sha256": "b915384827e1fdbf1b6df9ab1ba9a88b6e1308e950d5eb643b5e0baf3470dca4",
+      "version": "2.0"
+    },
+    {
+      "id": "dev-03-security",
+      "split": "dev",
+      "text": "# 云杉解析 2.0 security\n\n云杉解析 2.0 由管理员执行重新发布；普通成员只允许查询。\n\n云杉解析 2.0 的日志保留 23 天，到期由轮转任务清理。\n\n云杉解析 2.0 的脱敏字段是 access_token，禁止写入日志。\n\n云杉解析 2.0 的审批命令为 zj approve --service=3。\n",
+      "sha256": "27c7b2484d6fb8a5f6743c7554391d5d42fa99008c69fba0e5dfc61408135ab8",
+      "version": "2.0"
+    },
+    {
+      "id": "dev-03-ops",
+      "split": "dev",
+      "text": "# 云杉解析 2.0 ops\n\n云杉解析 2.0 出现 ZJ-312 时先检查证书有效期，再检查服务时钟。\n\n云杉解析 2.0 完成重试仍失败时，隔离该任务并通知值班管理员。\n\n云杉解析 2.0 发布前依次完成原文校验、权限复核和索引计数比对。\n\n云杉解析 2.0 回退命令为 zj rollback --revision=previous。\n",
+      "sha256": "0901cd714a15724049f0a14ae3ec73d72276b83d5c088969eebec2bb1e32c89b",
+      "version": "2.0"
+    },
+    {
+      "id": "dev-03-legacy",
+      "split": "dev",
+      "text": "# 云杉解析 1.0 legacy\n\n云杉解析 1.0 的 parse_deadline 默认值为 46 秒。\n\n云杉解析 1.0 的日志保留 31 天。\n\n云杉解析 1.0 的监听端口为 8122。\n\n云杉解析 1.0 不支持按版本回退，必须重新发布原文。\n",
+      "sha256": "0a4cd9611e7a96003e6854e99c7b119b84918d0b9d60332116e410d829a07255",
+      "version": "1.0"
+    },
+    {
+      "id": "dev-04-config",
+      "split": "dev",
+      "text": "# 海湾存储 2.0 config\n\n海湾存储 2.0 的 store_deadline 默认值为 34 秒。\n\n海湾存储 2.0 的监听端口为 8433。\n\n海湾存储 2.0 的并行任务上限为 8。\n\n海湾存储 2.0 在 ZJ-313 错误时最多重试 5 次。\n",
+      "sha256": "44c541053a679f77a16d3705d50b05bb3e8105b0f0e5078580af874780322fb5",
+      "version": "2.0"
+    },
+    {
+      "id": "dev-04-security",
+      "split": "dev",
+      "text": "# 海湾存储 2.0 security\n\n海湾存储 2.0 由管理员执行重新发布；普通成员只允许查询。\n\n海湾存储 2.0 的日志保留 26 天，到期由轮转任务清理。\n\n海湾存储 2.0 的脱敏字段是 access_token，禁止写入日志。\n\n海湾存储 2.0 的审批命令为 zj approve --service=4。\n",
+      "sha256": "a5540fc08a45743bdd24486c5075b02bd215db5a64a5f8308e9676d89712f48c",
+      "version": "2.0"
+    },
+    {
+      "id": "dev-04-ops",
+      "split": "dev",
+      "text": "# 海湾存储 2.0 ops\n\n海湾存储 2.0 出现 ZJ-313 时先检查证书有效期，再检查服务时钟。\n\n海湾存储 2.0 完成重试仍失败时，隔离该任务并通知值班管理员。\n\n海湾存储 2.0 发布前依次完成原文校验、权限复核和索引计数比对。\n\n海湾存储 2.0 回退命令为 zj rollback --revision=previous。\n",
+      "sha256": "9a4f88f9d382124a4f38a5a2d1bf2d27e752246002cc6b7a406710fd794a725a",
+      "version": "2.0"
+    },
+    {
+      "id": "dev-04-legacy",
+      "split": "dev",
+      "text": "# 海湾存储 1.0 legacy\n\n海湾存储 1.0 的 store_deadline 默认值为 53 秒。\n\n海湾存储 1.0 的日志保留 34 天。\n\n海湾存储 1.0 的监听端口为 8133。\n\n海湾存储 1.0 不支持按版本回退，必须重新发布原文。\n",
+      "sha256": "ce67d6ab3f347fb0695f82c1b91c34d99856245bdec2bd8db8a70ea0a79056ea",
+      "version": "1.0"
+    },
+    {
+      "id": "dev-05-config",
+      "split": "dev",
+      "text": "# 青禾检索 2.0 config\n\n青禾检索 2.0 的 search_deadline 默认值为 41 秒。\n\n青禾检索 2.0 的监听端口为 8444。\n\n青禾检索 2.0 的并行任务上限为 9。\n\n青禾检索 2.0 在 ZJ-314 错误时最多重试 6 次。\n",
+      "sha256": "9e7d7a45a0166755a117bcd9d387b8ff498f95b49e74d280e1e4f92286292f0a",
+      "version": "2.0"
+    },
+    {
+      "id": "dev-05-security",
+      "split": "dev",
+      "text": "# 青禾检索 2.0 security\n\n青禾检索 2.0 由管理员执行重新发布；普通成员只允许查询。\n\n青禾检索 2.0 的日志保留 29 天，到期由轮转任务清理。\n\n青禾检索 2.0 的脱敏字段是 access_token，禁止写入日志。\n\n青禾检索 2.0 的审批命令为 zj approve --service=5。\n",
+      "sha256": "a36edb09acf46319c23ac0a9ff40b9cb0ba62df14067e29bce83403a0114aa4b",
+      "version": "2.0"
+    },
+    {
+      "id": "dev-05-ops",
+      "split": "dev",
+      "text": "# 青禾检索 2.0 ops\n\n青禾检索 2.0 出现 ZJ-314 时先检查证书有效期，再检查服务时钟。\n\n青禾检索 2.0 完成重试仍失败时，隔离该任务并通知值班管理员。\n\n青禾检索 2.0 发布前依次完成原文校验、权限复核和索引计数比对。\n\n青禾检索 2.0 回退命令为 zj rollback --revision=previous。\n",
+      "sha256": "be7a455c8859eda4ffa880e505c936af0002658f89e697cb9b14b451cbf16294",
+      "version": "2.0"
+    },
+    {
+      "id": "dev-05-legacy",
+      "split": "dev",
+      "text": "# 青禾检索 1.0 legacy\n\n青禾检索 1.0 的 search_deadline 默认值为 60 秒。\n\n青禾检索 1.0 的日志保留 37 天。\n\n青禾检索 1.0 的监听端口为 8144。\n\n青禾检索 1.0 不支持按版本回退，必须重新发布原文。\n",
+      "sha256": "ca6b9c6e99acddf61f2496bfc307dd0a5ab15dd978de5255459d064701f97e01",
+      "version": "1.0"
+    },
+    {
+      "id": "acceptance-06-config",
+      "split": "acceptance",
+      "text": "# 晨光部署 2.0 config\n\n晨光部署 2.0 的 deploy_deadline 默认值为 48 秒。\n\n晨光部署 2.0 的监听端口为 8455。\n\n晨光部署 2.0 的并行任务上限为 10。\n\n晨光部署 2.0 在 ZJ-315 错误时最多重试 7 次。\n",
+      "sha256": "69473b49eac8393b7185ca4afaf2e8c66d5978b1718eb2e82cd81ef760ee897b",
+      "version": "2.0"
+    },
+    {
+      "id": "acceptance-06-security",
+      "split": "acceptance",
+      "text": "# 晨光部署 2.0 security\n\n晨光部署 2.0 由管理员执行重新发布；普通成员只允许查询。\n\n晨光部署 2.0 的日志保留 32 天，到期由轮转任务清理。\n\n晨光部署 2.0 的脱敏字段是 access_token，禁止写入日志。\n\n晨光部署 2.0 的审批命令为 zj approve --service=6。\n",
+      "sha256": "c4b66de727ed147451818d021f266b3c01dcb1d28529f1d68280c3303e68e1bd",
+      "version": "2.0"
+    },
+    {
+      "id": "acceptance-06-ops",
+      "split": "acceptance",
+      "text": "# 晨光部署 2.0 ops\n\n晨光部署 2.0 出现 ZJ-315 时先检查证书有效期，再检查服务时钟。\n\n晨光部署 2.0 完成重试仍失败时，隔离该任务并通知值班管理员。\n\n晨光部署 2.0 发布前依次完成原文校验、权限复核和索引计数比对。\n\n晨光部署 2.0 回退命令为 zj rollback --revision=previous。\n",
+      "sha256": "88a76e8dff07fa17a1440cab219dd0290684678bf144dbba91d8b1ec2f100989",
+      "version": "2.0"
+    },
+    {
+      "id": "acceptance-06-legacy",
+      "split": "acceptance",
+      "text": "# 晨光部署 1.0 legacy\n\n晨光部署 1.0 的 deploy_deadline 默认值为 67 秒。\n\n晨光部署 1.0 的日志保留 40 天。\n\n晨光部署 1.0 的监听端口为 8155。\n\n晨光部署 1.0 不支持按版本回退，必须重新发布原文。\n",
+      "sha256": "56e7c63deb2449ca8ab56c80779d7f1788b53446d48f7d44c283f0afd45bf85f",
+      "version": "1.0"
+    },
+    {
+      "id": "acceptance-07-config",
+      "split": "acceptance",
+      "text": "# 远帆复制 2.0 config\n\n远帆复制 2.0 的 replica_deadline 默认值为 55 秒。\n\n远帆复制 2.0 的监听端口为 8466。\n\n远帆复制 2.0 的并行任务上限为 11。\n\n远帆复制 2.0 在 ZJ-316 错误时最多重试 8 次。\n",
+      "sha256": "1908f808759b7ef55458d5b295da12ff7ec096bd146c481bcc12a3dfa24de392",
+      "version": "2.0"
+    },
+    {
+      "id": "acceptance-07-security",
+      "split": "acceptance",
+      "text": "# 远帆复制 2.0 security\n\n远帆复制 2.0 由管理员执行重新发布；普通成员只允许查询。\n\n远帆复制 2.0 的日志保留 35 天，到期由轮转任务清理。\n\n远帆复制 2.0 的脱敏字段是 access_token，禁止写入日志。\n\n远帆复制 2.0 的审批命令为 zj approve --service=7。\n",
+      "sha256": "2ad3b0f5cec289ca6588e9f0b733f459bb3514aeaa03d14460110731a9eba949",
+      "version": "2.0"
+    },
+    {
+      "id": "acceptance-07-ops",
+      "split": "acceptance",
+      "text": "# 远帆复制 2.0 ops\n\n远帆复制 2.0 出现 ZJ-316 时先检查证书有效期，再检查服务时钟。\n\n远帆复制 2.0 完成重试仍失败时，隔离该任务并通知值班管理员。\n\n远帆复制 2.0 发布前依次完成原文校验、权限复核和索引计数比对。\n\n远帆复制 2.0 回退命令为 zj rollback --revision=previous。\n",
+      "sha256": "88306b5eafa28167c1b9328d0cb1d4da06c59e967b69b7cdfd2da29c5cec8cc5",
+      "version": "2.0"
+    },
+    {
+      "id": "acceptance-07-legacy",
+      "split": "acceptance",
+      "text": "# 远帆复制 1.0 legacy\n\n远帆复制 1.0 的 replica_deadline 默认值为 74 秒。\n\n远帆复制 1.0 的日志保留 43 天。\n\n远帆复制 1.0 的监听端口为 8166。\n\n远帆复制 1.0 不支持按版本回退，必须重新发布原文。\n",
+      "sha256": "d20180f383e8b3ad4023284e699d1372301425e89cde393e2010b7c08e8d68a8",
+      "version": "1.0"
+    },
+    {
+      "id": "acceptance-08-config",
+      "split": "acceptance",
+      "text": "# 铜铃审计 2.0 config\n\n铜铃审计 2.0 的 audit_deadline 默认值为 62 秒。\n\n铜铃审计 2.0 的监听端口为 8477。\n\n铜铃审计 2.0 的并行任务上限为 12。\n\n铜铃审计 2.0 在 ZJ-317 错误时最多重试 9 次。\n",
+      "sha256": "3f7df9beb69c69d19bb2b3fbdcd53f99a96821120ba824c9b8b9e75d673b7fdb",
+      "version": "2.0"
+    },
+    {
+      "id": "acceptance-08-security",
+      "split": "acceptance",
+      "text": "# 铜铃审计 2.0 security\n\n铜铃审计 2.0 由管理员执行重新发布；普通成员只允许查询。\n\n铜铃审计 2.0 的日志保留 38 天，到期由轮转任务清理。\n\n铜铃审计 2.0 的脱敏字段是 access_token，禁止写入日志。\n\n铜铃审计 2.0 的审批命令为 zj approve --service=8。\n",
+      "sha256": "83190c81486d475a9ac251c3ebd1616d43eaad7c7e7066d4669110ae93997e93",
+      "version": "2.0"
+    },
+    {
+      "id": "acceptance-08-ops",
+      "split": "acceptance",
+      "text": "# 铜铃审计 2.0 ops\n\n铜铃审计 2.0 出现 ZJ-317 时先检查证书有效期，再检查服务时钟。\n\n铜铃审计 2.0 完成重试仍失败时，隔离该任务并通知值班管理员。\n\n铜铃审计 2.0 发布前依次完成原文校验、权限复核和索引计数比对。\n\n铜铃审计 2.0 回退命令为 zj rollback --revision=previous。\n",
+      "sha256": "35d239958b8ab381daee10416ef24ffd8419aae258ece4e9ace468024ef6c8b9",
+      "version": "2.0"
+    },
+    {
+      "id": "acceptance-08-legacy",
+      "split": "acceptance",
+      "text": "# 铜铃审计 1.0 legacy\n\n铜铃审计 1.0 的 audit_deadline 默认值为 81 秒。\n\n铜铃审计 1.0 的日志保留 46 天。\n\n铜铃审计 1.0 的监听端口为 8177。\n\n铜铃审计 1.0 不支持按版本回退，必须重新发布原文。\n",
+      "sha256": "8b26012bd4c14e1e4bd6c16952073c38168a7e4fb096284d6ad9c99d22ab468b",
+      "version": "1.0"
+    },
+    {
+      "id": "acceptance-09-config",
+      "split": "acceptance",
+      "text": "# 白鹭导出 2.0 config\n\n白鹭导出 2.0 的 export_deadline 默认值为 69 秒。\n\n白鹭导出 2.0 的监听端口为 8488。\n\n白鹭导出 2.0 的并行任务上限为 13。\n\n白鹭导出 2.0 在 ZJ-318 错误时最多重试 10 次。\n",
+      "sha256": "b3057c5e300062c362a5188e982206402af37d34d174a07301deccff2bbbc6e0",
+      "version": "2.0"
+    },
+    {
+      "id": "acceptance-09-security",
+      "split": "acceptance",
+      "text": "# 白鹭导出 2.0 security\n\n白鹭导出 2.0 由管理员执行重新发布；普通成员只允许查询。\n\n白鹭导出 2.0 的日志保留 41 天，到期由轮转任务清理。\n\n白鹭导出 2.0 的脱敏字段是 access_token，禁止写入日志。\n\n白鹭导出 2.0 的审批命令为 zj approve --service=9。\n",
+      "sha256": "0c049adf1bc2d4b8b0c431e2a14d943012744f93bf0acfed142a70ac1e6de7e3",
+      "version": "2.0"
+    },
+    {
+      "id": "acceptance-09-ops",
+      "split": "acceptance",
+      "text": "# 白鹭导出 2.0 ops\n\n白鹭导出 2.0 出现 ZJ-318 时先检查证书有效期，再检查服务时钟。\n\n白鹭导出 2.0 完成重试仍失败时，隔离该任务并通知值班管理员。\n\n白鹭导出 2.0 发布前依次完成原文校验、权限复核和索引计数比对。\n\n白鹭导出 2.0 回退命令为 zj rollback --revision=previous。\n",
+      "sha256": "86ed3d5b49446f6711670d383cc5ab5f024dd68f26618d5f31af73b669868342",
+      "version": "2.0"
+    },
+    {
+      "id": "acceptance-09-legacy",
+      "split": "acceptance",
+      "text": "# 白鹭导出 1.0 legacy\n\n白鹭导出 1.0 的 export_deadline 默认值为 88 秒。\n\n白鹭导出 1.0 的日志保留 49 天。\n\n白鹭导出 1.0 的监听端口为 8188。\n\n白鹭导出 1.0 不支持按版本回退，必须重新发布原文。\n",
+      "sha256": "5f5411bbb6441041b8325da26135a7ce878f9160eabbd80ecd7b05deb7c6ccbe",
+      "version": "1.0"
+    },
+    {
+      "id": "acceptance-10-config",
+      "split": "acceptance",
+      "text": "# 北辰恢复 2.0 config\n\n北辰恢复 2.0 的 restore_deadline 默认值为 76 秒。\n\n北辰恢复 2.0 的监听端口为 8499。\n\n北辰恢复 2.0 的并行任务上限为 14。\n\n北辰恢复 2.0 在 ZJ-319 错误时最多重试 11 次。\n",
+      "sha256": "90fcb12dfb9b115f6cba4f4480d43a35c3bebb6fefe5ce0f40f0e620478bae59",
+      "version": "2.0"
+    },
+    {
+      "id": "acceptance-10-security",
+      "split": "acceptance",
+      "text": "# 北辰恢复 2.0 security\n\n北辰恢复 2.0 由管理员执行重新发布；普通成员只允许查询。\n\n北辰恢复 2.0 的日志保留 44 天，到期由轮转任务清理。\n\n北辰恢复 2.0 的脱敏字段是 access_token，禁止写入日志。\n\n北辰恢复 2.0 的审批命令为 zj approve --service=10。\n",
+      "sha256": "bf9185d746b65f180f1088eca9101840ad0caca13897dfdf712af727832c16e4",
+      "version": "2.0"
+    },
+    {
+      "id": "acceptance-10-ops",
+      "split": "acceptance",
+      "text": "# 北辰恢复 2.0 ops\n\n北辰恢复 2.0 出现 ZJ-319 时先检查证书有效期，再检查服务时钟。\n\n北辰恢复 2.0 完成重试仍失败时，隔离该任务并通知值班管理员。\n\n北辰恢复 2.0 发布前依次完成原文校验、权限复核和索引计数比对。\n\n北辰恢复 2.0 回退命令为 zj rollback --revision=previous。\n",
+      "sha256": "983700ef04082bc7719d890fe8d6a1631555a776713259d557d016295bdcf633",
+      "version": "2.0"
+    },
+    {
+      "id": "acceptance-10-legacy",
+      "split": "acceptance",
+      "text": "# 北辰恢复 1.0 legacy\n\n北辰恢复 1.0 的 restore_deadline 默认值为 95 秒。\n\n北辰恢复 1.0 的日志保留 52 天。\n\n北辰恢复 1.0 的监听端口为 8199。\n\n北辰恢复 1.0 不支持按版本回退，必须重新发布原文。\n",
+      "sha256": "9f6328912586d790d0de25a9cbb045e0bd62dd69aa2fa56c4a9a34692d766902",
+      "version": "1.0"
+    }
+  ]
+}

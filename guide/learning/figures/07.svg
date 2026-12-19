@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="638" viewBox="0 0 1180 638" role="img" aria-labelledby="t d">
+<title id="t">追问有历史，事实要重查</title>
+<desc id="d">上轮问网关 401 能否重试，本轮只说“那遇到 HTTP 503 呢？”先核对范围，再决定可以使用哪些信息。</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="7.5" refY="4.5" orient="auto"><path d="M0 1 L8 4.5 L0 8 Z" fill="#546b80"/></marker></defs>
+<rect width="1180" height="638" rx="19" fill="#f8fafc"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="45" y="48" text-anchor="start" font-size="29" fill="#142f49" font-weight="650">第 7 章    /    追问有历史，事实要重查</text>
+<text x="45" y="85" text-anchor="start" font-size="19" fill="#445a70" font-weight="400">上轮问网关 401 能否重试，本轮只说“那遇到 HTTP 503 呢？”先核对范围，再决定可以使用哪些信息。</text>
+<path d="M378 173 H421" stroke="#546b80" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M758 173 H801" stroke="#546b80" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M210 232 V262" stroke="#546b80" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M590 232 V262" stroke="#546b80" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M970 232 V262" stroke="#546b80" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M758 322 H801" stroke="#546b80" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M970 381 V411" stroke="#546b80" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M210 381 V396 H818 V411" stroke="#546b80" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M802 471 H759" stroke="#546b80" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M422 471 H379" stroke="#546b80" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="45" y="117" width="330" height="112" rx="14" fill="#e5f3ef"/>
+<text x="210" y="147" text-anchor="middle" font-size="21" fill="#137560" font-weight="650">① 会话与轮次</text>
+<text x="210" y="178" text-anchor="middle" font-size="18" fill="#22384c" font-weight="400">核对 owner_id 和检索范围</text>
+<text x="210" y="205" text-anchor="middle" font-size="18" fill="#22384c" font-weight="400">领取 running 轮次</text>
+<rect x="425" y="117" width="330" height="112" rx="14" fill="#e5f3ef"/>
+<text x="590" y="147" text-anchor="middle" font-size="21" fill="#137560" font-weight="650">② 判断能否承接</text>
+<text x="590" y="178" text-anchor="middle" font-size="18" fill="#22384c" font-weight="400">只看连续、可见的有关历史</text>
+<text x="590" y="205" text-anchor="middle" font-size="18" fill="#22384c" font-weight="400">切换范围时沿右侧分支</text>
+<rect x="805" y="117" width="330" height="112" rx="14" fill="#fff1dd"/>
+<text x="970" y="147" text-anchor="middle" font-size="21" fill="#985314" font-weight="650">范围已变更</text>
+<text x="970" y="178" text-anchor="middle" font-size="18" fill="#22384c" font-weight="400">标记 scope_changed</text>
+<text x="970" y="205" text-anchor="middle" font-size="18" fill="#22384c" font-weight="400">旧原问和候选不再带入</text>
+<rect x="45" y="266" width="330" height="112" rx="14" fill="#f1ebfb"/>
+<text x="210" y="296" text-anchor="middle" font-size="21" fill="#624293" font-weight="650">个人记忆单独筛选</text>
+<text x="210" y="327" text-anchor="middle" font-size="18" fill="#22384c" font-weight="400">本人提交的长期偏好</text>
+<text x="210" y="354" text-anchor="middle" font-size="18" fill="#22384c" font-weight="400">按相关性选出最多 3 条</text>
+<rect x="425" y="266" width="330" height="112" rx="14" fill="#e7eefb"/>
+<text x="590" y="296" text-anchor="middle" font-size="21" fill="#26589b" font-weight="650">可用的历史原问</text>
+<text x="590" y="327" text-anchor="middle" font-size="18" fill="#22384c" font-weight="400">保留网关、401 和重试动作</text>
+<text x="590" y="354" text-anchor="middle" font-size="18" fill="#22384c" font-weight="400">追问完整保留 HTTP 503</text>
+<rect x="805" y="266" width="330" height="112" rx="14" fill="#e7eefb"/>
+<text x="970" y="296" text-anchor="middle" font-size="21" fill="#26589b" font-weight="650">③ 本轮重新取证</text>
+<text x="970" y="327" text-anchor="middle" font-size="18" fill="#22384c" font-weight="400">查本次允许的库和代次</text>
+<text x="970" y="354" text-anchor="middle" font-size="18" fill="#22384c" font-weight="400">不把旧回答当作技术依据</text>
+<rect x="45" y="415" width="330" height="112" rx="14" fill="#e5f3ef"/>
+<text x="210" y="445" text-anchor="middle" font-size="21" fill="#137560" font-weight="650">⑥ 回读本轮记录</text>
+<text x="210" y="476" text-anchor="middle" font-size="18" fill="#22384c" font-weight="400">原问、检索串与证据分存</text>
+<text x="210" y="503" text-anchor="middle" font-size="18" fill="#22384c" font-weight="400">后续变化可追溯</text>
+<rect x="425" y="415" width="330" height="112" rx="14" fill="#e5f3ef"/>
+<text x="590" y="445" text-anchor="middle" font-size="21" fill="#137560" font-weight="650">⑤ finish_turn</text>
+<text x="590" y="476" text-anchor="middle" font-size="18" fill="#22384c" font-weight="400">复核范围，提交终态与来源</text>
+<text x="590" y="503" text-anchor="middle" font-size="18" fill="#22384c" font-weight="400">完成后向外转发 done</text>
+<rect x="805" y="415" width="330" height="112" rx="14" fill="#e5f3ef"/>
+<text x="970" y="445" text-anchor="middle" font-size="21" fill="#137560" font-weight="650">④ 组织消息</text>
+<text x="970" y="476" text-anchor="middle" font-size="18" fill="#22384c" font-weight="400">区分历史线索和当前证据</text>
+<text x="970" y="503" text-anchor="middle" font-size="18" fill="#22384c" font-weight="400">依照 503 对应段落组织回答</text>
+<rect x="45" y="559" width="1090" height="54" rx="12" fill="#173852"/>
+<text x="590" y="593" text-anchor="middle" font-size="19" fill="white" font-weight="650">历史解释“在问谁”，偏好指导“怎样说”，本轮文档决定“有何依据”。</text></g>
+</svg>

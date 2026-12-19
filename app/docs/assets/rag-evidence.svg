@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="546" viewBox="0 0 1080 546" role="img" aria-labelledby="title desc" font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" fill="#143842">
+  <title id="title">两轮关键词检索中，排在第一位的片段从权限错误变为连接与故障恢复</title>
+  <desc id="desc">仅索引星桥手册的四段原文，不重排。首问 401，权限错误排第一。带首问追问 503 后，连接与故障恢复排第一并编号 E1，权限错误编号 E2。回答示例引用 E1，第 9 行是依据。</desc>
+  <rect x="1" y="1" width="1078" height="544" rx="24" fill="#f5f9f8" stroke="#c6ddda" stroke-width="2"/>
+  <text x="30" y="48" font-size="30" font-weight="730">同一份手册，为什么要重新检索？</text>
+  <text x="1050" y="46" text-anchor="end" font-size="21" fill="#43636b">BM25 本地示例 · 4 段原文 · 未重排</text>
+  <g font-weight="670" font-size="24">
+    <text x="32" y="106">首问 · 星桥网关返回 HTTP 401，能自动重试吗？</text>
+    <text x="613" y="106">追问 · 那遇到 HTTP 503 呢？</text>
+  </g>
+  <g stroke-linecap="round" fill="none" stroke-width="5">
+    <path d="M457 169 C535 169 545 265 623 265" stroke="#5980be"/>
+    <path d="M457 265 C535 265 545 169 623 169" stroke="#f5f9f8" stroke-width="16"/>
+    <path d="M457 265 C535 265 545 169 623 169" stroke="#128474"/>
+  </g>
+  <g fill="#e1ebfc">
+    <rect x="30" y="130" width="437" height="78" rx="14"/>
+    <rect x="613" y="226" width="437" height="78" rx="14"/>
+  </g>
+  <g fill="#d7f4e8">
+    <rect x="30" y="226" width="437" height="78" rx="14"/>
+    <rect x="613" y="130" width="437" height="78" rx="14"/>
+  </g>
+  <g font-size="23" font-weight="690">
+    <g fill="#245799">
+      <text x="51" y="178">第 1 名</text>
+      <text x="157" y="178">401 · 权限错误</text>
+      <text x="633" y="274">E2</text>
+      <text x="699" y="274">401 · 权限错误</text>
+    </g>
+    <g fill="#046657">
+      <text x="51" y="274">第 2 名</text>
+      <text x="157" y="274">503 · 连接与故障恢复</text>
+      <text x="633" y="178">E1</text>
+      <text x="699" y="178">503 · 连接与故障恢复</text>
+    </g>
+  </g>
+  <g text-anchor="end" font-size="20" fill="#34515c">
+    <text x="1030" y="177">8–10 行</text>
+    <text x="1030" y="273">11–12 行</text>
+  </g>
+  <text x="32" y="347" font-size="22" fill="#43636b">两轮都召回 4 段。追问时，手册说明和服务启动也进入上下文，分别编号 E3、E4。</text>
+  <rect x="30" y="375" width="1020" height="141" rx="16" fill="#0b3b41"/>
+  <text x="55" y="422" font-size="22" font-weight="680" fill="#95efce">回答示例</text>
+  <text x="183" y="422" font-size="25" font-weight="620" fill="#fff">最多自动重试 3 次，每次重试前等待 5 秒。首次请求另计。</text>
+  <rect x="887" y="390" width="79" height="43" rx="11" fill="#ffe0a3"/>
+  <text x="926" y="420" font-size="23" font-weight="740" fill="#694309" text-anchor="middle">[E1]</text>
+  <path d="M926 434v32q0 10-10 10H811m10-8-10 8 10 8" stroke="#ffe0a3" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="55" y="484" font-size="22" font-weight="680" fill="#95efce">点击引用</text>
+  <text x="183" y="484" font-size="23" fill="#e5f8f1">星桥网关运维手册 · v2.0　→　第 8–10 行　→　核对第 9 行</text>
+</svg>

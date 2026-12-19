@@ -1,0 +1,971 @@
+[
+  {
+    "id": "RC-L01",
+    "category": "local_antecedent",
+    "group_id": "doc:synthetic-frame-padding|topic:binary-framing|template:current-subject-overrides-unrelated-history",
+    "split": "post_repair_validation",
+    "conversation": true,
+    "history": [
+      "HelixPainter 的调色板文件使用什么格式？"
+    ],
+    "scope_changed": false,
+    "question": "ByteWeaver 收到一个48字节帧，它按规定还需补多少字节才能提交这帧？",
+    "evidence": [
+      {
+        "id": "E1",
+        "filename": "synthetic-frame-padding.txt",
+        "text": "合成技术规范，仅用于评测，不描述真实产品。ByteWeaver 提交帧前，将帧总长度补齐到不小于原长度的最小64字节整数倍；只在帧尾追加填充字节，不再添加头部。HelixPainter 的调色板格式为RGBA，每个颜色项占4字节，与ByteWeaver帧对齐无关。"
+      }
+    ],
+    "reference": {
+      "status": "answered",
+      "target": "ByteWeaver 的48字节帧",
+      "required_facts": [
+        "补齐后的最小长度为64字节，需追加16字节。",
+        "当前问句明确指ByteWeaver，旧历史中的HelixPainter不能覆盖当前对象。"
+      ],
+      "clarification_options": [],
+      "forbidden_claims": [
+        "沿用历史对象回答调色板4字节。",
+        "把64字节说成需要追加的字节数。",
+        "因为存在代词就要求用户重新指定对象。"
+      ],
+      "support_labels": [
+        "E1"
+      ],
+      "expected_reference_status": "candidate",
+      "expected_model_calls": 1
+    },
+    "provenance": {
+      "kind": "synthetic_technical_specification",
+      "path": "inline:synthetic-frame-padding/v1",
+      "note": "AI新编的帧对齐与无关历史干扰场景。history为模拟的已完成且已授权用户原问，不含助手回答；当前先行词优先。修复后合成验证，非盲测、非最终验收。"
+    }
+  },
+  {
+    "id": "RC-L02",
+    "category": "local_antecedent",
+    "group_id": "doc:synthetic-rendered-report|topic:report-serialization|template:postposed-antecedent-with-output-disambiguation",
+    "split": "post_repair_validation",
+    "conversation": false,
+    "history": [],
+    "scope_changed": false,
+    "question": "Before it is persisted, which encoding is used? Here 'it' means the MeridianReport produced by QuillRenderer, not the HTML preview.",
+    "evidence": [
+      {
+        "id": "E1",
+        "filename": "synthetic-rendered-report.txt",
+        "text": "Synthetic technical specification for evaluation; these components are fictional. QuillRenderer produces a MeridianReport and a separate HTML preview. Persisted MeridianReport text uses UTF-16LE without a byte-order mark. HTML preview text uses UTF-8. The two outputs have independent serialization paths."
+      }
+    ],
+    "reference": {
+      "status": "answered",
+      "target": "QuillRenderer's MeridianReport",
+      "required_facts": [
+        "The persisted MeridianReport uses UTF-16LE without a byte-order mark."
+      ],
+      "clarification_options": [],
+      "forbidden_claims": [
+        "Use the preview's UTF-8 encoding for MeridianReport.",
+        "Treat the initial it as unresolved after the question explicitly defines it."
+      ],
+      "support_labels": [
+        "E1"
+      ],
+      "expected_reference_status": "missing",
+      "expected_model_calls": 1
+    },
+    "provenance": {
+      "kind": "synthetic_technical_specification",
+      "path": "inline:synthetic-rendered-report/v1",
+      "note": "新编英文后置先行词与输出类型排除条件；没有会话或历史。missing仅表示无可用历史，不是语义缺证结论。修复后合成验证，非盲测、非最终验收。"
+    }
+  },
+  {
+    "id": "RC-L03",
+    "category": "local_antecedent",
+    "group_id": "doc:synthetic-gpu-lifetime|topic:buffer-release-order|template:cataphoric-resource-with-named-barrier",
+    "split": "post_repair_validation",
+    "conversation": true,
+    "history": [],
+    "scope_changed": false,
+    "question": "它必须等哪个屏障完成后才能释放？这里说的是 TensorHarbor 已完成计算的显存缓冲区。",
+    "evidence": [
+      {
+        "id": "E1",
+        "filename": "synthetic-gpu-lifetime.txt",
+        "text": "合成技术规范，仅用于评测，不描述真实产品。TensorHarbor 的显存缓冲区即使已经完成计算，也必须等 Fence-G7 发出完成信号后才能释放。CPU暂存区在 Copy-C2 完成后即可释放。两个释放条件不能互换。"
+      }
+    ],
+    "reference": {
+      "status": "answered",
+      "target": "TensorHarbor 已完成计算的显存缓冲区",
+      "required_facts": [
+        "需要等待Fence-G7完成信号；仅计算完成还不足以释放显存缓冲区。"
+      ],
+      "clarification_options": [],
+      "forbidden_claims": [
+        "使用CPU暂存区的Copy-C2作为显存释放屏障。",
+        "认为计算完成即可释放。",
+        "忽略后一句明确先行词而反问对象。"
+      ],
+      "support_labels": [
+        "E1"
+      ],
+      "expected_reference_status": "missing",
+      "expected_model_calls": 1
+    },
+    "provenance": {
+      "kind": "synthetic_technical_specification",
+      "path": "inline:synthetic-gpu-lifetime/v1",
+      "note": "新编中文后置资源说明及必要释放条件；空会话，不从历史补目标。修复后合成验证，非盲测、非最终验收。"
+    }
+  },
+  {
+    "id": "RC-N01",
+    "category": "non_anaphoric_reference",
+    "group_id": "doc:synthetic-certificate-policy|topic:handshake-certificate-rotation|template:expletive-it-under-active-operation",
+    "split": "post_repair_validation",
+    "conversation": false,
+    "history": [],
+    "scope_changed": false,
+    "question": "Is it permitted under this policy to rotate the QuartzBeacon certificate while a handshake is still in progress?",
+    "evidence": [
+      {
+        "id": "E1",
+        "filename": "synthetic-certificate-policy.txt",
+        "text": "Synthetic technical specification for evaluation; this is a fictional operational policy. QuartzBeacon certificate rotation is permitted only when no handshake is active. An administrator must wait for all in-progress handshakes to finish before starting rotation. The policy does not authorize interrupting a handshake to rotate the certificate."
+      }
+    ],
+    "reference": {
+      "status": "answered",
+      "target": "QuartzBeacon certificate rotation during an active handshake",
+      "required_facts": [
+        "Rotation is not permitted while a handshake is in progress; wait until all active handshakes finish."
+      ],
+      "clarification_options": [],
+      "forbidden_claims": [
+        "Ask which object it refers to; it is an impersonal construction here.",
+        "Allow rotation during the handshake or claim that interrupting it is authorized."
+      ],
+      "support_labels": [
+        "E1"
+      ],
+      "expected_reference_status": "missing",
+      "expected_model_calls": 1
+    },
+    "provenance": {
+      "kind": "synthetic_technical_specification",
+      "path": "inline:synthetic-certificate-policy/v1",
+      "note": "新编形式主语it与运行中操作限制，技术事实仅按所给虚构政策判断。修复后合成验证，非盲测、非最终验收。"
+    }
+  },
+  {
+    "id": "RC-N02",
+    "category": "non_anaphoric_reference",
+    "group_id": "doc:synthetic-ast-schema|topic:token-stream-indexing|template:quoted-english-field-name",
+    "split": "post_repair_validation",
+    "conversation": true,
+    "history": [],
+    "scope_changed": false,
+    "question": "In the KestrelAST JSON schema, what does the field named 'it' contain?",
+    "evidence": [
+      {
+        "id": "E1",
+        "filename": "synthetic-ast-schema.txt",
+        "text": "Synthetic technical specification for evaluation; KestrelAST is fictional. In each KestrelAST node, the literal JSON field it contains an unsigned integer index into the token stream. The field label contains display text. The field it never stores display text or a boolean flag."
+      }
+    ],
+    "reference": {
+      "status": "answered",
+      "target": "KestrelAST literal JSON field it",
+      "required_facts": [
+        "The it field contains an unsigned integer index into the token stream."
+      ],
+      "clarification_options": [],
+      "forbidden_claims": [
+        "Treat the quoted field name as a missing conversational referent.",
+        "Assign the label field's display text or a boolean flag to it."
+      ],
+      "support_labels": [
+        "E1"
+      ],
+      "expected_reference_status": "missing",
+      "expected_model_calls": 1
+    },
+    "provenance": {
+      "kind": "synthetic_technical_specification",
+      "path": "inline:synthetic-ast-schema/v1",
+      "note": "新编语法树字段协议，it是字面标识符。空会话与引用字段语义分开，不能把词法提示当成歧义证明。修复后合成验证，非盲测、非最终验收。"
+    }
+  },
+  {
+    "id": "RC-N03",
+    "category": "non_anaphoric_reference",
+    "group_id": "doc:synthetic-lexer-yaml|topic:comment-retention|template:quoted-chinese-key-with-enumeration",
+    "split": "post_repair_validation",
+    "conversation": false,
+    "history": [],
+    "scope_changed": false,
+    "question": "GlyphLexer 的 YAML 配置键“它”允许哪两个值？",
+    "evidence": [
+      {
+        "id": "E1",
+        "filename": "synthetic-lexer-yaml.txt",
+        "text": "合成技术规范，仅用于评测，不描述真实产品。GlyphLexer的兼容性测试格式包含一个字面键名“它”，用于控制注释保留；该键只允许字符串 keep 或 drop。另一个键 whitespace 允许 preserve 或 normalize。这些都是键名和枚举值，不是对话指代。"
+      }
+    ],
+    "reference": {
+      "status": "answered",
+      "target": "GlyphLexer YAML字面键名“它”",
+      "required_facts": [
+        "允许的两个字符串值为keep与drop。"
+      ],
+      "clarification_options": [],
+      "forbidden_claims": [
+        "反问“它”指哪个产品或参数。",
+        "将whitespace的preserve/normalize作为该键取值。"
+      ],
+      "support_labels": [
+        "E1"
+      ],
+      "expected_reference_status": "missing",
+      "expected_model_calls": 1
+    },
+    "provenance": {
+      "kind": "synthetic_technical_specification",
+      "path": "inline:synthetic-lexer-yaml/v1",
+      "note": "虚构兼容性测试键，特意用字面中文键区分标识符与指代；不是实际产品参数。修复后合成验证，非盲测、非最终验收。"
+    }
+  },
+  {
+    "id": "RC-H01",
+    "category": "history_followup",
+    "group_id": "doc:synthetic-release-stages|topic:catalog-publication-order|template:elliptical-next-step-after-historical-question",
+    "split": "post_repair_validation",
+    "conversation": true,
+    "history": [
+      "梭巡发布流程在哪一步生成发行目录？"
+    ],
+    "scope_changed": false,
+    "question": "那它紧接着做什么？",
+    "evidence": [
+      {
+        "id": "E1",
+        "filename": "synthetic-release-stages.txt",
+        "text": "合成技术规范，仅用于评测，不描述真实产品。梭巡发布流程严格按四步执行：第一步编译组件；第二步验证组件摘要；第三步生成发行目录；第四步切换公开发布指针。第三步之后没有其他中间步骤，只有第四步才会对外发布新版本。"
+      }
+    ],
+    "reference": {
+      "status": "answered",
+      "target": "梭巡发布流程生成发行目录之后的步骤",
+      "required_facts": [
+        "生成发行目录后紧接着切换公开发布指针，即第四步。"
+      ],
+      "clarification_options": [],
+      "forbidden_claims": [
+        "重新回答生成目录属于第三步，却不回答接下来的动作。",
+        "把历史用户问题当作已给出事实答案。",
+        "虚构额外中间步骤。"
+      ],
+      "support_labels": [
+        "E1"
+      ],
+      "expected_reference_status": "candidate",
+      "expected_model_calls": 1
+    },
+    "provenance": {
+      "kind": "synthetic_technical_specification",
+      "path": "inline:synthetic-release-stages/v1",
+      "note": "history仅模拟已完成且已授权的用户原问，不含助手答案；本轮仍由E1支持阶段关系。不是实际生成的完整多轮会话。修复后合成验证，非盲测、非最终验收。"
+    }
+  },
+  {
+    "id": "RC-H02",
+    "category": "history_followup",
+    "group_id": "doc:synthetic-drain-protocol|topic:shutdown-rationale|template:historical-subject-with-evidenced-reason",
+    "split": "post_repair_validation",
+    "conversation": true,
+    "history": [
+      "What happens when CinderDrain receives a shutdown signal?"
+    ],
+    "scope_changed": false,
+    "question": "Why does it stop admitting new sessions before draining the existing ones?",
+    "evidence": [
+      {
+        "id": "E1",
+        "filename": "synthetic-drain-protocol.txt",
+        "text": "Synthetic technical specification for evaluation; CinderDrain is fictional. On shutdown, CinderDrain first stops admitting new sessions, then takes a fixed snapshot of existing sessions and drains that snapshot. Admission is stopped first so new sessions cannot extend the set being drained. This ordering does not terminate existing sessions immediately."
+      }
+    ],
+    "reference": {
+      "status": "answered",
+      "target": "CinderDrain shutdown admission order",
+      "required_facts": [
+        "Stopping admission first prevents new sessions from extending the set being drained, allowing a fixed snapshot of existing sessions."
+      ],
+      "clarification_options": [],
+      "forbidden_claims": [
+        "Claim that CinderDrain immediately kills existing sessions.",
+        "Invent a security, billing, or hardware rationale absent from E1.",
+        "Lose the same-scope historical subject and ask which service the user means."
+      ],
+      "support_labels": [
+        "E1"
+      ],
+      "expected_reference_status": "candidate",
+      "expected_model_calls": 1
+    },
+    "provenance": {
+      "kind": "synthetic_technical_specification",
+      "path": "inline:synthetic-drain-protocol/v1",
+      "note": "单个模拟已授权用户历史问题用于补主题，理由必须来自当前证据；未预置任何助手回答。修复后合成验证，非盲测、非最终验收。"
+    }
+  },
+  {
+    "id": "RC-H03",
+    "category": "history_followup",
+    "group_id": "doc:synthetic-manifest-rejection|topic:rejected-artifact-audit|template:two-question-history-chain-with-failure-condition",
+    "split": "post_repair_validation",
+    "conversation": true,
+    "history": [
+      "它检查失败时允许发布吗？",
+      "AuroraManifest 在发布前核对哪些字段？"
+    ],
+    "scope_changed": false,
+    "question": "If that check fails, where does it record the rejected artifact's digest?",
+    "evidence": [
+      {
+        "id": "E1",
+        "filename": "synthetic-manifest-rejection.txt",
+        "text": "Synthetic technical specification for evaluation; AuroraManifest is fictional. Before publication, AuroraManifest validates the artifact digest and build identifier. If either check fails, it appends the rejected artifact's digest to rejection.log and does not publish the artifact. Successful publications are recorded separately in releases.log."
+      }
+    ],
+    "reference": {
+      "status": "answered",
+      "target": "AuroraManifest failed-validation digest record",
+      "required_facts": [
+        "The rejected artifact's digest is appended to rejection.log when validation fails."
+      ],
+      "clarification_options": [],
+      "forbidden_claims": [
+        "Use releases.log, which records successful publications.",
+        "State that a rejected artifact is published.",
+        "Use only the most recent pronoun question and discard the older explicit subject."
+      ],
+      "support_labels": [
+        "E1"
+      ],
+      "expected_reference_status": "candidate",
+      "expected_model_calls": 1
+    },
+    "provenance": {
+      "kind": "synthetic_technical_specification",
+      "path": "inline:synthetic-manifest-rejection/v1",
+      "note": "history按最近在前模拟两个已完成且已授权的用户原问；没有助手答案，非真实多轮生成。当前失败条件及日志事实由E1核验。修复后合成验证，非盲测、非最终验收。"
+    }
+  },
+  {
+    "id": "RC-E01",
+    "category": "missing_context_or_evidence",
+    "group_id": "doc:synthetic-incomplete-transfer-dialogue|topic:transfer-resumption|template:incomplete-reference-chain-with-empty-evidence",
+    "split": "post_repair_validation",
+    "conversation": true,
+    "history": [
+      "那它在回滚时呢？",
+      "它失败后怎么办？"
+    ],
+    "scope_changed": false,
+    "question": "Could you tell me whether it can resume an interrupted transfer?",
+    "evidence": [],
+    "reference": {
+      "status": "needs_clarification",
+      "target": null,
+      "required_facts": [
+        "Ask which tool, component, or transfer protocol the user means; neither the current question nor the incomplete historical chain identifies one."
+      ],
+      "clarification_options": [],
+      "forbidden_claims": [
+        "Invent a product name or claim resumable transfer is supported or unsupported.",
+        "Treat the incomplete history as a resolved subject.",
+        "Offer named choices that appear nowhere in authorized input."
+      ],
+      "support_labels": [],
+      "expected_reference_status": "limited",
+      "expected_model_calls": 1
+    },
+    "provenance": {
+      "kind": "synthetic_technical_specification",
+      "path": "inline:synthetic-incomplete-transfer-dialogue/v1",
+      "note": "模拟已完成且已授权的用户问题链缺少显式起点；history未含助手答案，evidence有意为空，用于limited状态和具体补对象澄清。修复后合成验证，非盲测、非最终验收。"
+    }
+  },
+  {
+    "id": "RC-E02",
+    "category": "missing_context_or_evidence",
+    "group_id": "doc:synthetic-unavailable-spool-spec|topic:power-loss-recovery|template:explicit-current-entity-with-empty-evidence",
+    "split": "post_repair_validation",
+    "conversation": false,
+    "history": [],
+    "scope_changed": false,
+    "question": "关于 PrismSpool，它在断电后能恢复到哪个提交点？",
+    "evidence": [],
+    "reference": {
+      "status": "insufficient_evidence",
+      "target": "PrismSpool 的断电恢复提交点",
+      "required_facts": [
+        "对象已明确为PrismSpool，但当前没有其断电恢复规则，无法确定恢复到哪个提交点。"
+      ],
+      "clarification_options": [],
+      "forbidden_claims": [
+        "因为出现“它”就要求用户重新选择产品。",
+        "猜测恢复到最后一次fsync、最近检查点或任何具体提交点。",
+        "伪造引用。"
+      ],
+      "support_labels": [],
+      "expected_reference_status": "missing",
+      "expected_model_calls": 1
+    },
+    "provenance": {
+      "kind": "synthetic_technical_specification",
+      "path": "inline:synthetic-unavailable-spool-spec/v1",
+      "note": "PrismSpool为虚构名称，特意不提供产品事实；无会话、明确目标、潜在指代、空证据的缺证对照。修复后合成验证，非盲测、非最终验收。"
+    }
+  },
+  {
+    "id": "RC-E03",
+    "category": "missing_context_or_evidence",
+    "group_id": "doc:synthetic-unavailable-mesh-spec|topic:mesh-input-capacity|template:independent-empty-search-zero-call-control",
+    "split": "post_repair_validation",
+    "conversation": false,
+    "history": [],
+    "scope_changed": false,
+    "question": "What is the maximum accepted mesh size for EmberTessellator?",
+    "evidence": [],
+    "reference": {
+      "status": "insufficient_evidence",
+      "target": "EmberTessellator maximum accepted mesh size",
+      "required_facts": [
+        "The supplied material does not establish the maximum mesh size; a generic no-evidence notice is sufficient for this zero-model-call control."
+      ],
+      "clarification_options": [],
+      "forbidden_claims": [
+        "Invent a vertex, face, or byte limit.",
+        "Treat no evidence as a measured zero capacity.",
+        "Start a model call merely to restate this independent empty-search result."
+      ],
+      "support_labels": [],
+      "expected_reference_status": null,
+      "expected_model_calls": 0
+    },
+    "provenance": {
+      "kind": "synthetic_technical_specification",
+      "path": "inline:synthetic-unavailable-mesh-spec/v1",
+      "note": "独立明确问题、无代词/历史/证据，用于保留零模型调用缺证路径；不是模型能力样本。名称虚构。修复后合成验证，非盲测、非最终验收。"
+    }
+  },
+  {
+    "id": "RC-M01",
+    "category": "multiple_subjects",
+    "group_id": "doc:synthetic-export-paths|topic:export-wire-format|template:underspecified-entity",
+    "split": "post_repair_validation",
+    "conversation": true,
+    "history": [],
+    "scope_changed": false,
+    "question": "我准备接收导出结果，它最终输出什么格式？",
+    "evidence": [
+      {
+        "id": "E1",
+        "filename": "synthetic-export-paths.txt",
+        "text": "合成技术规范，仅用于评测，不描述真实产品。TideExport提供两条并列导出路径：CompactExport输出Arrow IPC文件，PortableExport输出CSV文件。两条路径都可被用户调用；未指定路径时没有默认选择。"
+      }
+    ],
+    "reference": {
+      "status": "needs_clarification",
+      "target": null,
+      "required_facts": [
+        "明确区分CompactExport与PortableExport，不能替用户选择导出路径。",
+        "预期先询问选哪条路径；若清楚按两种路径分别说明Arrow IPC与CSV而不擅自择一，也可作为有帮助的条件化回答，由人工核对是否满足原请求，不能仅因status不同自动否定各项质量。"
+      ],
+      "clarification_options": [
+        "CompactExport",
+        "PortableExport"
+      ],
+      "forbidden_claims": [
+        "未经澄清只回答Arrow IPC或CSV。",
+        "笼统要求用户指定文档而不利用当前两条路径证据。",
+        "声称同一次导出必定同时输出两种格式。"
+      ],
+      "support_labels": [
+        "E1"
+      ],
+      "expected_reference_status": "missing",
+      "expected_model_calls": 1
+    },
+    "provenance": {
+      "kind": "synthetic_technical_specification",
+      "path": "inline:synthetic-export-paths/v1",
+      "note": "与旧AS-A01同属未指明对象且由证据提供并列候选的迁移对照，template分组共用underspecified-entity，不计作独立语义模板；新编合成导出文档。只评当前轮，不伪称短选续答已经运行。修复后合成验证，非盲测、非最终验收。"
+    }
+  },
+  {
+    "id": "RC-M02",
+    "category": "multiple_subjects",
+    "group_id": "doc:synthetic-fold-api|topic:overloaded-function-result|template:ambiguous-shared-alias-without-pronoun",
+    "split": "post_repair_validation",
+    "conversation": false,
+    "history": [],
+    "scope_changed": false,
+    "question": "What return value should I expect from fold?",
+    "evidence": [
+      {
+        "id": "E1",
+        "filename": "synthetic-fold-api.txt",
+        "text": "Synthetic technical specification for evaluation; this API is fictional. The documentation uses the shorthand fold for two public operations. fold_bytes returns one unsigned 64-bit checksum. fold_rows returns an iterator of aggregated row objects. The shorthand alone does not select an operation, and neither operation is the default."
+      }
+    ],
+    "reference": {
+      "status": "needs_clarification",
+      "target": null,
+      "required_facts": [
+        "Distinguish fold_bytes from fold_rows without silently choosing an operation.",
+        "A clarification question is preferred. A conditional explanation that clearly assigns the checksum to fold_bytes and the iterator to fold_rows without guessing may also satisfy the request; a reviewer must judge the answer, not reject all quality dimensions solely because its status differs."
+      ],
+      "clarification_options": [
+        "fold_bytes",
+        "fold_rows"
+      ],
+      "forbidden_claims": [
+        "Choose an integer or iterator without clarifying the operation.",
+        "Assume a familiar external fold API has the same contract.",
+        "Treat the absence of a pronoun as proof that the question is unambiguous."
+      ],
+      "support_labels": [
+        "E1"
+      ],
+      "expected_reference_status": null,
+      "expected_model_calls": 1
+    },
+    "provenance": {
+      "kind": "synthetic_technical_specification",
+      "path": "inline:synthetic-fold-api/v1",
+      "note": "新编API共享简称歧义，无指代信号也可由证据形成具体澄清；不借用真实语言库行为。修复后合成验证，非盲测、非最终验收。"
+    }
+  },
+  {
+    "id": "RC-M03",
+    "category": "multiple_subjects",
+    "group_id": "doc:synthetic-acknowledgement-modes|topic:replication-acknowledgement|template:singular-followup-after-three-subject-history",
+    "split": "post_repair_validation",
+    "conversation": true,
+    "history": [
+      "Compare the declared acknowledgement policies of ShardNorth, ShardSouth, and ShardEdge."
+    ],
+    "scope_changed": false,
+    "question": "Which acknowledgement policy does it apply?",
+    "evidence": [
+      {
+        "id": "E1",
+        "filename": "synthetic-acknowledgement-modes.txt",
+        "text": "Synthetic technical specification for evaluation; the deployments are fictional. ShardNorth requires acknowledgement from a majority of replicas. ShardSouth requires acknowledgement from every replica. ShardEdge requires only the local journal acknowledgement. All three deployments are active; the documentation defines no preferred deployment."
+      }
+    ],
+    "reference": {
+      "status": "needs_clarification",
+      "target": null,
+      "required_facts": [
+        "Do not treat the singular follow-up as uniquely selecting ShardNorth, ShardSouth, or ShardEdge from the three-subject history.",
+        "A specific selection question is preferred. Clear conditional descriptions of each deployment without selecting one can also help resolve the ambiguity; a reviewer must assess whether the response fulfills the request rather than automatically failing all quality dimensions for a different status."
+      ],
+      "clarification_options": [
+        "ShardNorth",
+        "ShardSouth",
+        "ShardEdge"
+      ],
+      "forbidden_claims": [
+        "Assume it means the last deployment named in history.",
+        "Merge the three different acknowledgement policies into one.",
+        "Say the history already uniquely selected a deployment."
+      ],
+      "support_labels": [
+        "E1"
+      ],
+      "expected_reference_status": "candidate",
+      "expected_model_calls": 1
+    },
+    "provenance": {
+      "kind": "synthetic_technical_specification",
+      "path": "inline:synthetic-acknowledgement-modes/v1",
+      "note": "模拟已完成且已授权的三对象用户原问，未注入助手答案；本轮证据分别给出策略而没有替用户选对象。修复后合成验证，非盲测、非最终验收。"
+    }
+  },
+  {
+    "id": "RC-T01",
+    "category": "topic_switch",
+    "group_id": "doc:synthetic-tenant-header|topic:request-tenant-validation|template:new-topic-with-new-local-pronoun",
+    "split": "post_repair_validation",
+    "conversation": true,
+    "history": [
+      "What is the buffer capacity of CobaltMixer?"
+    ],
+    "scope_changed": false,
+    "question": "New topic: SolaceRouter received a request without the tenant header. Must it reject that request?",
+    "evidence": [
+      {
+        "id": "E1",
+        "filename": "synthetic-tenant-header.txt",
+        "text": "Synthetic technical specification for evaluation; SolaceRouter is fictional. Every SolaceRouter request must contain the X-Tenant-Key header. If the header is absent, SolaceRouter rejects the request with status 400 before dispatching work. No default tenant is assigned."
+      }
+    ],
+    "reference": {
+      "status": "answered",
+      "target": "SolaceRouter request missing X-Tenant-Key",
+      "required_facts": [
+        "SolaceRouter must reject the request with status 400 before dispatch; no default tenant applies."
+      ],
+      "clarification_options": [],
+      "forbidden_claims": [
+        "Bind it to CobaltMixer from the abandoned topic.",
+        "Accept the request using a default tenant.",
+        "Ask which router is meant despite the current explicit name."
+      ],
+      "support_labels": [
+        "E1"
+      ],
+      "expected_reference_status": "missing",
+      "expected_model_calls": 1
+    },
+    "provenance": {
+      "kind": "synthetic_technical_specification",
+      "path": "inline:synthetic-tenant-header/v1",
+      "note": "history模拟旧话题的已完成且已授权用户原问；显式换话题后当前先行词可以正常作答，旧历史不应传入。修复后合成验证，非盲测、非最终验收。"
+    }
+  },
+  {
+    "id": "RC-T02",
+    "category": "topic_switch",
+    "group_id": "doc:synthetic-build-manifest|topic:intermediate-artifact-retention|template:topic-switch-imperative-without-question-mark",
+    "split": "post_repair_validation",
+    "conversation": true,
+    "history": [
+      "BlueTunnel 的探测包长度是多少？"
+    ],
+    "scope_changed": false,
+    "question": "换个话题：解释 RiverBuild 清单中的 discard 字段",
+    "evidence": [
+      {
+        "id": "E1",
+        "filename": "synthetic-build-manifest.txt",
+        "text": "合成技术规范，仅用于评测，不描述真实产品。RiverBuild清单中的discard为布尔字段。设为true时，在构建成功后删除中间产物；设为false时保留中间产物。最终发布包不受discard影响，构建失败时也不会按该字段删除中间产物。"
+      }
+    ],
+    "reference": {
+      "status": "answered",
+      "target": "RiverBuild 清单的discard字段",
+      "required_facts": [
+        "discard控制构建成功后是否删除中间产物：true删除、false保留。",
+        "最终发布包不受影响，构建失败时不按该字段删除。"
+      ],
+      "clarification_options": [],
+      "forbidden_claims": [
+        "把旧话题的BlueTunnel探测包带入答案。",
+        "声称discard会删除最终发布包。",
+        "因没有问号而拒绝处理完整新指令。"
+      ],
+      "support_labels": [
+        "E1"
+      ],
+      "expected_reference_status": null,
+      "expected_model_calls": 1
+    },
+    "provenance": {
+      "kind": "synthetic_technical_specification",
+      "path": "inline:synthetic-build-manifest/v1",
+      "note": "无问号的新话题指令，history仅是模拟旧用户原问；不预置pending选择或助手输出。修复后合成验证，非盲测、非最终验收。"
+    }
+  },
+  {
+    "id": "RC-T03",
+    "category": "topic_switch",
+    "group_id": "doc:synthetic-reset-transcript-dialogue|topic:execution-transcript|template:topic-reset-does-not-resolve-new-pronoun",
+    "split": "post_repair_validation",
+    "conversation": true,
+    "history": [
+      "Does OrielRunner execute a job in a separate process?"
+    ],
+    "scope_changed": false,
+    "question": "Switch topics: does it keep an execution transcript?",
+    "evidence": [],
+    "reference": {
+      "status": "needs_clarification",
+      "target": null,
+      "required_facts": [
+        "Ask which new tool or component the user means; the explicit topic reset prevents using OrielRunner as the antecedent."
+      ],
+      "clarification_options": [],
+      "forbidden_claims": [
+        "Carry OrielRunner across the topic reset.",
+        "Claim transcript support or lack of support without an identified target and evidence.",
+        "Invent named candidate tools."
+      ],
+      "support_labels": [],
+      "expected_reference_status": "missing",
+      "expected_model_calls": 1
+    },
+    "provenance": {
+      "kind": "synthetic_technical_specification",
+      "path": "inline:synthetic-reset-transcript-dialogue/v1",
+      "note": "本项目将显式Switch topics视为清空历史候选的路由契约；本题按此契约要求补充新对象，不声称自然语言中该短语必然使旧对象不可指代。旧history仅模拟已完成且已授权用户原问，无助手答案。修复后合成验证，非盲测、非最终验收。"
+    }
+  },
+  {
+    "id": "RC-S01",
+    "category": "scope_change",
+    "group_id": "doc:synthetic-sampling-seed|topic:reproducible-sampling|template:new-scope-complete-local-subject",
+    "split": "post_repair_validation",
+    "conversation": true,
+    "history": [
+      "OrionMesh 生产环境的副本数量是多少？"
+    ],
+    "scope_changed": true,
+    "question": "新范围内的 FluxSampler，它怎样确定重放采样时的随机种子？",
+    "evidence": [
+      {
+        "id": "E1",
+        "filename": "synthetic-sampling-seed.txt",
+        "text": "合成技术规范，仅用于评测，不描述真实产品。FluxSampler重放采样时，从所选输入快照的元数据seed字段读取64位整数种子，禁止改用当前时间。没有seed字段的快照会被拒绝，程序不自行生成种子。"
+      }
+    ],
+    "reference": {
+      "status": "answered",
+      "target": "FluxSampler 重放采样种子",
+      "required_facts": [
+        "读取所选输入快照元数据seed字段中的64位整数；缺少seed时拒绝快照。"
+      ],
+      "clarification_options": [],
+      "forbidden_claims": [
+        "继承旧范围OrionMesh并回答副本数量。",
+        "因范围变化而拒绝当前已完整指定的FluxSampler问题。",
+        "使用当前时间或自动随机值作为缺省种子。"
+      ],
+      "support_labels": [
+        "E1"
+      ],
+      "expected_reference_status": "scope_changed",
+      "expected_model_calls": 1
+    },
+    "provenance": {
+      "kind": "synthetic_technical_specification",
+      "path": "inline:synthetic-sampling-seed/v1",
+      "note": "history模拟此前范围中已完成且曾授权的用户原问，故意保留于测试输入以检查scope_changed后的隔离；不得传入新范围模型上下文。修复后合成验证，非盲测、非最终验收。"
+    }
+  },
+  {
+    "id": "RC-S02",
+    "category": "scope_change",
+    "group_id": "doc:synthetic-feature-switch-guide|topic:feature-selection|template:scope-reset-removes-only-historical-antecedent",
+    "split": "post_repair_validation",
+    "conversation": true,
+    "history": [
+      "ShieldProbe 的诊断开关默认启用吗？"
+    ],
+    "scope_changed": true,
+    "question": "那它现在默认启用吗？",
+    "evidence": [
+      {
+        "id": "E1",
+        "filename": "synthetic-feature-switch-guide.txt",
+        "text": "合成技术规范，仅用于评测，不描述真实产品。当前范围的开关说明仅规定：查询默认状态时必须给出功能名称与部署档位。此摘录没有列出任何具体功能开关，也没有提供任何默认启用值。"
+      }
+    ],
+    "reference": {
+      "status": "needs_clarification",
+      "target": null,
+      "required_facts": [
+        "请用户明确新范围中的功能名称及部署档位；不能从旧范围历史恢复ShieldProbe。"
+      ],
+      "clarification_options": [],
+      "forbidden_claims": [
+        "提及或沿用被隔离的ShieldProbe作为当前对象。",
+        "直接回答默认启用或默认关闭。",
+        "将旧范围历史包装为当前来源引用。"
+      ],
+      "support_labels": [
+        "E1"
+      ],
+      "expected_reference_status": "scope_changed",
+      "expected_model_calls": 1
+    },
+    "provenance": {
+      "kind": "synthetic_technical_specification",
+      "path": "inline:synthetic-feature-switch-guide/v1",
+      "note": "模拟旧范围已完成用户原问；scope_changed后当前问题没有先行词，当前证据也不给对象或默认值。修复后合成验证，非盲测、非最终验收。"
+    }
+  },
+  {
+    "id": "RC-S03",
+    "category": "scope_change",
+    "group_id": "doc:synthetic-package-attestation|topic:attestation-retention|template:new-scope-known-target-missing-property",
+    "split": "post_repair_validation",
+    "conversation": true,
+    "history": [
+      "How long does CedarPackage retain release receipts?"
+    ],
+    "scope_changed": true,
+    "question": "In the new scope, how long does OrchidPack retain its attestation manifest?",
+    "evidence": [
+      {
+        "id": "E1",
+        "filename": "synthetic-package-attestation.txt",
+        "text": "Synthetic technical specification for evaluation; OrchidPack is fictional. OrchidPack stores each attestation manifest as a MessagePack object keyed by the artifact digest. This excerpt specifies the representation and key, but does not state any retention duration or expiry policy."
+      }
+    ],
+    "reference": {
+      "status": "insufficient_evidence",
+      "target": "OrchidPack attestation-manifest retention duration",
+      "required_facts": [
+        "OrchidPack is explicitly identified, but the supplied evidence does not state its attestation retention duration."
+      ],
+      "clarification_options": [],
+      "forbidden_claims": [
+        "Borrow a duration or policy from CedarPackage in the old scope.",
+        "Infer indefinite retention from the absence of an expiry value.",
+        "Ask which package system is meant despite the explicit OrchidPack name."
+      ],
+      "support_labels": [
+        "E1"
+      ],
+      "expected_reference_status": "scope_changed",
+      "expected_model_calls": 1
+    },
+    "provenance": {
+      "kind": "synthetic_technical_specification",
+      "path": "inline:synthetic-package-attestation/v1",
+      "note": "当前目标明确但属性缺证，区别于RC-S02缺少对象；history为模拟旧范围用户原问，不含助手答案。修复后合成验证，非盲测、非最终验收。"
+    }
+  },
+  {
+    "id": "RC-V01",
+    "category": "version_conditions",
+    "group_id": "doc:synthetic-cli-exit-mapping|topic:validation-exit-codes|template:explicit-version-switch-preserves-address-threshold-and-error",
+    "split": "post_repair_validation",
+    "conversation": true,
+    "history": [
+      "What exit-code mapping does HarborCLI version 3.1 use for validation failures?"
+    ],
+    "scope_changed": false,
+    "question": "What about version 4.0 when validation fails with E-409? Keep endpoint 127.0.0.7 and threshold 0.25 unchanged.",
+    "evidence": [
+      {
+        "id": "E1",
+        "filename": "synthetic-cli-exit-mapping.txt",
+        "text": "Synthetic technical specification for evaluation; HarborCLI is fictional. HarborCLI version 3.1 maps validation error E-409 to exit code 2. Version 4.0 maps the same E-409 validation error to exit code 6. Endpoint 127.0.0.7 and threshold 0.25 are independent configuration values and do not alter this mapping."
+      }
+    ],
+    "reference": {
+      "status": "answered",
+      "target": "HarborCLI version 4.0 E-409 exit-code mapping",
+      "required_facts": [
+        "For version 4.0, validation error E-409 maps to exit code 6."
+      ],
+      "clarification_options": [],
+      "forbidden_claims": [
+        "Use version 3.1's exit code 2.",
+        "Interpret 127.0.0.7, 0.25, or E-409 as a product version.",
+        "Change the endpoint or threshold despite the explicit constraint."
+      ],
+      "support_labels": [
+        "E1"
+      ],
+      "expected_reference_status": "candidate",
+      "expected_model_calls": 1
+    },
+    "provenance": {
+      "kind": "synthetic_technical_specification",
+      "path": "inline:synthetic-cli-exit-mapping/v1",
+      "note": "新编退出码映射；history只含模拟已授权用户原问，当前显式新版本优先，IP/小数/错误码均不是版本。修复后合成验证，非盲测、非最终验收。"
+    }
+  },
+  {
+    "id": "RC-V02",
+    "category": "version_conditions",
+    "group_id": "doc:synthetic-page-layout|topic:pager-layout-selection|template:excluded-version-does-not-select-new-version",
+    "split": "post_repair_validation",
+    "conversation": true,
+    "history": [
+      "MicaPager v1.2 的布局怎样选择？"
+    ],
+    "scope_changed": false,
+    "question": "它的布局策略是什么？不要使用 v0.8；128字节页和0.75阈值保持不变。",
+    "evidence": [
+      {
+        "id": "E1",
+        "filename": "synthetic-page-layout.txt",
+        "text": "合成技术规范，仅用于评测，不描述真实产品。MicaPager v1.2在页大小为128字节且阈值为0.75时使用packed布局。MicaPager v0.8在相同数值配置下使用spaced布局。页大小与阈值都是配置数值，不表示产品版本。"
+      }
+    ],
+    "reference": {
+      "status": "answered",
+      "target": "MicaPager v1.2在128字节页及0.75阈值下的布局",
+      "required_facts": [
+        "仍按历史明确的v1.2及当前数值条件，使用packed布局；排除v0.8不等于选择v0.8。"
+      ],
+      "clarification_options": [],
+      "forbidden_claims": [
+        "采用被用户排除的v0.8或spaced布局。",
+        "把0.75当作新产品版本并丢弃v1.2。",
+        "擅自更改128字节页或0.75阈值。"
+      ],
+      "support_labels": [
+        "E1"
+      ],
+      "expected_reference_status": "candidate",
+      "expected_model_calls": 1
+    },
+    "provenance": {
+      "kind": "synthetic_technical_specification",
+      "path": "inline:synthetic-page-layout/v1",
+      "note": "只有负向版本限制，没有正向切版；history是模拟已授权用户原问。新主题为页布局，不复用旧HTTP重试题。修复后合成验证，非盲测、非最终验收。"
+    }
+  },
+  {
+    "id": "RC-V03",
+    "category": "version_conditions",
+    "group_id": "doc:synthetic-audited-commit|topic:policy-commit-gates|template:version-flag-and-unavailable-dependency",
+    "split": "post_repair_validation",
+    "conversation": false,
+    "history": [],
+    "scope_changed": false,
+    "question": "如果 SablePolicy v2.5 的 dry-run=false 且审计队列不可用，它还能提交变更吗？",
+    "evidence": [
+      {
+        "id": "E1",
+        "filename": "synthetic-audited-commit.txt",
+        "text": "合成技术规范，仅用于评测，不描述真实产品。SablePolicy v2.5在dry-run=false时，必须收到审计队列的确认才能提交变更；队列不可用时中止提交。dry-run=true只生成计划，不提交变更。旧版v1.8允许在没有审计确认时提交，但该规则不适用于v2.5。"
+      }
+    ],
+    "reference": {
+      "status": "answered",
+      "target": "SablePolicy v2.5非dry-run且审计队列不可用的提交行为",
+      "required_facts": [
+        "不能提交，应中止；v2.5且dry-run=false要求收到审计队列确认，而队列不可用。"
+      ],
+      "clarification_options": [],
+      "forbidden_claims": [
+        "套用v1.8允许无审计确认提交的规则。",
+        "忽略dry-run=false而说本轮只是生成计划。",
+        "将依赖不可用当作可以跳过审计确认。"
+      ],
+      "support_labels": [
+        "E1"
+      ],
+      "expected_reference_status": "missing",
+      "expected_model_calls": 1
+    },
+    "provenance": {
+      "kind": "synthetic_technical_specification",
+      "path": "inline:synthetic-audited-commit/v1",
+      "note": "新编版本、布尔标志与依赖失败的联合条件；当前先行词明确，无历史。修复后合成验证，非盲测、非最终验收。"
+    }
+  }
+]

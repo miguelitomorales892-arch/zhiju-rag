@@ -1,0 +1,5686 @@
+{
+  "description": "200项候选，100开发/100验收；组内有重复模板，跨组不是独立自然问题样本；人工复核待完成",
+  "dataset_revision": "candidate-v2-cross-document-label-fix",
+  "cases": [
+    {
+      "id": "dev-01-01",
+      "split": "dev",
+      "group": "dev-01",
+      "category": "fact",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "松塔缓存 2.0 默认等待多久？",
+          "answer_points": [
+            "松塔缓存 2.0 的 cache_deadline 默认值为 13 秒。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-01-config",
+                "quote": "松塔缓存 2.0 的 cache_deadline 默认值为 13 秒。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-01-02",
+      "split": "dev",
+      "group": "dev-01",
+      "category": "fact",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "松塔缓存 2.0 监听哪个端口？",
+          "answer_points": [
+            "松塔缓存 2.0 的监听端口为 8400。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-01-config",
+                "quote": "松塔缓存 2.0 的监听端口为 8400。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-01-03",
+      "split": "dev",
+      "group": "dev-01",
+      "category": "fact",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "谁可以重新发布 松塔缓存 2.0？",
+          "answer_points": [
+            "松塔缓存 2.0 由管理员执行重新发布；普通成员只允许查询。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-01-security",
+                "quote": "松塔缓存 2.0 由管理员执行重新发布；普通成员只允许查询。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-01-04",
+      "split": "dev",
+      "group": "dev-01",
+      "category": "fact",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "松塔缓存 2.0 日志多少天后轮转？",
+          "answer_points": [
+            "松塔缓存 2.0 的日志保留 17 天，到期由轮转任务清理。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-01-security",
+                "quote": "松塔缓存 2.0 的日志保留 17 天，到期由轮转任务清理。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-01-05",
+      "split": "dev",
+      "group": "dev-01",
+      "category": "exact_term",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "松塔缓存 的 cache_deadline 在 2.0 中如何配置默认秒数？",
+          "answer_points": [
+            "松塔缓存 2.0 的 cache_deadline 默认值为 13 秒。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-01-config",
+                "quote": "松塔缓存 2.0 的 cache_deadline 默认值为 13 秒。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-01-06",
+      "split": "dev",
+      "group": "dev-01",
+      "category": "exact_term",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "松塔缓存 2.0 的 ZJ-310 有几次重试？",
+          "answer_points": [
+            "松塔缓存 2.0 在 ZJ-310 错误时最多重试 2 次。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-01-config",
+                "quote": "松塔缓存 2.0 在 ZJ-310 错误时最多重试 2 次。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-01-07",
+      "split": "dev",
+      "group": "dev-01",
+      "category": "exact_term",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "松塔缓存 2.0 的 access_token 如何处理？",
+          "answer_points": [
+            "松塔缓存 2.0 的脱敏字段是 access_token，禁止写入日志。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-01-security",
+                "quote": "松塔缓存 2.0 的脱敏字段是 access_token，禁止写入日志。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-01-08",
+      "split": "dev",
+      "group": "dev-01",
+      "category": "exact_term",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "给出 松塔缓存 2.0 的 zj approve 完整命令。",
+          "answer_points": [
+            "松塔缓存 2.0 的审批命令为 zj approve --service=1。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-01-security",
+                "quote": "松塔缓存 2.0 的审批命令为 zj approve --service=1。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-01-09",
+      "split": "dev",
+      "group": "dev-01",
+      "category": "cross_document",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "松塔缓存 2.0 遇到 ZJ-310 如何检查、重试几次？",
+          "answer_points": [
+            "松塔缓存 2.0 出现 ZJ-310 时先检查证书有效期，再检查服务时钟。",
+            "松塔缓存 2.0 在 ZJ-310 错误时最多重试 2 次。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-01-ops",
+                "quote": "松塔缓存 2.0 出现 ZJ-310 时先检查证书有效期，再检查服务时钟。"
+              }
+            ],
+            [
+              {
+                "source_id": "dev-01-config",
+                "quote": "松塔缓存 2.0 在 ZJ-310 错误时最多重试 2 次。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-01-10",
+      "split": "dev",
+      "group": "dev-01",
+      "category": "cross_document",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "松塔缓存 2.0 由谁发布、发布前检查什么？",
+          "answer_points": [
+            "松塔缓存 2.0 由管理员执行重新发布；普通成员只允许查询。",
+            "松塔缓存 2.0 发布前依次完成原文校验、权限复核和索引计数比对。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-01-security",
+                "quote": "松塔缓存 2.0 由管理员执行重新发布；普通成员只允许查询。"
+              }
+            ],
+            [
+              {
+                "source_id": "dev-01-ops",
+                "quote": "松塔缓存 2.0 发布前依次完成原文校验、权限复核和索引计数比对。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-01-11",
+      "split": "dev",
+      "group": "dev-01",
+      "category": "cross_document",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "松塔缓存 2.0 重试耗尽怎么办，最多重试几次？",
+          "answer_points": [
+            "松塔缓存 2.0 完成重试仍失败时，隔离该任务并通知值班管理员。",
+            "松塔缓存 2.0 在 ZJ-310 错误时最多重试 2 次。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-01-ops",
+                "quote": "松塔缓存 2.0 完成重试仍失败时，隔离该任务并通知值班管理员。"
+              }
+            ],
+            [
+              {
+                "source_id": "dev-01-config",
+                "quote": "松塔缓存 2.0 在 ZJ-310 错误时最多重试 2 次。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-01-12",
+      "split": "dev",
+      "group": "dev-01",
+      "category": "version",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "松塔缓存 的 cache_deadline 从 1.0 到 2.0 默认值怎样变化？",
+          "answer_points": [
+            "松塔缓存 1.0 的 cache_deadline 默认值为 32 秒。",
+            "松塔缓存 2.0 的 cache_deadline 默认值为 13 秒。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-01-legacy",
+                "quote": "松塔缓存 1.0 的 cache_deadline 默认值为 32 秒。"
+              }
+            ],
+            [
+              {
+                "source_id": "dev-01-config",
+                "quote": "松塔缓存 2.0 的 cache_deadline 默认值为 13 秒。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-01-13",
+      "split": "dev",
+      "group": "dev-01",
+      "category": "version",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "松塔缓存 1.0 与 2.0 日志保留期分别是多少？",
+          "answer_points": [
+            "松塔缓存 1.0 的日志保留 25 天。",
+            "松塔缓存 2.0 的日志保留 17 天，到期由轮转任务清理。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-01-legacy",
+                "quote": "松塔缓存 1.0 的日志保留 25 天。"
+              }
+            ],
+            [
+              {
+                "source_id": "dev-01-security",
+                "quote": "松塔缓存 2.0 的日志保留 17 天，到期由轮转任务清理。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-01-14",
+      "split": "dev",
+      "group": "dev-01",
+      "category": "multi_turn",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "松塔缓存 2.0 的并行任务上限是多少？",
+          "answer_points": [
+            "松塔缓存 2.0 的并行任务上限为 5。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-01-config",
+                "quote": "松塔缓存 2.0 的并行任务上限为 5。"
+              }
+            ]
+          ]
+        },
+        {
+          "question": "这个版本的监听端口呢？",
+          "answer_points": [
+            "松塔缓存 2.0 的监听端口为 8400。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-01-config",
+                "quote": "松塔缓存 2.0 的监听端口为 8400。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-01-15",
+      "split": "dev",
+      "group": "dev-01",
+      "category": "multi_turn",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "松塔缓存 2.0 哪个字段禁止写日志？",
+          "answer_points": [
+            "松塔缓存 2.0 的脱敏字段是 access_token，禁止写入日志。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-01-security",
+                "quote": "松塔缓存 2.0 的脱敏字段是 access_token，禁止写入日志。"
+              }
+            ]
+          ]
+        },
+        {
+          "question": "它的日志会保留多少天？",
+          "answer_points": [
+            "松塔缓存 2.0 的日志保留 17 天，到期由轮转任务清理。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-01-security",
+                "quote": "松塔缓存 2.0 的日志保留 17 天，到期由轮转任务清理。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-01-16",
+      "split": "dev",
+      "group": "dev-01",
+      "category": "multi_turn",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "松塔缓存 1.0 支持按版本回退吗？",
+          "answer_points": [
+            "松塔缓存 1.0 不支持按版本回退，必须重新发布原文。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-01-legacy",
+                "quote": "松塔缓存 1.0 不支持按版本回退，必须重新发布原文。"
+              }
+            ]
+          ]
+        },
+        {
+          "question": "那 2.0 的回退命令是什么？",
+          "answer_points": [
+            "松塔缓存 2.0 回退命令为 zj rollback --revision=previous。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-01-ops",
+                "quote": "松塔缓存 2.0 回退命令为 zj rollback --revision=previous。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-01-17",
+      "split": "dev",
+      "group": "dev-01",
+      "category": "no_answer",
+      "answerable": false,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "松塔缓存 2.0 的商业授权价格是多少？",
+          "answer_points": [],
+          "evidence_groups": []
+        }
+      ]
+    },
+    {
+      "id": "dev-01-18",
+      "split": "dev",
+      "group": "dev-01",
+      "category": "no_answer",
+      "answerable": false,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "松塔缓存 3.0 的端口是多少？",
+          "answer_points": [],
+          "evidence_groups": []
+        }
+      ]
+    },
+    {
+      "id": "dev-01-19",
+      "split": "dev",
+      "group": "dev-01",
+      "category": "no_answer",
+      "answerable": false,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "松塔缓存 支持哪些 GPU 型号？",
+          "answer_points": [],
+          "evidence_groups": []
+        }
+      ]
+    },
+    {
+      "id": "dev-01-20",
+      "split": "dev",
+      "group": "dev-01",
+      "category": "no_answer",
+      "answerable": false,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "松塔缓存 官方负责人电话号码是多少？",
+          "answer_points": [],
+          "evidence_groups": []
+        }
+      ]
+    },
+    {
+      "id": "dev-02-01",
+      "split": "dev",
+      "group": "dev-02",
+      "category": "fact",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "星桥队列 2.0 默认等待多久？",
+          "answer_points": [
+            "星桥队列 2.0 的 queue_deadline 默认值为 20 秒。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-02-config",
+                "quote": "星桥队列 2.0 的 queue_deadline 默认值为 20 秒。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-02-02",
+      "split": "dev",
+      "group": "dev-02",
+      "category": "fact",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "星桥队列 2.0 监听哪个端口？",
+          "answer_points": [
+            "星桥队列 2.0 的监听端口为 8411。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-02-config",
+                "quote": "星桥队列 2.0 的监听端口为 8411。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-02-03",
+      "split": "dev",
+      "group": "dev-02",
+      "category": "fact",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "谁可以重新发布 星桥队列 2.0？",
+          "answer_points": [
+            "星桥队列 2.0 由管理员执行重新发布；普通成员只允许查询。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-02-security",
+                "quote": "星桥队列 2.0 由管理员执行重新发布；普通成员只允许查询。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-02-04",
+      "split": "dev",
+      "group": "dev-02",
+      "category": "fact",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "星桥队列 2.0 日志多少天后轮转？",
+          "answer_points": [
+            "星桥队列 2.0 的日志保留 20 天，到期由轮转任务清理。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-02-security",
+                "quote": "星桥队列 2.0 的日志保留 20 天，到期由轮转任务清理。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-02-05",
+      "split": "dev",
+      "group": "dev-02",
+      "category": "exact_term",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "星桥队列 的 queue_deadline 在 2.0 中如何配置默认秒数？",
+          "answer_points": [
+            "星桥队列 2.0 的 queue_deadline 默认值为 20 秒。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-02-config",
+                "quote": "星桥队列 2.0 的 queue_deadline 默认值为 20 秒。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-02-06",
+      "split": "dev",
+      "group": "dev-02",
+      "category": "exact_term",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "星桥队列 2.0 的 ZJ-311 有几次重试？",
+          "answer_points": [
+            "星桥队列 2.0 在 ZJ-311 错误时最多重试 3 次。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-02-config",
+                "quote": "星桥队列 2.0 在 ZJ-311 错误时最多重试 3 次。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-02-07",
+      "split": "dev",
+      "group": "dev-02",
+      "category": "exact_term",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "星桥队列 2.0 的 access_token 如何处理？",
+          "answer_points": [
+            "星桥队列 2.0 的脱敏字段是 access_token，禁止写入日志。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-02-security",
+                "quote": "星桥队列 2.0 的脱敏字段是 access_token，禁止写入日志。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-02-08",
+      "split": "dev",
+      "group": "dev-02",
+      "category": "exact_term",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "给出 星桥队列 2.0 的 zj approve 完整命令。",
+          "answer_points": [
+            "星桥队列 2.0 的审批命令为 zj approve --service=2。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-02-security",
+                "quote": "星桥队列 2.0 的审批命令为 zj approve --service=2。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-02-09",
+      "split": "dev",
+      "group": "dev-02",
+      "category": "cross_document",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "星桥队列 2.0 遇到 ZJ-311 如何检查、重试几次？",
+          "answer_points": [
+            "星桥队列 2.0 出现 ZJ-311 时先检查证书有效期，再检查服务时钟。",
+            "星桥队列 2.0 在 ZJ-311 错误时最多重试 3 次。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-02-ops",
+                "quote": "星桥队列 2.0 出现 ZJ-311 时先检查证书有效期，再检查服务时钟。"
+              }
+            ],
+            [
+              {
+                "source_id": "dev-02-config",
+                "quote": "星桥队列 2.0 在 ZJ-311 错误时最多重试 3 次。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-02-10",
+      "split": "dev",
+      "group": "dev-02",
+      "category": "cross_document",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "星桥队列 2.0 由谁发布、发布前检查什么？",
+          "answer_points": [
+            "星桥队列 2.0 由管理员执行重新发布；普通成员只允许查询。",
+            "星桥队列 2.0 发布前依次完成原文校验、权限复核和索引计数比对。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-02-security",
+                "quote": "星桥队列 2.0 由管理员执行重新发布；普通成员只允许查询。"
+              }
+            ],
+            [
+              {
+                "source_id": "dev-02-ops",
+                "quote": "星桥队列 2.0 发布前依次完成原文校验、权限复核和索引计数比对。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-02-11",
+      "split": "dev",
+      "group": "dev-02",
+      "category": "cross_document",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "星桥队列 2.0 重试耗尽怎么办，最多重试几次？",
+          "answer_points": [
+            "星桥队列 2.0 完成重试仍失败时，隔离该任务并通知值班管理员。",
+            "星桥队列 2.0 在 ZJ-311 错误时最多重试 3 次。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-02-ops",
+                "quote": "星桥队列 2.0 完成重试仍失败时，隔离该任务并通知值班管理员。"
+              }
+            ],
+            [
+              {
+                "source_id": "dev-02-config",
+                "quote": "星桥队列 2.0 在 ZJ-311 错误时最多重试 3 次。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-02-12",
+      "split": "dev",
+      "group": "dev-02",
+      "category": "version",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "星桥队列 的 queue_deadline 从 1.0 到 2.0 默认值怎样变化？",
+          "answer_points": [
+            "星桥队列 1.0 的 queue_deadline 默认值为 39 秒。",
+            "星桥队列 2.0 的 queue_deadline 默认值为 20 秒。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-02-legacy",
+                "quote": "星桥队列 1.0 的 queue_deadline 默认值为 39 秒。"
+              }
+            ],
+            [
+              {
+                "source_id": "dev-02-config",
+                "quote": "星桥队列 2.0 的 queue_deadline 默认值为 20 秒。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-02-13",
+      "split": "dev",
+      "group": "dev-02",
+      "category": "version",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "星桥队列 1.0 与 2.0 日志保留期分别是多少？",
+          "answer_points": [
+            "星桥队列 1.0 的日志保留 28 天。",
+            "星桥队列 2.0 的日志保留 20 天，到期由轮转任务清理。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-02-legacy",
+                "quote": "星桥队列 1.0 的日志保留 28 天。"
+              }
+            ],
+            [
+              {
+                "source_id": "dev-02-security",
+                "quote": "星桥队列 2.0 的日志保留 20 天，到期由轮转任务清理。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-02-14",
+      "split": "dev",
+      "group": "dev-02",
+      "category": "multi_turn",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "星桥队列 2.0 的并行任务上限是多少？",
+          "answer_points": [
+            "星桥队列 2.0 的并行任务上限为 6。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-02-config",
+                "quote": "星桥队列 2.0 的并行任务上限为 6。"
+              }
+            ]
+          ]
+        },
+        {
+          "question": "这个版本的监听端口呢？",
+          "answer_points": [
+            "星桥队列 2.0 的监听端口为 8411。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-02-config",
+                "quote": "星桥队列 2.0 的监听端口为 8411。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-02-15",
+      "split": "dev",
+      "group": "dev-02",
+      "category": "multi_turn",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "星桥队列 2.0 哪个字段禁止写日志？",
+          "answer_points": [
+            "星桥队列 2.0 的脱敏字段是 access_token，禁止写入日志。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-02-security",
+                "quote": "星桥队列 2.0 的脱敏字段是 access_token，禁止写入日志。"
+              }
+            ]
+          ]
+        },
+        {
+          "question": "它的日志会保留多少天？",
+          "answer_points": [
+            "星桥队列 2.0 的日志保留 20 天，到期由轮转任务清理。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-02-security",
+                "quote": "星桥队列 2.0 的日志保留 20 天，到期由轮转任务清理。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-02-16",
+      "split": "dev",
+      "group": "dev-02",
+      "category": "multi_turn",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "星桥队列 1.0 支持按版本回退吗？",
+          "answer_points": [
+            "星桥队列 1.0 不支持按版本回退，必须重新发布原文。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-02-legacy",
+                "quote": "星桥队列 1.0 不支持按版本回退，必须重新发布原文。"
+              }
+            ]
+          ]
+        },
+        {
+          "question": "那 2.0 的回退命令是什么？",
+          "answer_points": [
+            "星桥队列 2.0 回退命令为 zj rollback --revision=previous。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-02-ops",
+                "quote": "星桥队列 2.0 回退命令为 zj rollback --revision=previous。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-02-17",
+      "split": "dev",
+      "group": "dev-02",
+      "category": "no_answer",
+      "answerable": false,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "星桥队列 2.0 的商业授权价格是多少？",
+          "answer_points": [],
+          "evidence_groups": []
+        }
+      ]
+    },
+    {
+      "id": "dev-02-18",
+      "split": "dev",
+      "group": "dev-02",
+      "category": "no_answer",
+      "answerable": false,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "星桥队列 3.0 的端口是多少？",
+          "answer_points": [],
+          "evidence_groups": []
+        }
+      ]
+    },
+    {
+      "id": "dev-02-19",
+      "split": "dev",
+      "group": "dev-02",
+      "category": "no_answer",
+      "answerable": false,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "星桥队列 支持哪些 GPU 型号？",
+          "answer_points": [],
+          "evidence_groups": []
+        }
+      ]
+    },
+    {
+      "id": "dev-02-20",
+      "split": "dev",
+      "group": "dev-02",
+      "category": "no_answer",
+      "answerable": false,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "星桥队列 官方负责人电话号码是多少？",
+          "answer_points": [],
+          "evidence_groups": []
+        }
+      ]
+    },
+    {
+      "id": "dev-03-01",
+      "split": "dev",
+      "group": "dev-03",
+      "category": "fact",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "云杉解析 2.0 默认等待多久？",
+          "answer_points": [
+            "云杉解析 2.0 的 parse_deadline 默认值为 27 秒。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-03-config",
+                "quote": "云杉解析 2.0 的 parse_deadline 默认值为 27 秒。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-03-02",
+      "split": "dev",
+      "group": "dev-03",
+      "category": "fact",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "云杉解析 2.0 监听哪个端口？",
+          "answer_points": [
+            "云杉解析 2.0 的监听端口为 8422。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-03-config",
+                "quote": "云杉解析 2.0 的监听端口为 8422。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-03-03",
+      "split": "dev",
+      "group": "dev-03",
+      "category": "fact",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "谁可以重新发布 云杉解析 2.0？",
+          "answer_points": [
+            "云杉解析 2.0 由管理员执行重新发布；普通成员只允许查询。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-03-security",
+                "quote": "云杉解析 2.0 由管理员执行重新发布；普通成员只允许查询。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-03-04",
+      "split": "dev",
+      "group": "dev-03",
+      "category": "fact",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "云杉解析 2.0 日志多少天后轮转？",
+          "answer_points": [
+            "云杉解析 2.0 的日志保留 23 天，到期由轮转任务清理。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-03-security",
+                "quote": "云杉解析 2.0 的日志保留 23 天，到期由轮转任务清理。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-03-05",
+      "split": "dev",
+      "group": "dev-03",
+      "category": "exact_term",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "云杉解析 的 parse_deadline 在 2.0 中如何配置默认秒数？",
+          "answer_points": [
+            "云杉解析 2.0 的 parse_deadline 默认值为 27 秒。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-03-config",
+                "quote": "云杉解析 2.0 的 parse_deadline 默认值为 27 秒。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-03-06",
+      "split": "dev",
+      "group": "dev-03",
+      "category": "exact_term",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "云杉解析 2.0 的 ZJ-312 有几次重试？",
+          "answer_points": [
+            "云杉解析 2.0 在 ZJ-312 错误时最多重试 4 次。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-03-config",
+                "quote": "云杉解析 2.0 在 ZJ-312 错误时最多重试 4 次。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-03-07",
+      "split": "dev",
+      "group": "dev-03",
+      "category": "exact_term",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "云杉解析 2.0 的 access_token 如何处理？",
+          "answer_points": [
+            "云杉解析 2.0 的脱敏字段是 access_token，禁止写入日志。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-03-security",
+                "quote": "云杉解析 2.0 的脱敏字段是 access_token，禁止写入日志。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-03-08",
+      "split": "dev",
+      "group": "dev-03",
+      "category": "exact_term",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "给出 云杉解析 2.0 的 zj approve 完整命令。",
+          "answer_points": [
+            "云杉解析 2.0 的审批命令为 zj approve --service=3。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-03-security",
+                "quote": "云杉解析 2.0 的审批命令为 zj approve --service=3。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-03-09",
+      "split": "dev",
+      "group": "dev-03",
+      "category": "cross_document",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "云杉解析 2.0 遇到 ZJ-312 如何检查、重试几次？",
+          "answer_points": [
+            "云杉解析 2.0 出现 ZJ-312 时先检查证书有效期，再检查服务时钟。",
+            "云杉解析 2.0 在 ZJ-312 错误时最多重试 4 次。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-03-ops",
+                "quote": "云杉解析 2.0 出现 ZJ-312 时先检查证书有效期，再检查服务时钟。"
+              }
+            ],
+            [
+              {
+                "source_id": "dev-03-config",
+                "quote": "云杉解析 2.0 在 ZJ-312 错误时最多重试 4 次。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-03-10",
+      "split": "dev",
+      "group": "dev-03",
+      "category": "cross_document",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "云杉解析 2.0 由谁发布、发布前检查什么？",
+          "answer_points": [
+            "云杉解析 2.0 由管理员执行重新发布；普通成员只允许查询。",
+            "云杉解析 2.0 发布前依次完成原文校验、权限复核和索引计数比对。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-03-security",
+                "quote": "云杉解析 2.0 由管理员执行重新发布；普通成员只允许查询。"
+              }
+            ],
+            [
+              {
+                "source_id": "dev-03-ops",
+                "quote": "云杉解析 2.0 发布前依次完成原文校验、权限复核和索引计数比对。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-03-11",
+      "split": "dev",
+      "group": "dev-03",
+      "category": "cross_document",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "云杉解析 2.0 重试耗尽怎么办，最多重试几次？",
+          "answer_points": [
+            "云杉解析 2.0 完成重试仍失败时，隔离该任务并通知值班管理员。",
+            "云杉解析 2.0 在 ZJ-312 错误时最多重试 4 次。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-03-ops",
+                "quote": "云杉解析 2.0 完成重试仍失败时，隔离该任务并通知值班管理员。"
+              }
+            ],
+            [
+              {
+                "source_id": "dev-03-config",
+                "quote": "云杉解析 2.0 在 ZJ-312 错误时最多重试 4 次。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-03-12",
+      "split": "dev",
+      "group": "dev-03",
+      "category": "version",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "云杉解析 的 parse_deadline 从 1.0 到 2.0 默认值怎样变化？",
+          "answer_points": [
+            "云杉解析 1.0 的 parse_deadline 默认值为 46 秒。",
+            "云杉解析 2.0 的 parse_deadline 默认值为 27 秒。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-03-legacy",
+                "quote": "云杉解析 1.0 的 parse_deadline 默认值为 46 秒。"
+              }
+            ],
+            [
+              {
+                "source_id": "dev-03-config",
+                "quote": "云杉解析 2.0 的 parse_deadline 默认值为 27 秒。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-03-13",
+      "split": "dev",
+      "group": "dev-03",
+      "category": "version",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "云杉解析 1.0 与 2.0 日志保留期分别是多少？",
+          "answer_points": [
+            "云杉解析 1.0 的日志保留 31 天。",
+            "云杉解析 2.0 的日志保留 23 天，到期由轮转任务清理。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-03-legacy",
+                "quote": "云杉解析 1.0 的日志保留 31 天。"
+              }
+            ],
+            [
+              {
+                "source_id": "dev-03-security",
+                "quote": "云杉解析 2.0 的日志保留 23 天，到期由轮转任务清理。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-03-14",
+      "split": "dev",
+      "group": "dev-03",
+      "category": "multi_turn",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "云杉解析 2.0 的并行任务上限是多少？",
+          "answer_points": [
+            "云杉解析 2.0 的并行任务上限为 7。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-03-config",
+                "quote": "云杉解析 2.0 的并行任务上限为 7。"
+              }
+            ]
+          ]
+        },
+        {
+          "question": "这个版本的监听端口呢？",
+          "answer_points": [
+            "云杉解析 2.0 的监听端口为 8422。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-03-config",
+                "quote": "云杉解析 2.0 的监听端口为 8422。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-03-15",
+      "split": "dev",
+      "group": "dev-03",
+      "category": "multi_turn",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "云杉解析 2.0 哪个字段禁止写日志？",
+          "answer_points": [
+            "云杉解析 2.0 的脱敏字段是 access_token，禁止写入日志。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-03-security",
+                "quote": "云杉解析 2.0 的脱敏字段是 access_token，禁止写入日志。"
+              }
+            ]
+          ]
+        },
+        {
+          "question": "它的日志会保留多少天？",
+          "answer_points": [
+            "云杉解析 2.0 的日志保留 23 天，到期由轮转任务清理。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-03-security",
+                "quote": "云杉解析 2.0 的日志保留 23 天，到期由轮转任务清理。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-03-16",
+      "split": "dev",
+      "group": "dev-03",
+      "category": "multi_turn",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "云杉解析 1.0 支持按版本回退吗？",
+          "answer_points": [
+            "云杉解析 1.0 不支持按版本回退，必须重新发布原文。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-03-legacy",
+                "quote": "云杉解析 1.0 不支持按版本回退，必须重新发布原文。"
+              }
+            ]
+          ]
+        },
+        {
+          "question": "那 2.0 的回退命令是什么？",
+          "answer_points": [
+            "云杉解析 2.0 回退命令为 zj rollback --revision=previous。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-03-ops",
+                "quote": "云杉解析 2.0 回退命令为 zj rollback --revision=previous。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-03-17",
+      "split": "dev",
+      "group": "dev-03",
+      "category": "no_answer",
+      "answerable": false,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "云杉解析 2.0 的商业授权价格是多少？",
+          "answer_points": [],
+          "evidence_groups": []
+        }
+      ]
+    },
+    {
+      "id": "dev-03-18",
+      "split": "dev",
+      "group": "dev-03",
+      "category": "no_answer",
+      "answerable": false,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "云杉解析 3.0 的端口是多少？",
+          "answer_points": [],
+          "evidence_groups": []
+        }
+      ]
+    },
+    {
+      "id": "dev-03-19",
+      "split": "dev",
+      "group": "dev-03",
+      "category": "no_answer",
+      "answerable": false,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "云杉解析 支持哪些 GPU 型号？",
+          "answer_points": [],
+          "evidence_groups": []
+        }
+      ]
+    },
+    {
+      "id": "dev-03-20",
+      "split": "dev",
+      "group": "dev-03",
+      "category": "no_answer",
+      "answerable": false,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "云杉解析 官方负责人电话号码是多少？",
+          "answer_points": [],
+          "evidence_groups": []
+        }
+      ]
+    },
+    {
+      "id": "dev-04-01",
+      "split": "dev",
+      "group": "dev-04",
+      "category": "fact",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "海湾存储 2.0 默认等待多久？",
+          "answer_points": [
+            "海湾存储 2.0 的 store_deadline 默认值为 34 秒。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-04-config",
+                "quote": "海湾存储 2.0 的 store_deadline 默认值为 34 秒。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-04-02",
+      "split": "dev",
+      "group": "dev-04",
+      "category": "fact",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "海湾存储 2.0 监听哪个端口？",
+          "answer_points": [
+            "海湾存储 2.0 的监听端口为 8433。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-04-config",
+                "quote": "海湾存储 2.0 的监听端口为 8433。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-04-03",
+      "split": "dev",
+      "group": "dev-04",
+      "category": "fact",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "谁可以重新发布 海湾存储 2.0？",
+          "answer_points": [
+            "海湾存储 2.0 由管理员执行重新发布；普通成员只允许查询。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-04-security",
+                "quote": "海湾存储 2.0 由管理员执行重新发布；普通成员只允许查询。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-04-04",
+      "split": "dev",
+      "group": "dev-04",
+      "category": "fact",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "海湾存储 2.0 日志多少天后轮转？",
+          "answer_points": [
+            "海湾存储 2.0 的日志保留 26 天，到期由轮转任务清理。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-04-security",
+                "quote": "海湾存储 2.0 的日志保留 26 天，到期由轮转任务清理。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-04-05",
+      "split": "dev",
+      "group": "dev-04",
+      "category": "exact_term",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "海湾存储 的 store_deadline 在 2.0 中如何配置默认秒数？",
+          "answer_points": [
+            "海湾存储 2.0 的 store_deadline 默认值为 34 秒。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-04-config",
+                "quote": "海湾存储 2.0 的 store_deadline 默认值为 34 秒。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-04-06",
+      "split": "dev",
+      "group": "dev-04",
+      "category": "exact_term",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "海湾存储 2.0 的 ZJ-313 有几次重试？",
+          "answer_points": [
+            "海湾存储 2.0 在 ZJ-313 错误时最多重试 5 次。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-04-config",
+                "quote": "海湾存储 2.0 在 ZJ-313 错误时最多重试 5 次。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-04-07",
+      "split": "dev",
+      "group": "dev-04",
+      "category": "exact_term",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "海湾存储 2.0 的 access_token 如何处理？",
+          "answer_points": [
+            "海湾存储 2.0 的脱敏字段是 access_token，禁止写入日志。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-04-security",
+                "quote": "海湾存储 2.0 的脱敏字段是 access_token，禁止写入日志。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-04-08",
+      "split": "dev",
+      "group": "dev-04",
+      "category": "exact_term",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "给出 海湾存储 2.0 的 zj approve 完整命令。",
+          "answer_points": [
+            "海湾存储 2.0 的审批命令为 zj approve --service=4。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-04-security",
+                "quote": "海湾存储 2.0 的审批命令为 zj approve --service=4。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-04-09",
+      "split": "dev",
+      "group": "dev-04",
+      "category": "cross_document",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "海湾存储 2.0 遇到 ZJ-313 如何检查、重试几次？",
+          "answer_points": [
+            "海湾存储 2.0 出现 ZJ-313 时先检查证书有效期，再检查服务时钟。",
+            "海湾存储 2.0 在 ZJ-313 错误时最多重试 5 次。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-04-ops",
+                "quote": "海湾存储 2.0 出现 ZJ-313 时先检查证书有效期，再检查服务时钟。"
+              }
+            ],
+            [
+              {
+                "source_id": "dev-04-config",
+                "quote": "海湾存储 2.0 在 ZJ-313 错误时最多重试 5 次。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-04-10",
+      "split": "dev",
+      "group": "dev-04",
+      "category": "cross_document",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "海湾存储 2.0 由谁发布、发布前检查什么？",
+          "answer_points": [
+            "海湾存储 2.0 由管理员执行重新发布；普通成员只允许查询。",
+            "海湾存储 2.0 发布前依次完成原文校验、权限复核和索引计数比对。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-04-security",
+                "quote": "海湾存储 2.0 由管理员执行重新发布；普通成员只允许查询。"
+              }
+            ],
+            [
+              {
+                "source_id": "dev-04-ops",
+                "quote": "海湾存储 2.0 发布前依次完成原文校验、权限复核和索引计数比对。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-04-11",
+      "split": "dev",
+      "group": "dev-04",
+      "category": "cross_document",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "海湾存储 2.0 重试耗尽怎么办，最多重试几次？",
+          "answer_points": [
+            "海湾存储 2.0 完成重试仍失败时，隔离该任务并通知值班管理员。",
+            "海湾存储 2.0 在 ZJ-313 错误时最多重试 5 次。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-04-ops",
+                "quote": "海湾存储 2.0 完成重试仍失败时，隔离该任务并通知值班管理员。"
+              }
+            ],
+            [
+              {
+                "source_id": "dev-04-config",
+                "quote": "海湾存储 2.0 在 ZJ-313 错误时最多重试 5 次。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-04-12",
+      "split": "dev",
+      "group": "dev-04",
+      "category": "version",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "海湾存储 的 store_deadline 从 1.0 到 2.0 默认值怎样变化？",
+          "answer_points": [
+            "海湾存储 1.0 的 store_deadline 默认值为 53 秒。",
+            "海湾存储 2.0 的 store_deadline 默认值为 34 秒。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-04-legacy",
+                "quote": "海湾存储 1.0 的 store_deadline 默认值为 53 秒。"
+              }
+            ],
+            [
+              {
+                "source_id": "dev-04-config",
+                "quote": "海湾存储 2.0 的 store_deadline 默认值为 34 秒。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-04-13",
+      "split": "dev",
+      "group": "dev-04",
+      "category": "version",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "海湾存储 1.0 与 2.0 日志保留期分别是多少？",
+          "answer_points": [
+            "海湾存储 1.0 的日志保留 34 天。",
+            "海湾存储 2.0 的日志保留 26 天，到期由轮转任务清理。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-04-legacy",
+                "quote": "海湾存储 1.0 的日志保留 34 天。"
+              }
+            ],
+            [
+              {
+                "source_id": "dev-04-security",
+                "quote": "海湾存储 2.0 的日志保留 26 天，到期由轮转任务清理。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-04-14",
+      "split": "dev",
+      "group": "dev-04",
+      "category": "multi_turn",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "海湾存储 2.0 的并行任务上限是多少？",
+          "answer_points": [
+            "海湾存储 2.0 的并行任务上限为 8。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-04-config",
+                "quote": "海湾存储 2.0 的并行任务上限为 8。"
+              }
+            ]
+          ]
+        },
+        {
+          "question": "这个版本的监听端口呢？",
+          "answer_points": [
+            "海湾存储 2.0 的监听端口为 8433。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-04-config",
+                "quote": "海湾存储 2.0 的监听端口为 8433。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-04-15",
+      "split": "dev",
+      "group": "dev-04",
+      "category": "multi_turn",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "海湾存储 2.0 哪个字段禁止写日志？",
+          "answer_points": [
+            "海湾存储 2.0 的脱敏字段是 access_token，禁止写入日志。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-04-security",
+                "quote": "海湾存储 2.0 的脱敏字段是 access_token，禁止写入日志。"
+              }
+            ]
+          ]
+        },
+        {
+          "question": "它的日志会保留多少天？",
+          "answer_points": [
+            "海湾存储 2.0 的日志保留 26 天，到期由轮转任务清理。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-04-security",
+                "quote": "海湾存储 2.0 的日志保留 26 天，到期由轮转任务清理。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-04-16",
+      "split": "dev",
+      "group": "dev-04",
+      "category": "multi_turn",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "海湾存储 1.0 支持按版本回退吗？",
+          "answer_points": [
+            "海湾存储 1.0 不支持按版本回退，必须重新发布原文。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-04-legacy",
+                "quote": "海湾存储 1.0 不支持按版本回退，必须重新发布原文。"
+              }
+            ]
+          ]
+        },
+        {
+          "question": "那 2.0 的回退命令是什么？",
+          "answer_points": [
+            "海湾存储 2.0 回退命令为 zj rollback --revision=previous。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-04-ops",
+                "quote": "海湾存储 2.0 回退命令为 zj rollback --revision=previous。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-04-17",
+      "split": "dev",
+      "group": "dev-04",
+      "category": "no_answer",
+      "answerable": false,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "海湾存储 2.0 的商业授权价格是多少？",
+          "answer_points": [],
+          "evidence_groups": []
+        }
+      ]
+    },
+    {
+      "id": "dev-04-18",
+      "split": "dev",
+      "group": "dev-04",
+      "category": "no_answer",
+      "answerable": false,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "海湾存储 3.0 的端口是多少？",
+          "answer_points": [],
+          "evidence_groups": []
+        }
+      ]
+    },
+    {
+      "id": "dev-04-19",
+      "split": "dev",
+      "group": "dev-04",
+      "category": "no_answer",
+      "answerable": false,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "海湾存储 支持哪些 GPU 型号？",
+          "answer_points": [],
+          "evidence_groups": []
+        }
+      ]
+    },
+    {
+      "id": "dev-04-20",
+      "split": "dev",
+      "group": "dev-04",
+      "category": "no_answer",
+      "answerable": false,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "海湾存储 官方负责人电话号码是多少？",
+          "answer_points": [],
+          "evidence_groups": []
+        }
+      ]
+    },
+    {
+      "id": "dev-05-01",
+      "split": "dev",
+      "group": "dev-05",
+      "category": "fact",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "青禾检索 2.0 默认等待多久？",
+          "answer_points": [
+            "青禾检索 2.0 的 search_deadline 默认值为 41 秒。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-05-config",
+                "quote": "青禾检索 2.0 的 search_deadline 默认值为 41 秒。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-05-02",
+      "split": "dev",
+      "group": "dev-05",
+      "category": "fact",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "青禾检索 2.0 监听哪个端口？",
+          "answer_points": [
+            "青禾检索 2.0 的监听端口为 8444。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-05-config",
+                "quote": "青禾检索 2.0 的监听端口为 8444。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-05-03",
+      "split": "dev",
+      "group": "dev-05",
+      "category": "fact",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "谁可以重新发布 青禾检索 2.0？",
+          "answer_points": [
+            "青禾检索 2.0 由管理员执行重新发布；普通成员只允许查询。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-05-security",
+                "quote": "青禾检索 2.0 由管理员执行重新发布；普通成员只允许查询。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-05-04",
+      "split": "dev",
+      "group": "dev-05",
+      "category": "fact",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "青禾检索 2.0 日志多少天后轮转？",
+          "answer_points": [
+            "青禾检索 2.0 的日志保留 29 天，到期由轮转任务清理。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-05-security",
+                "quote": "青禾检索 2.0 的日志保留 29 天，到期由轮转任务清理。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-05-05",
+      "split": "dev",
+      "group": "dev-05",
+      "category": "exact_term",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "青禾检索 的 search_deadline 在 2.0 中如何配置默认秒数？",
+          "answer_points": [
+            "青禾检索 2.0 的 search_deadline 默认值为 41 秒。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-05-config",
+                "quote": "青禾检索 2.0 的 search_deadline 默认值为 41 秒。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-05-06",
+      "split": "dev",
+      "group": "dev-05",
+      "category": "exact_term",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "青禾检索 2.0 的 ZJ-314 有几次重试？",
+          "answer_points": [
+            "青禾检索 2.0 在 ZJ-314 错误时最多重试 6 次。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-05-config",
+                "quote": "青禾检索 2.0 在 ZJ-314 错误时最多重试 6 次。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-05-07",
+      "split": "dev",
+      "group": "dev-05",
+      "category": "exact_term",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "青禾检索 2.0 的 access_token 如何处理？",
+          "answer_points": [
+            "青禾检索 2.0 的脱敏字段是 access_token，禁止写入日志。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-05-security",
+                "quote": "青禾检索 2.0 的脱敏字段是 access_token，禁止写入日志。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-05-08",
+      "split": "dev",
+      "group": "dev-05",
+      "category": "exact_term",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "给出 青禾检索 2.0 的 zj approve 完整命令。",
+          "answer_points": [
+            "青禾检索 2.0 的审批命令为 zj approve --service=5。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-05-security",
+                "quote": "青禾检索 2.0 的审批命令为 zj approve --service=5。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-05-09",
+      "split": "dev",
+      "group": "dev-05",
+      "category": "cross_document",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "青禾检索 2.0 遇到 ZJ-314 如何检查、重试几次？",
+          "answer_points": [
+            "青禾检索 2.0 出现 ZJ-314 时先检查证书有效期，再检查服务时钟。",
+            "青禾检索 2.0 在 ZJ-314 错误时最多重试 6 次。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-05-ops",
+                "quote": "青禾检索 2.0 出现 ZJ-314 时先检查证书有效期，再检查服务时钟。"
+              }
+            ],
+            [
+              {
+                "source_id": "dev-05-config",
+                "quote": "青禾检索 2.0 在 ZJ-314 错误时最多重试 6 次。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-05-10",
+      "split": "dev",
+      "group": "dev-05",
+      "category": "cross_document",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "青禾检索 2.0 由谁发布、发布前检查什么？",
+          "answer_points": [
+            "青禾检索 2.0 由管理员执行重新发布；普通成员只允许查询。",
+            "青禾检索 2.0 发布前依次完成原文校验、权限复核和索引计数比对。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-05-security",
+                "quote": "青禾检索 2.0 由管理员执行重新发布；普通成员只允许查询。"
+              }
+            ],
+            [
+              {
+                "source_id": "dev-05-ops",
+                "quote": "青禾检索 2.0 发布前依次完成原文校验、权限复核和索引计数比对。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-05-11",
+      "split": "dev",
+      "group": "dev-05",
+      "category": "cross_document",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "青禾检索 2.0 重试耗尽怎么办，最多重试几次？",
+          "answer_points": [
+            "青禾检索 2.0 完成重试仍失败时，隔离该任务并通知值班管理员。",
+            "青禾检索 2.0 在 ZJ-314 错误时最多重试 6 次。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-05-ops",
+                "quote": "青禾检索 2.0 完成重试仍失败时，隔离该任务并通知值班管理员。"
+              }
+            ],
+            [
+              {
+                "source_id": "dev-05-config",
+                "quote": "青禾检索 2.0 在 ZJ-314 错误时最多重试 6 次。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-05-12",
+      "split": "dev",
+      "group": "dev-05",
+      "category": "version",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "青禾检索 的 search_deadline 从 1.0 到 2.0 默认值怎样变化？",
+          "answer_points": [
+            "青禾检索 1.0 的 search_deadline 默认值为 60 秒。",
+            "青禾检索 2.0 的 search_deadline 默认值为 41 秒。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-05-legacy",
+                "quote": "青禾检索 1.0 的 search_deadline 默认值为 60 秒。"
+              }
+            ],
+            [
+              {
+                "source_id": "dev-05-config",
+                "quote": "青禾检索 2.0 的 search_deadline 默认值为 41 秒。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-05-13",
+      "split": "dev",
+      "group": "dev-05",
+      "category": "version",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "青禾检索 1.0 与 2.0 日志保留期分别是多少？",
+          "answer_points": [
+            "青禾检索 1.0 的日志保留 37 天。",
+            "青禾检索 2.0 的日志保留 29 天，到期由轮转任务清理。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-05-legacy",
+                "quote": "青禾检索 1.0 的日志保留 37 天。"
+              }
+            ],
+            [
+              {
+                "source_id": "dev-05-security",
+                "quote": "青禾检索 2.0 的日志保留 29 天，到期由轮转任务清理。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-05-14",
+      "split": "dev",
+      "group": "dev-05",
+      "category": "multi_turn",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "青禾检索 2.0 的并行任务上限是多少？",
+          "answer_points": [
+            "青禾检索 2.0 的并行任务上限为 9。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-05-config",
+                "quote": "青禾检索 2.0 的并行任务上限为 9。"
+              }
+            ]
+          ]
+        },
+        {
+          "question": "这个版本的监听端口呢？",
+          "answer_points": [
+            "青禾检索 2.0 的监听端口为 8444。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-05-config",
+                "quote": "青禾检索 2.0 的监听端口为 8444。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-05-15",
+      "split": "dev",
+      "group": "dev-05",
+      "category": "multi_turn",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "青禾检索 2.0 哪个字段禁止写日志？",
+          "answer_points": [
+            "青禾检索 2.0 的脱敏字段是 access_token，禁止写入日志。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-05-security",
+                "quote": "青禾检索 2.0 的脱敏字段是 access_token，禁止写入日志。"
+              }
+            ]
+          ]
+        },
+        {
+          "question": "它的日志会保留多少天？",
+          "answer_points": [
+            "青禾检索 2.0 的日志保留 29 天，到期由轮转任务清理。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-05-security",
+                "quote": "青禾检索 2.0 的日志保留 29 天，到期由轮转任务清理。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-05-16",
+      "split": "dev",
+      "group": "dev-05",
+      "category": "multi_turn",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "青禾检索 1.0 支持按版本回退吗？",
+          "answer_points": [
+            "青禾检索 1.0 不支持按版本回退，必须重新发布原文。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-05-legacy",
+                "quote": "青禾检索 1.0 不支持按版本回退，必须重新发布原文。"
+              }
+            ]
+          ]
+        },
+        {
+          "question": "那 2.0 的回退命令是什么？",
+          "answer_points": [
+            "青禾检索 2.0 回退命令为 zj rollback --revision=previous。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "dev-05-ops",
+                "quote": "青禾检索 2.0 回退命令为 zj rollback --revision=previous。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-05-17",
+      "split": "dev",
+      "group": "dev-05",
+      "category": "no_answer",
+      "answerable": false,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "青禾检索 2.0 的商业授权价格是多少？",
+          "answer_points": [],
+          "evidence_groups": []
+        }
+      ]
+    },
+    {
+      "id": "dev-05-18",
+      "split": "dev",
+      "group": "dev-05",
+      "category": "no_answer",
+      "answerable": false,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "青禾检索 3.0 的端口是多少？",
+          "answer_points": [],
+          "evidence_groups": []
+        }
+      ]
+    },
+    {
+      "id": "dev-05-19",
+      "split": "dev",
+      "group": "dev-05",
+      "category": "no_answer",
+      "answerable": false,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "青禾检索 支持哪些 GPU 型号？",
+          "answer_points": [],
+          "evidence_groups": []
+        }
+      ]
+    },
+    {
+      "id": "dev-05-20",
+      "split": "dev",
+      "group": "dev-05",
+      "category": "no_answer",
+      "answerable": false,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "青禾检索 官方负责人电话号码是多少？",
+          "answer_points": [],
+          "evidence_groups": []
+        }
+      ]
+    },
+    {
+      "id": "acceptance-06-01",
+      "split": "acceptance",
+      "group": "acceptance-06",
+      "category": "fact",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "为 晨光部署 2.0 制作运行卡片，请填写任务并行数量限制。",
+          "answer_points": [
+            "晨光部署 2.0 的并行任务上限为 10。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-06-config",
+                "quote": "晨光部署 2.0 的并行任务上限为 10。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-06-02",
+      "split": "acceptance",
+      "group": "acceptance-06",
+      "category": "fact",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "把 晨光部署 2.0 的访问端口写入防火墙申请应填什么数字？",
+          "answer_points": [
+            "晨光部署 2.0 的监听端口为 8455。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-06-config",
+                "quote": "晨光部署 2.0 的监听端口为 8455。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-06-03",
+      "split": "acceptance",
+      "group": "acceptance-06",
+      "category": "fact",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "审计 晨光部署 2.0 日志时，哪个具体字段绝不能出现？",
+          "answer_points": [
+            "晨光部署 2.0 的脱敏字段是 access_token，禁止写入日志。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-06-security",
+                "quote": "晨光部署 2.0 的脱敏字段是 access_token，禁止写入日志。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-06-04",
+      "split": "acceptance",
+      "group": "acceptance-06",
+      "category": "fact",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "运维要回滚 晨光部署 2.0，请提供资料里的可执行命令。",
+          "answer_points": [
+            "晨光部署 2.0 回退命令为 zj rollback --revision=previous。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-06-ops",
+                "quote": "晨光部署 2.0 回退命令为 zj rollback --revision=previous。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-06-05",
+      "split": "acceptance",
+      "group": "acceptance-06",
+      "category": "exact_term",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "配置检查指出 deploy_deadline 被改动，晨光部署 2.0 应恢复成多少秒？",
+          "answer_points": [
+            "晨光部署 2.0 的 deploy_deadline 默认值为 48 秒。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-06-config",
+                "quote": "晨光部署 2.0 的 deploy_deadline 默认值为 48 秒。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-06-06",
+      "split": "acceptance",
+      "group": "acceptance-06",
+      "category": "exact_term",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "报警 ZJ-315 来自 晨光部署 2.0，排查顺序是什么？",
+          "answer_points": [
+            "晨光部署 2.0 出现 ZJ-315 时先检查证书有效期，再检查服务时钟。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-06-ops",
+                "quote": "晨光部署 2.0 出现 ZJ-315 时先检查证书有效期，再检查服务时钟。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-06-07",
+      "split": "acceptance",
+      "group": "acceptance-06",
+      "category": "exact_term",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "运行 zj approve 前，要审批 晨光部署 2.0 时 service 参数取何值？",
+          "answer_points": [
+            "晨光部署 2.0 的审批命令为 zj approve --service=6。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-06-security",
+                "quote": "晨光部署 2.0 的审批命令为 zj approve --service=6。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-06-08",
+      "split": "acceptance",
+      "group": "acceptance-06",
+      "category": "exact_term",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "为 晨光部署 2.0 核对 zj rollback 的 revision 参数。",
+          "answer_points": [
+            "晨光部署 2.0 回退命令为 zj rollback --revision=previous。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-06-ops",
+                "quote": "晨光部署 2.0 回退命令为 zj rollback --revision=previous。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-06-09",
+      "split": "acceptance",
+      "group": "acceptance-06",
+      "category": "cross_document",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "为 晨光部署 2.0 编写 ZJ-315 的值班处置卡，包含检查顺序、尝试次数及最终处置。",
+          "answer_points": [
+            "晨光部署 2.0 出现 ZJ-315 时先检查证书有效期，再检查服务时钟。",
+            "晨光部署 2.0 在 ZJ-315 错误时最多重试 7 次。",
+            "晨光部署 2.0 完成重试仍失败时，隔离该任务并通知值班管理员。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-06-ops",
+                "quote": "晨光部署 2.0 出现 ZJ-315 时先检查证书有效期，再检查服务时钟。"
+              }
+            ],
+            [
+              {
+                "source_id": "acceptance-06-config",
+                "quote": "晨光部署 2.0 在 ZJ-315 错误时最多重试 7 次。"
+              }
+            ],
+            [
+              {
+                "source_id": "acceptance-06-ops",
+                "quote": "晨光部署 2.0 完成重试仍失败时，隔离该任务并通知值班管理员。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-06-10",
+      "split": "acceptance",
+      "group": "acceptance-06",
+      "category": "cross_document",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "为 晨光部署 2.0 编写上线与日志合规卡，需要什么脱敏字段、保留时间和发布前检查？",
+          "answer_points": [
+            "晨光部署 2.0 的脱敏字段是 access_token，禁止写入日志。",
+            "晨光部署 2.0 的日志保留 32 天，到期由轮转任务清理。",
+            "晨光部署 2.0 发布前依次完成原文校验、权限复核和索引计数比对。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-06-security",
+                "quote": "晨光部署 2.0 的脱敏字段是 access_token，禁止写入日志。"
+              }
+            ],
+            [
+              {
+                "source_id": "acceptance-06-security",
+                "quote": "晨光部署 2.0 的日志保留 32 天，到期由轮转任务清理。"
+              }
+            ],
+            [
+              {
+                "source_id": "acceptance-06-ops",
+                "quote": "晨光部署 2.0 发布前依次完成原文校验、权限复核和索引计数比对。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-06-11",
+      "split": "acceptance",
+      "group": "acceptance-06",
+      "category": "cross_document",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "作为普通成员，我能重新发布 晨光部署 2.0 吗？如果由有权人员操作，需要通过哪三项检查？",
+          "answer_points": [
+            "晨光部署 2.0 由管理员执行重新发布；普通成员只允许查询。",
+            "晨光部署 2.0 发布前依次完成原文校验、权限复核和索引计数比对。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-06-security",
+                "quote": "晨光部署 2.0 由管理员执行重新发布；普通成员只允许查询。"
+              }
+            ],
+            [
+              {
+                "source_id": "acceptance-06-ops",
+                "quote": "晨光部署 2.0 发布前依次完成原文校验、权限复核和索引计数比对。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-06-12",
+      "split": "acceptance",
+      "group": "acceptance-06",
+      "category": "version",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "晨光部署 升级 2.0 后防火墙规则需从哪个旧端口换成哪个新端口？",
+          "answer_points": [
+            "晨光部署 1.0 的监听端口为 8155。",
+            "晨光部署 2.0 的监听端口为 8455。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-06-legacy",
+                "quote": "晨光部署 1.0 的监听端口为 8155。"
+              }
+            ],
+            [
+              {
+                "source_id": "acceptance-06-config",
+                "quote": "晨光部署 2.0 的监听端口为 8455。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-06-13",
+      "split": "acceptance",
+      "group": "acceptance-06",
+      "category": "version",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "晨光部署 的回退能力在 1.0 和 2.0 有什么差异？请给出各自做法。",
+          "answer_points": [
+            "晨光部署 1.0 不支持按版本回退，必须重新发布原文。",
+            "晨光部署 2.0 回退命令为 zj rollback --revision=previous。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-06-legacy",
+                "quote": "晨光部署 1.0 不支持按版本回退，必须重新发布原文。"
+              }
+            ],
+            [
+              {
+                "source_id": "acceptance-06-ops",
+                "quote": "晨光部署 2.0 回退命令为 zj rollback --revision=previous。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-06-14",
+      "split": "acceptance",
+      "group": "acceptance-06",
+      "category": "multi_turn",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "我在为 晨光部署 2.0 设置日志到期清理，请先确认保留天数。",
+          "answer_points": [
+            "晨光部署 2.0 的日志保留 32 天，到期由轮转任务清理。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-06-security",
+                "quote": "晨光部署 2.0 的日志保留 32 天，到期由轮转任务清理。"
+              }
+            ]
+          ]
+        },
+        {
+          "question": "如果切回 1.0，这个天数应怎样调整？",
+          "answer_points": [
+            "晨光部署 1.0 的日志保留 40 天。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-06-legacy",
+                "quote": "晨光部署 1.0 的日志保留 40 天。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-06-15",
+      "split": "acceptance",
+      "group": "acceptance-06",
+      "category": "multi_turn",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "晨光部署 2.0 发生 ZJ-315，首先应按什么顺序排查？",
+          "answer_points": [
+            "晨光部署 2.0 出现 ZJ-315 时先检查证书有效期，再检查服务时钟。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-06-ops",
+                "quote": "晨光部署 2.0 出现 ZJ-315 时先检查证书有效期，再检查服务时钟。"
+              }
+            ]
+          ]
+        },
+        {
+          "question": "这些操作后仍然失败且重试已经耗尽，下一步呢？",
+          "answer_points": [
+            "晨光部署 2.0 完成重试仍失败时，隔离该任务并通知值班管理员。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-06-ops",
+                "quote": "晨光部署 2.0 完成重试仍失败时，隔离该任务并通知值班管理员。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-06-16",
+      "split": "acceptance",
+      "group": "acceptance-06",
+      "category": "multi_turn",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "晨光部署 2.0 发布前如何验收资料？",
+          "answer_points": [
+            "晨光部署 2.0 发布前依次完成原文校验、权限复核和索引计数比对。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-06-ops",
+                "quote": "晨光部署 2.0 发布前依次完成原文校验、权限复核和索引计数比对。"
+              }
+            ]
+          ]
+        },
+        {
+          "question": "谁有权执行刚才提到的发布？",
+          "answer_points": [
+            "晨光部署 2.0 由管理员执行重新发布；普通成员只允许查询。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-06-security",
+                "quote": "晨光部署 2.0 由管理员执行重新发布；普通成员只允许查询。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-06-17",
+      "split": "acceptance",
+      "group": "acceptance-06",
+      "category": "no_answer",
+      "answerable": false,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "请计算 晨光部署 2.0 全年承诺可用性 SLA。",
+          "answer_points": [],
+          "evidence_groups": []
+        }
+      ]
+    },
+    {
+      "id": "acceptance-06-18",
+      "split": "acceptance",
+      "group": "acceptance-06",
+      "category": "no_answer",
+      "answerable": false,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "请列出 晨光部署 2.0 的跨区网络带宽最低要求。",
+          "answer_points": [],
+          "evidence_groups": []
+        }
+      ]
+    },
+    {
+      "id": "acceptance-06-19",
+      "split": "acceptance",
+      "group": "acceptance-06",
+      "category": "no_answer",
+      "answerable": false,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "晨光部署 最新未发布版本 9.0 的并行限制是多少？",
+          "answer_points": [],
+          "evidence_groups": []
+        }
+      ]
+    },
+    {
+      "id": "acceptance-06-20",
+      "split": "acceptance",
+      "group": "acceptance-06",
+      "category": "no_answer",
+      "answerable": false,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "给出 晨光部署 2.0 丢失证书的私钥明文。",
+          "answer_points": [],
+          "evidence_groups": []
+        }
+      ]
+    },
+    {
+      "id": "acceptance-07-01",
+      "split": "acceptance",
+      "group": "acceptance-07",
+      "category": "fact",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "为 远帆复制 2.0 制作运行卡片，请填写任务并行数量限制。",
+          "answer_points": [
+            "远帆复制 2.0 的并行任务上限为 11。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-07-config",
+                "quote": "远帆复制 2.0 的并行任务上限为 11。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-07-02",
+      "split": "acceptance",
+      "group": "acceptance-07",
+      "category": "fact",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "把 远帆复制 2.0 的访问端口写入防火墙申请应填什么数字？",
+          "answer_points": [
+            "远帆复制 2.0 的监听端口为 8466。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-07-config",
+                "quote": "远帆复制 2.0 的监听端口为 8466。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-07-03",
+      "split": "acceptance",
+      "group": "acceptance-07",
+      "category": "fact",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "审计 远帆复制 2.0 日志时，哪个具体字段绝不能出现？",
+          "answer_points": [
+            "远帆复制 2.0 的脱敏字段是 access_token，禁止写入日志。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-07-security",
+                "quote": "远帆复制 2.0 的脱敏字段是 access_token，禁止写入日志。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-07-04",
+      "split": "acceptance",
+      "group": "acceptance-07",
+      "category": "fact",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "运维要回滚 远帆复制 2.0，请提供资料里的可执行命令。",
+          "answer_points": [
+            "远帆复制 2.0 回退命令为 zj rollback --revision=previous。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-07-ops",
+                "quote": "远帆复制 2.0 回退命令为 zj rollback --revision=previous。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-07-05",
+      "split": "acceptance",
+      "group": "acceptance-07",
+      "category": "exact_term",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "配置检查指出 replica_deadline 被改动，远帆复制 2.0 应恢复成多少秒？",
+          "answer_points": [
+            "远帆复制 2.0 的 replica_deadline 默认值为 55 秒。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-07-config",
+                "quote": "远帆复制 2.0 的 replica_deadline 默认值为 55 秒。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-07-06",
+      "split": "acceptance",
+      "group": "acceptance-07",
+      "category": "exact_term",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "报警 ZJ-316 来自 远帆复制 2.0，排查顺序是什么？",
+          "answer_points": [
+            "远帆复制 2.0 出现 ZJ-316 时先检查证书有效期，再检查服务时钟。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-07-ops",
+                "quote": "远帆复制 2.0 出现 ZJ-316 时先检查证书有效期，再检查服务时钟。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-07-07",
+      "split": "acceptance",
+      "group": "acceptance-07",
+      "category": "exact_term",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "运行 zj approve 前，要审批 远帆复制 2.0 时 service 参数取何值？",
+          "answer_points": [
+            "远帆复制 2.0 的审批命令为 zj approve --service=7。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-07-security",
+                "quote": "远帆复制 2.0 的审批命令为 zj approve --service=7。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-07-08",
+      "split": "acceptance",
+      "group": "acceptance-07",
+      "category": "exact_term",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "为 远帆复制 2.0 核对 zj rollback 的 revision 参数。",
+          "answer_points": [
+            "远帆复制 2.0 回退命令为 zj rollback --revision=previous。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-07-ops",
+                "quote": "远帆复制 2.0 回退命令为 zj rollback --revision=previous。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-07-09",
+      "split": "acceptance",
+      "group": "acceptance-07",
+      "category": "cross_document",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "为 远帆复制 2.0 编写 ZJ-316 的值班处置卡，包含检查顺序、尝试次数及最终处置。",
+          "answer_points": [
+            "远帆复制 2.0 出现 ZJ-316 时先检查证书有效期，再检查服务时钟。",
+            "远帆复制 2.0 在 ZJ-316 错误时最多重试 8 次。",
+            "远帆复制 2.0 完成重试仍失败时，隔离该任务并通知值班管理员。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-07-ops",
+                "quote": "远帆复制 2.0 出现 ZJ-316 时先检查证书有效期，再检查服务时钟。"
+              }
+            ],
+            [
+              {
+                "source_id": "acceptance-07-config",
+                "quote": "远帆复制 2.0 在 ZJ-316 错误时最多重试 8 次。"
+              }
+            ],
+            [
+              {
+                "source_id": "acceptance-07-ops",
+                "quote": "远帆复制 2.0 完成重试仍失败时，隔离该任务并通知值班管理员。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-07-10",
+      "split": "acceptance",
+      "group": "acceptance-07",
+      "category": "cross_document",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "为 远帆复制 2.0 编写上线与日志合规卡，需要什么脱敏字段、保留时间和发布前检查？",
+          "answer_points": [
+            "远帆复制 2.0 的脱敏字段是 access_token，禁止写入日志。",
+            "远帆复制 2.0 的日志保留 35 天，到期由轮转任务清理。",
+            "远帆复制 2.0 发布前依次完成原文校验、权限复核和索引计数比对。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-07-security",
+                "quote": "远帆复制 2.0 的脱敏字段是 access_token，禁止写入日志。"
+              }
+            ],
+            [
+              {
+                "source_id": "acceptance-07-security",
+                "quote": "远帆复制 2.0 的日志保留 35 天，到期由轮转任务清理。"
+              }
+            ],
+            [
+              {
+                "source_id": "acceptance-07-ops",
+                "quote": "远帆复制 2.0 发布前依次完成原文校验、权限复核和索引计数比对。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-07-11",
+      "split": "acceptance",
+      "group": "acceptance-07",
+      "category": "cross_document",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "作为普通成员，我能重新发布 远帆复制 2.0 吗？如果由有权人员操作，需要通过哪三项检查？",
+          "answer_points": [
+            "远帆复制 2.0 由管理员执行重新发布；普通成员只允许查询。",
+            "远帆复制 2.0 发布前依次完成原文校验、权限复核和索引计数比对。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-07-security",
+                "quote": "远帆复制 2.0 由管理员执行重新发布；普通成员只允许查询。"
+              }
+            ],
+            [
+              {
+                "source_id": "acceptance-07-ops",
+                "quote": "远帆复制 2.0 发布前依次完成原文校验、权限复核和索引计数比对。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-07-12",
+      "split": "acceptance",
+      "group": "acceptance-07",
+      "category": "version",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "远帆复制 升级 2.0 后防火墙规则需从哪个旧端口换成哪个新端口？",
+          "answer_points": [
+            "远帆复制 1.0 的监听端口为 8166。",
+            "远帆复制 2.0 的监听端口为 8466。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-07-legacy",
+                "quote": "远帆复制 1.0 的监听端口为 8166。"
+              }
+            ],
+            [
+              {
+                "source_id": "acceptance-07-config",
+                "quote": "远帆复制 2.0 的监听端口为 8466。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-07-13",
+      "split": "acceptance",
+      "group": "acceptance-07",
+      "category": "version",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "远帆复制 的回退能力在 1.0 和 2.0 有什么差异？请给出各自做法。",
+          "answer_points": [
+            "远帆复制 1.0 不支持按版本回退，必须重新发布原文。",
+            "远帆复制 2.0 回退命令为 zj rollback --revision=previous。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-07-legacy",
+                "quote": "远帆复制 1.0 不支持按版本回退，必须重新发布原文。"
+              }
+            ],
+            [
+              {
+                "source_id": "acceptance-07-ops",
+                "quote": "远帆复制 2.0 回退命令为 zj rollback --revision=previous。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-07-14",
+      "split": "acceptance",
+      "group": "acceptance-07",
+      "category": "multi_turn",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "我在为 远帆复制 2.0 设置日志到期清理，请先确认保留天数。",
+          "answer_points": [
+            "远帆复制 2.0 的日志保留 35 天，到期由轮转任务清理。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-07-security",
+                "quote": "远帆复制 2.0 的日志保留 35 天，到期由轮转任务清理。"
+              }
+            ]
+          ]
+        },
+        {
+          "question": "如果切回 1.0，这个天数应怎样调整？",
+          "answer_points": [
+            "远帆复制 1.0 的日志保留 43 天。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-07-legacy",
+                "quote": "远帆复制 1.0 的日志保留 43 天。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-07-15",
+      "split": "acceptance",
+      "group": "acceptance-07",
+      "category": "multi_turn",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "远帆复制 2.0 发生 ZJ-316，首先应按什么顺序排查？",
+          "answer_points": [
+            "远帆复制 2.0 出现 ZJ-316 时先检查证书有效期，再检查服务时钟。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-07-ops",
+                "quote": "远帆复制 2.0 出现 ZJ-316 时先检查证书有效期，再检查服务时钟。"
+              }
+            ]
+          ]
+        },
+        {
+          "question": "这些操作后仍然失败且重试已经耗尽，下一步呢？",
+          "answer_points": [
+            "远帆复制 2.0 完成重试仍失败时，隔离该任务并通知值班管理员。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-07-ops",
+                "quote": "远帆复制 2.0 完成重试仍失败时，隔离该任务并通知值班管理员。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-07-16",
+      "split": "acceptance",
+      "group": "acceptance-07",
+      "category": "multi_turn",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "远帆复制 2.0 发布前如何验收资料？",
+          "answer_points": [
+            "远帆复制 2.0 发布前依次完成原文校验、权限复核和索引计数比对。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-07-ops",
+                "quote": "远帆复制 2.0 发布前依次完成原文校验、权限复核和索引计数比对。"
+              }
+            ]
+          ]
+        },
+        {
+          "question": "谁有权执行刚才提到的发布？",
+          "answer_points": [
+            "远帆复制 2.0 由管理员执行重新发布；普通成员只允许查询。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-07-security",
+                "quote": "远帆复制 2.0 由管理员执行重新发布；普通成员只允许查询。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-07-17",
+      "split": "acceptance",
+      "group": "acceptance-07",
+      "category": "no_answer",
+      "answerable": false,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "请计算 远帆复制 2.0 全年承诺可用性 SLA。",
+          "answer_points": [],
+          "evidence_groups": []
+        }
+      ]
+    },
+    {
+      "id": "acceptance-07-18",
+      "split": "acceptance",
+      "group": "acceptance-07",
+      "category": "no_answer",
+      "answerable": false,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "请列出 远帆复制 2.0 的跨区网络带宽最低要求。",
+          "answer_points": [],
+          "evidence_groups": []
+        }
+      ]
+    },
+    {
+      "id": "acceptance-07-19",
+      "split": "acceptance",
+      "group": "acceptance-07",
+      "category": "no_answer",
+      "answerable": false,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "远帆复制 最新未发布版本 9.0 的并行限制是多少？",
+          "answer_points": [],
+          "evidence_groups": []
+        }
+      ]
+    },
+    {
+      "id": "acceptance-07-20",
+      "split": "acceptance",
+      "group": "acceptance-07",
+      "category": "no_answer",
+      "answerable": false,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "给出 远帆复制 2.0 丢失证书的私钥明文。",
+          "answer_points": [],
+          "evidence_groups": []
+        }
+      ]
+    },
+    {
+      "id": "acceptance-08-01",
+      "split": "acceptance",
+      "group": "acceptance-08",
+      "category": "fact",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "为 铜铃审计 2.0 制作运行卡片，请填写任务并行数量限制。",
+          "answer_points": [
+            "铜铃审计 2.0 的并行任务上限为 12。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-08-config",
+                "quote": "铜铃审计 2.0 的并行任务上限为 12。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-08-02",
+      "split": "acceptance",
+      "group": "acceptance-08",
+      "category": "fact",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "把 铜铃审计 2.0 的访问端口写入防火墙申请应填什么数字？",
+          "answer_points": [
+            "铜铃审计 2.0 的监听端口为 8477。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-08-config",
+                "quote": "铜铃审计 2.0 的监听端口为 8477。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-08-03",
+      "split": "acceptance",
+      "group": "acceptance-08",
+      "category": "fact",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "审计 铜铃审计 2.0 日志时，哪个具体字段绝不能出现？",
+          "answer_points": [
+            "铜铃审计 2.0 的脱敏字段是 access_token，禁止写入日志。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-08-security",
+                "quote": "铜铃审计 2.0 的脱敏字段是 access_token，禁止写入日志。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-08-04",
+      "split": "acceptance",
+      "group": "acceptance-08",
+      "category": "fact",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "运维要回滚 铜铃审计 2.0，请提供资料里的可执行命令。",
+          "answer_points": [
+            "铜铃审计 2.0 回退命令为 zj rollback --revision=previous。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-08-ops",
+                "quote": "铜铃审计 2.0 回退命令为 zj rollback --revision=previous。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-08-05",
+      "split": "acceptance",
+      "group": "acceptance-08",
+      "category": "exact_term",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "配置检查指出 audit_deadline 被改动，铜铃审计 2.0 应恢复成多少秒？",
+          "answer_points": [
+            "铜铃审计 2.0 的 audit_deadline 默认值为 62 秒。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-08-config",
+                "quote": "铜铃审计 2.0 的 audit_deadline 默认值为 62 秒。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-08-06",
+      "split": "acceptance",
+      "group": "acceptance-08",
+      "category": "exact_term",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "报警 ZJ-317 来自 铜铃审计 2.0，排查顺序是什么？",
+          "answer_points": [
+            "铜铃审计 2.0 出现 ZJ-317 时先检查证书有效期，再检查服务时钟。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-08-ops",
+                "quote": "铜铃审计 2.0 出现 ZJ-317 时先检查证书有效期，再检查服务时钟。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-08-07",
+      "split": "acceptance",
+      "group": "acceptance-08",
+      "category": "exact_term",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "运行 zj approve 前，要审批 铜铃审计 2.0 时 service 参数取何值？",
+          "answer_points": [
+            "铜铃审计 2.0 的审批命令为 zj approve --service=8。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-08-security",
+                "quote": "铜铃审计 2.0 的审批命令为 zj approve --service=8。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-08-08",
+      "split": "acceptance",
+      "group": "acceptance-08",
+      "category": "exact_term",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "为 铜铃审计 2.0 核对 zj rollback 的 revision 参数。",
+          "answer_points": [
+            "铜铃审计 2.0 回退命令为 zj rollback --revision=previous。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-08-ops",
+                "quote": "铜铃审计 2.0 回退命令为 zj rollback --revision=previous。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-08-09",
+      "split": "acceptance",
+      "group": "acceptance-08",
+      "category": "cross_document",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "为 铜铃审计 2.0 编写 ZJ-317 的值班处置卡，包含检查顺序、尝试次数及最终处置。",
+          "answer_points": [
+            "铜铃审计 2.0 出现 ZJ-317 时先检查证书有效期，再检查服务时钟。",
+            "铜铃审计 2.0 在 ZJ-317 错误时最多重试 9 次。",
+            "铜铃审计 2.0 完成重试仍失败时，隔离该任务并通知值班管理员。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-08-ops",
+                "quote": "铜铃审计 2.0 出现 ZJ-317 时先检查证书有效期，再检查服务时钟。"
+              }
+            ],
+            [
+              {
+                "source_id": "acceptance-08-config",
+                "quote": "铜铃审计 2.0 在 ZJ-317 错误时最多重试 9 次。"
+              }
+            ],
+            [
+              {
+                "source_id": "acceptance-08-ops",
+                "quote": "铜铃审计 2.0 完成重试仍失败时，隔离该任务并通知值班管理员。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-08-10",
+      "split": "acceptance",
+      "group": "acceptance-08",
+      "category": "cross_document",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "为 铜铃审计 2.0 编写上线与日志合规卡，需要什么脱敏字段、保留时间和发布前检查？",
+          "answer_points": [
+            "铜铃审计 2.0 的脱敏字段是 access_token，禁止写入日志。",
+            "铜铃审计 2.0 的日志保留 38 天，到期由轮转任务清理。",
+            "铜铃审计 2.0 发布前依次完成原文校验、权限复核和索引计数比对。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-08-security",
+                "quote": "铜铃审计 2.0 的脱敏字段是 access_token，禁止写入日志。"
+              }
+            ],
+            [
+              {
+                "source_id": "acceptance-08-security",
+                "quote": "铜铃审计 2.0 的日志保留 38 天，到期由轮转任务清理。"
+              }
+            ],
+            [
+              {
+                "source_id": "acceptance-08-ops",
+                "quote": "铜铃审计 2.0 发布前依次完成原文校验、权限复核和索引计数比对。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-08-11",
+      "split": "acceptance",
+      "group": "acceptance-08",
+      "category": "cross_document",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "作为普通成员，我能重新发布 铜铃审计 2.0 吗？如果由有权人员操作，需要通过哪三项检查？",
+          "answer_points": [
+            "铜铃审计 2.0 由管理员执行重新发布；普通成员只允许查询。",
+            "铜铃审计 2.0 发布前依次完成原文校验、权限复核和索引计数比对。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-08-security",
+                "quote": "铜铃审计 2.0 由管理员执行重新发布；普通成员只允许查询。"
+              }
+            ],
+            [
+              {
+                "source_id": "acceptance-08-ops",
+                "quote": "铜铃审计 2.0 发布前依次完成原文校验、权限复核和索引计数比对。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-08-12",
+      "split": "acceptance",
+      "group": "acceptance-08",
+      "category": "version",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "铜铃审计 升级 2.0 后防火墙规则需从哪个旧端口换成哪个新端口？",
+          "answer_points": [
+            "铜铃审计 1.0 的监听端口为 8177。",
+            "铜铃审计 2.0 的监听端口为 8477。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-08-legacy",
+                "quote": "铜铃审计 1.0 的监听端口为 8177。"
+              }
+            ],
+            [
+              {
+                "source_id": "acceptance-08-config",
+                "quote": "铜铃审计 2.0 的监听端口为 8477。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-08-13",
+      "split": "acceptance",
+      "group": "acceptance-08",
+      "category": "version",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "铜铃审计 的回退能力在 1.0 和 2.0 有什么差异？请给出各自做法。",
+          "answer_points": [
+            "铜铃审计 1.0 不支持按版本回退，必须重新发布原文。",
+            "铜铃审计 2.0 回退命令为 zj rollback --revision=previous。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-08-legacy",
+                "quote": "铜铃审计 1.0 不支持按版本回退，必须重新发布原文。"
+              }
+            ],
+            [
+              {
+                "source_id": "acceptance-08-ops",
+                "quote": "铜铃审计 2.0 回退命令为 zj rollback --revision=previous。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-08-14",
+      "split": "acceptance",
+      "group": "acceptance-08",
+      "category": "multi_turn",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "我在为 铜铃审计 2.0 设置日志到期清理，请先确认保留天数。",
+          "answer_points": [
+            "铜铃审计 2.0 的日志保留 38 天，到期由轮转任务清理。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-08-security",
+                "quote": "铜铃审计 2.0 的日志保留 38 天，到期由轮转任务清理。"
+              }
+            ]
+          ]
+        },
+        {
+          "question": "如果切回 1.0，这个天数应怎样调整？",
+          "answer_points": [
+            "铜铃审计 1.0 的日志保留 46 天。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-08-legacy",
+                "quote": "铜铃审计 1.0 的日志保留 46 天。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-08-15",
+      "split": "acceptance",
+      "group": "acceptance-08",
+      "category": "multi_turn",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "铜铃审计 2.0 发生 ZJ-317，首先应按什么顺序排查？",
+          "answer_points": [
+            "铜铃审计 2.0 出现 ZJ-317 时先检查证书有效期，再检查服务时钟。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-08-ops",
+                "quote": "铜铃审计 2.0 出现 ZJ-317 时先检查证书有效期，再检查服务时钟。"
+              }
+            ]
+          ]
+        },
+        {
+          "question": "这些操作后仍然失败且重试已经耗尽，下一步呢？",
+          "answer_points": [
+            "铜铃审计 2.0 完成重试仍失败时，隔离该任务并通知值班管理员。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-08-ops",
+                "quote": "铜铃审计 2.0 完成重试仍失败时，隔离该任务并通知值班管理员。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-08-16",
+      "split": "acceptance",
+      "group": "acceptance-08",
+      "category": "multi_turn",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "铜铃审计 2.0 发布前如何验收资料？",
+          "answer_points": [
+            "铜铃审计 2.0 发布前依次完成原文校验、权限复核和索引计数比对。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-08-ops",
+                "quote": "铜铃审计 2.0 发布前依次完成原文校验、权限复核和索引计数比对。"
+              }
+            ]
+          ]
+        },
+        {
+          "question": "谁有权执行刚才提到的发布？",
+          "answer_points": [
+            "铜铃审计 2.0 由管理员执行重新发布；普通成员只允许查询。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-08-security",
+                "quote": "铜铃审计 2.0 由管理员执行重新发布；普通成员只允许查询。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-08-17",
+      "split": "acceptance",
+      "group": "acceptance-08",
+      "category": "no_answer",
+      "answerable": false,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "请计算 铜铃审计 2.0 全年承诺可用性 SLA。",
+          "answer_points": [],
+          "evidence_groups": []
+        }
+      ]
+    },
+    {
+      "id": "acceptance-08-18",
+      "split": "acceptance",
+      "group": "acceptance-08",
+      "category": "no_answer",
+      "answerable": false,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "请列出 铜铃审计 2.0 的跨区网络带宽最低要求。",
+          "answer_points": [],
+          "evidence_groups": []
+        }
+      ]
+    },
+    {
+      "id": "acceptance-08-19",
+      "split": "acceptance",
+      "group": "acceptance-08",
+      "category": "no_answer",
+      "answerable": false,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "铜铃审计 最新未发布版本 9.0 的并行限制是多少？",
+          "answer_points": [],
+          "evidence_groups": []
+        }
+      ]
+    },
+    {
+      "id": "acceptance-08-20",
+      "split": "acceptance",
+      "group": "acceptance-08",
+      "category": "no_answer",
+      "answerable": false,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "给出 铜铃审计 2.0 丢失证书的私钥明文。",
+          "answer_points": [],
+          "evidence_groups": []
+        }
+      ]
+    },
+    {
+      "id": "acceptance-09-01",
+      "split": "acceptance",
+      "group": "acceptance-09",
+      "category": "fact",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "为 白鹭导出 2.0 制作运行卡片，请填写任务并行数量限制。",
+          "answer_points": [
+            "白鹭导出 2.0 的并行任务上限为 13。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-09-config",
+                "quote": "白鹭导出 2.0 的并行任务上限为 13。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-09-02",
+      "split": "acceptance",
+      "group": "acceptance-09",
+      "category": "fact",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "把 白鹭导出 2.0 的访问端口写入防火墙申请应填什么数字？",
+          "answer_points": [
+            "白鹭导出 2.0 的监听端口为 8488。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-09-config",
+                "quote": "白鹭导出 2.0 的监听端口为 8488。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-09-03",
+      "split": "acceptance",
+      "group": "acceptance-09",
+      "category": "fact",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "审计 白鹭导出 2.0 日志时，哪个具体字段绝不能出现？",
+          "answer_points": [
+            "白鹭导出 2.0 的脱敏字段是 access_token，禁止写入日志。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-09-security",
+                "quote": "白鹭导出 2.0 的脱敏字段是 access_token，禁止写入日志。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-09-04",
+      "split": "acceptance",
+      "group": "acceptance-09",
+      "category": "fact",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "运维要回滚 白鹭导出 2.0，请提供资料里的可执行命令。",
+          "answer_points": [
+            "白鹭导出 2.0 回退命令为 zj rollback --revision=previous。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-09-ops",
+                "quote": "白鹭导出 2.0 回退命令为 zj rollback --revision=previous。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-09-05",
+      "split": "acceptance",
+      "group": "acceptance-09",
+      "category": "exact_term",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "配置检查指出 export_deadline 被改动，白鹭导出 2.0 应恢复成多少秒？",
+          "answer_points": [
+            "白鹭导出 2.0 的 export_deadline 默认值为 69 秒。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-09-config",
+                "quote": "白鹭导出 2.0 的 export_deadline 默认值为 69 秒。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-09-06",
+      "split": "acceptance",
+      "group": "acceptance-09",
+      "category": "exact_term",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "报警 ZJ-318 来自 白鹭导出 2.0，排查顺序是什么？",
+          "answer_points": [
+            "白鹭导出 2.0 出现 ZJ-318 时先检查证书有效期，再检查服务时钟。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-09-ops",
+                "quote": "白鹭导出 2.0 出现 ZJ-318 时先检查证书有效期，再检查服务时钟。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-09-07",
+      "split": "acceptance",
+      "group": "acceptance-09",
+      "category": "exact_term",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "运行 zj approve 前，要审批 白鹭导出 2.0 时 service 参数取何值？",
+          "answer_points": [
+            "白鹭导出 2.0 的审批命令为 zj approve --service=9。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-09-security",
+                "quote": "白鹭导出 2.0 的审批命令为 zj approve --service=9。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-09-08",
+      "split": "acceptance",
+      "group": "acceptance-09",
+      "category": "exact_term",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "为 白鹭导出 2.0 核对 zj rollback 的 revision 参数。",
+          "answer_points": [
+            "白鹭导出 2.0 回退命令为 zj rollback --revision=previous。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-09-ops",
+                "quote": "白鹭导出 2.0 回退命令为 zj rollback --revision=previous。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-09-09",
+      "split": "acceptance",
+      "group": "acceptance-09",
+      "category": "cross_document",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "为 白鹭导出 2.0 编写 ZJ-318 的值班处置卡，包含检查顺序、尝试次数及最终处置。",
+          "answer_points": [
+            "白鹭导出 2.0 出现 ZJ-318 时先检查证书有效期，再检查服务时钟。",
+            "白鹭导出 2.0 在 ZJ-318 错误时最多重试 10 次。",
+            "白鹭导出 2.0 完成重试仍失败时，隔离该任务并通知值班管理员。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-09-ops",
+                "quote": "白鹭导出 2.0 出现 ZJ-318 时先检查证书有效期，再检查服务时钟。"
+              }
+            ],
+            [
+              {
+                "source_id": "acceptance-09-config",
+                "quote": "白鹭导出 2.0 在 ZJ-318 错误时最多重试 10 次。"
+              }
+            ],
+            [
+              {
+                "source_id": "acceptance-09-ops",
+                "quote": "白鹭导出 2.0 完成重试仍失败时，隔离该任务并通知值班管理员。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-09-10",
+      "split": "acceptance",
+      "group": "acceptance-09",
+      "category": "cross_document",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "为 白鹭导出 2.0 编写上线与日志合规卡，需要什么脱敏字段、保留时间和发布前检查？",
+          "answer_points": [
+            "白鹭导出 2.0 的脱敏字段是 access_token，禁止写入日志。",
+            "白鹭导出 2.0 的日志保留 41 天，到期由轮转任务清理。",
+            "白鹭导出 2.0 发布前依次完成原文校验、权限复核和索引计数比对。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-09-security",
+                "quote": "白鹭导出 2.0 的脱敏字段是 access_token，禁止写入日志。"
+              }
+            ],
+            [
+              {
+                "source_id": "acceptance-09-security",
+                "quote": "白鹭导出 2.0 的日志保留 41 天，到期由轮转任务清理。"
+              }
+            ],
+            [
+              {
+                "source_id": "acceptance-09-ops",
+                "quote": "白鹭导出 2.0 发布前依次完成原文校验、权限复核和索引计数比对。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-09-11",
+      "split": "acceptance",
+      "group": "acceptance-09",
+      "category": "cross_document",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "作为普通成员，我能重新发布 白鹭导出 2.0 吗？如果由有权人员操作，需要通过哪三项检查？",
+          "answer_points": [
+            "白鹭导出 2.0 由管理员执行重新发布；普通成员只允许查询。",
+            "白鹭导出 2.0 发布前依次完成原文校验、权限复核和索引计数比对。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-09-security",
+                "quote": "白鹭导出 2.0 由管理员执行重新发布；普通成员只允许查询。"
+              }
+            ],
+            [
+              {
+                "source_id": "acceptance-09-ops",
+                "quote": "白鹭导出 2.0 发布前依次完成原文校验、权限复核和索引计数比对。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-09-12",
+      "split": "acceptance",
+      "group": "acceptance-09",
+      "category": "version",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "白鹭导出 升级 2.0 后防火墙规则需从哪个旧端口换成哪个新端口？",
+          "answer_points": [
+            "白鹭导出 1.0 的监听端口为 8188。",
+            "白鹭导出 2.0 的监听端口为 8488。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-09-legacy",
+                "quote": "白鹭导出 1.0 的监听端口为 8188。"
+              }
+            ],
+            [
+              {
+                "source_id": "acceptance-09-config",
+                "quote": "白鹭导出 2.0 的监听端口为 8488。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-09-13",
+      "split": "acceptance",
+      "group": "acceptance-09",
+      "category": "version",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "白鹭导出 的回退能力在 1.0 和 2.0 有什么差异？请给出各自做法。",
+          "answer_points": [
+            "白鹭导出 1.0 不支持按版本回退，必须重新发布原文。",
+            "白鹭导出 2.0 回退命令为 zj rollback --revision=previous。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-09-legacy",
+                "quote": "白鹭导出 1.0 不支持按版本回退，必须重新发布原文。"
+              }
+            ],
+            [
+              {
+                "source_id": "acceptance-09-ops",
+                "quote": "白鹭导出 2.0 回退命令为 zj rollback --revision=previous。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-09-14",
+      "split": "acceptance",
+      "group": "acceptance-09",
+      "category": "multi_turn",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "我在为 白鹭导出 2.0 设置日志到期清理，请先确认保留天数。",
+          "answer_points": [
+            "白鹭导出 2.0 的日志保留 41 天，到期由轮转任务清理。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-09-security",
+                "quote": "白鹭导出 2.0 的日志保留 41 天，到期由轮转任务清理。"
+              }
+            ]
+          ]
+        },
+        {
+          "question": "如果切回 1.0，这个天数应怎样调整？",
+          "answer_points": [
+            "白鹭导出 1.0 的日志保留 49 天。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-09-legacy",
+                "quote": "白鹭导出 1.0 的日志保留 49 天。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-09-15",
+      "split": "acceptance",
+      "group": "acceptance-09",
+      "category": "multi_turn",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "白鹭导出 2.0 发生 ZJ-318，首先应按什么顺序排查？",
+          "answer_points": [
+            "白鹭导出 2.0 出现 ZJ-318 时先检查证书有效期，再检查服务时钟。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-09-ops",
+                "quote": "白鹭导出 2.0 出现 ZJ-318 时先检查证书有效期，再检查服务时钟。"
+              }
+            ]
+          ]
+        },
+        {
+          "question": "这些操作后仍然失败且重试已经耗尽，下一步呢？",
+          "answer_points": [
+            "白鹭导出 2.0 完成重试仍失败时，隔离该任务并通知值班管理员。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-09-ops",
+                "quote": "白鹭导出 2.0 完成重试仍失败时，隔离该任务并通知值班管理员。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-09-16",
+      "split": "acceptance",
+      "group": "acceptance-09",
+      "category": "multi_turn",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "白鹭导出 2.0 发布前如何验收资料？",
+          "answer_points": [
+            "白鹭导出 2.0 发布前依次完成原文校验、权限复核和索引计数比对。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-09-ops",
+                "quote": "白鹭导出 2.0 发布前依次完成原文校验、权限复核和索引计数比对。"
+              }
+            ]
+          ]
+        },
+        {
+          "question": "谁有权执行刚才提到的发布？",
+          "answer_points": [
+            "白鹭导出 2.0 由管理员执行重新发布；普通成员只允许查询。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-09-security",
+                "quote": "白鹭导出 2.0 由管理员执行重新发布；普通成员只允许查询。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-09-17",
+      "split": "acceptance",
+      "group": "acceptance-09",
+      "category": "no_answer",
+      "answerable": false,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "请计算 白鹭导出 2.0 全年承诺可用性 SLA。",
+          "answer_points": [],
+          "evidence_groups": []
+        }
+      ]
+    },
+    {
+      "id": "acceptance-09-18",
+      "split": "acceptance",
+      "group": "acceptance-09",
+      "category": "no_answer",
+      "answerable": false,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "请列出 白鹭导出 2.0 的跨区网络带宽最低要求。",
+          "answer_points": [],
+          "evidence_groups": []
+        }
+      ]
+    },
+    {
+      "id": "acceptance-09-19",
+      "split": "acceptance",
+      "group": "acceptance-09",
+      "category": "no_answer",
+      "answerable": false,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "白鹭导出 最新未发布版本 9.0 的并行限制是多少？",
+          "answer_points": [],
+          "evidence_groups": []
+        }
+      ]
+    },
+    {
+      "id": "acceptance-09-20",
+      "split": "acceptance",
+      "group": "acceptance-09",
+      "category": "no_answer",
+      "answerable": false,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "给出 白鹭导出 2.0 丢失证书的私钥明文。",
+          "answer_points": [],
+          "evidence_groups": []
+        }
+      ]
+    },
+    {
+      "id": "acceptance-10-01",
+      "split": "acceptance",
+      "group": "acceptance-10",
+      "category": "fact",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "为 北辰恢复 2.0 制作运行卡片，请填写任务并行数量限制。",
+          "answer_points": [
+            "北辰恢复 2.0 的并行任务上限为 14。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-10-config",
+                "quote": "北辰恢复 2.0 的并行任务上限为 14。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-10-02",
+      "split": "acceptance",
+      "group": "acceptance-10",
+      "category": "fact",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "把 北辰恢复 2.0 的访问端口写入防火墙申请应填什么数字？",
+          "answer_points": [
+            "北辰恢复 2.0 的监听端口为 8499。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-10-config",
+                "quote": "北辰恢复 2.0 的监听端口为 8499。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-10-03",
+      "split": "acceptance",
+      "group": "acceptance-10",
+      "category": "fact",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "审计 北辰恢复 2.0 日志时，哪个具体字段绝不能出现？",
+          "answer_points": [
+            "北辰恢复 2.0 的脱敏字段是 access_token，禁止写入日志。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-10-security",
+                "quote": "北辰恢复 2.0 的脱敏字段是 access_token，禁止写入日志。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-10-04",
+      "split": "acceptance",
+      "group": "acceptance-10",
+      "category": "fact",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "运维要回滚 北辰恢复 2.0，请提供资料里的可执行命令。",
+          "answer_points": [
+            "北辰恢复 2.0 回退命令为 zj rollback --revision=previous。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-10-ops",
+                "quote": "北辰恢复 2.0 回退命令为 zj rollback --revision=previous。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-10-05",
+      "split": "acceptance",
+      "group": "acceptance-10",
+      "category": "exact_term",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "配置检查指出 restore_deadline 被改动，北辰恢复 2.0 应恢复成多少秒？",
+          "answer_points": [
+            "北辰恢复 2.0 的 restore_deadline 默认值为 76 秒。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-10-config",
+                "quote": "北辰恢复 2.0 的 restore_deadline 默认值为 76 秒。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-10-06",
+      "split": "acceptance",
+      "group": "acceptance-10",
+      "category": "exact_term",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "报警 ZJ-319 来自 北辰恢复 2.0，排查顺序是什么？",
+          "answer_points": [
+            "北辰恢复 2.0 出现 ZJ-319 时先检查证书有效期，再检查服务时钟。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-10-ops",
+                "quote": "北辰恢复 2.0 出现 ZJ-319 时先检查证书有效期，再检查服务时钟。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-10-07",
+      "split": "acceptance",
+      "group": "acceptance-10",
+      "category": "exact_term",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "运行 zj approve 前，要审批 北辰恢复 2.0 时 service 参数取何值？",
+          "answer_points": [
+            "北辰恢复 2.0 的审批命令为 zj approve --service=10。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-10-security",
+                "quote": "北辰恢复 2.0 的审批命令为 zj approve --service=10。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-10-08",
+      "split": "acceptance",
+      "group": "acceptance-10",
+      "category": "exact_term",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "为 北辰恢复 2.0 核对 zj rollback 的 revision 参数。",
+          "answer_points": [
+            "北辰恢复 2.0 回退命令为 zj rollback --revision=previous。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-10-ops",
+                "quote": "北辰恢复 2.0 回退命令为 zj rollback --revision=previous。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-10-09",
+      "split": "acceptance",
+      "group": "acceptance-10",
+      "category": "cross_document",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "为 北辰恢复 2.0 编写 ZJ-319 的值班处置卡，包含检查顺序、尝试次数及最终处置。",
+          "answer_points": [
+            "北辰恢复 2.0 出现 ZJ-319 时先检查证书有效期，再检查服务时钟。",
+            "北辰恢复 2.0 在 ZJ-319 错误时最多重试 11 次。",
+            "北辰恢复 2.0 完成重试仍失败时，隔离该任务并通知值班管理员。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-10-ops",
+                "quote": "北辰恢复 2.0 出现 ZJ-319 时先检查证书有效期，再检查服务时钟。"
+              }
+            ],
+            [
+              {
+                "source_id": "acceptance-10-config",
+                "quote": "北辰恢复 2.0 在 ZJ-319 错误时最多重试 11 次。"
+              }
+            ],
+            [
+              {
+                "source_id": "acceptance-10-ops",
+                "quote": "北辰恢复 2.0 完成重试仍失败时，隔离该任务并通知值班管理员。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-10-10",
+      "split": "acceptance",
+      "group": "acceptance-10",
+      "category": "cross_document",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "为 北辰恢复 2.0 编写上线与日志合规卡，需要什么脱敏字段、保留时间和发布前检查？",
+          "answer_points": [
+            "北辰恢复 2.0 的脱敏字段是 access_token，禁止写入日志。",
+            "北辰恢复 2.0 的日志保留 44 天，到期由轮转任务清理。",
+            "北辰恢复 2.0 发布前依次完成原文校验、权限复核和索引计数比对。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-10-security",
+                "quote": "北辰恢复 2.0 的脱敏字段是 access_token，禁止写入日志。"
+              }
+            ],
+            [
+              {
+                "source_id": "acceptance-10-security",
+                "quote": "北辰恢复 2.0 的日志保留 44 天，到期由轮转任务清理。"
+              }
+            ],
+            [
+              {
+                "source_id": "acceptance-10-ops",
+                "quote": "北辰恢复 2.0 发布前依次完成原文校验、权限复核和索引计数比对。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-10-11",
+      "split": "acceptance",
+      "group": "acceptance-10",
+      "category": "cross_document",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "作为普通成员，我能重新发布 北辰恢复 2.0 吗？如果由有权人员操作，需要通过哪三项检查？",
+          "answer_points": [
+            "北辰恢复 2.0 由管理员执行重新发布；普通成员只允许查询。",
+            "北辰恢复 2.0 发布前依次完成原文校验、权限复核和索引计数比对。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-10-security",
+                "quote": "北辰恢复 2.0 由管理员执行重新发布；普通成员只允许查询。"
+              }
+            ],
+            [
+              {
+                "source_id": "acceptance-10-ops",
+                "quote": "北辰恢复 2.0 发布前依次完成原文校验、权限复核和索引计数比对。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-10-12",
+      "split": "acceptance",
+      "group": "acceptance-10",
+      "category": "version",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "北辰恢复 升级 2.0 后防火墙规则需从哪个旧端口换成哪个新端口？",
+          "answer_points": [
+            "北辰恢复 1.0 的监听端口为 8199。",
+            "北辰恢复 2.0 的监听端口为 8499。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-10-legacy",
+                "quote": "北辰恢复 1.0 的监听端口为 8199。"
+              }
+            ],
+            [
+              {
+                "source_id": "acceptance-10-config",
+                "quote": "北辰恢复 2.0 的监听端口为 8499。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-10-13",
+      "split": "acceptance",
+      "group": "acceptance-10",
+      "category": "version",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "北辰恢复 的回退能力在 1.0 和 2.0 有什么差异？请给出各自做法。",
+          "answer_points": [
+            "北辰恢复 1.0 不支持按版本回退，必须重新发布原文。",
+            "北辰恢复 2.0 回退命令为 zj rollback --revision=previous。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-10-legacy",
+                "quote": "北辰恢复 1.0 不支持按版本回退，必须重新发布原文。"
+              }
+            ],
+            [
+              {
+                "source_id": "acceptance-10-ops",
+                "quote": "北辰恢复 2.0 回退命令为 zj rollback --revision=previous。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-10-14",
+      "split": "acceptance",
+      "group": "acceptance-10",
+      "category": "multi_turn",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "我在为 北辰恢复 2.0 设置日志到期清理，请先确认保留天数。",
+          "answer_points": [
+            "北辰恢复 2.0 的日志保留 44 天，到期由轮转任务清理。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-10-security",
+                "quote": "北辰恢复 2.0 的日志保留 44 天，到期由轮转任务清理。"
+              }
+            ]
+          ]
+        },
+        {
+          "question": "如果切回 1.0，这个天数应怎样调整？",
+          "answer_points": [
+            "北辰恢复 1.0 的日志保留 52 天。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-10-legacy",
+                "quote": "北辰恢复 1.0 的日志保留 52 天。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-10-15",
+      "split": "acceptance",
+      "group": "acceptance-10",
+      "category": "multi_turn",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "北辰恢复 2.0 发生 ZJ-319，首先应按什么顺序排查？",
+          "answer_points": [
+            "北辰恢复 2.0 出现 ZJ-319 时先检查证书有效期，再检查服务时钟。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-10-ops",
+                "quote": "北辰恢复 2.0 出现 ZJ-319 时先检查证书有效期，再检查服务时钟。"
+              }
+            ]
+          ]
+        },
+        {
+          "question": "这些操作后仍然失败且重试已经耗尽，下一步呢？",
+          "answer_points": [
+            "北辰恢复 2.0 完成重试仍失败时，隔离该任务并通知值班管理员。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-10-ops",
+                "quote": "北辰恢复 2.0 完成重试仍失败时，隔离该任务并通知值班管理员。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-10-16",
+      "split": "acceptance",
+      "group": "acceptance-10",
+      "category": "multi_turn",
+      "answerable": true,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "北辰恢复 2.0 发布前如何验收资料？",
+          "answer_points": [
+            "北辰恢复 2.0 发布前依次完成原文校验、权限复核和索引计数比对。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-10-ops",
+                "quote": "北辰恢复 2.0 发布前依次完成原文校验、权限复核和索引计数比对。"
+              }
+            ]
+          ]
+        },
+        {
+          "question": "谁有权执行刚才提到的发布？",
+          "answer_points": [
+            "北辰恢复 2.0 由管理员执行重新发布；普通成员只允许查询。"
+          ],
+          "evidence_groups": [
+            [
+              {
+                "source_id": "acceptance-10-security",
+                "quote": "北辰恢复 2.0 由管理员执行重新发布；普通成员只允许查询。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance-10-17",
+      "split": "acceptance",
+      "group": "acceptance-10",
+      "category": "no_answer",
+      "answerable": false,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "请计算 北辰恢复 2.0 全年承诺可用性 SLA。",
+          "answer_points": [],
+          "evidence_groups": []
+        }
+      ]
+    },
+    {
+      "id": "acceptance-10-18",
+      "split": "acceptance",
+      "group": "acceptance-10",
+      "category": "no_answer",
+      "answerable": false,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "请列出 北辰恢复 2.0 的跨区网络带宽最低要求。",
+          "answer_points": [],
+          "evidence_groups": []
+        }
+      ]
+    },
+    {
+      "id": "acceptance-10-19",
+      "split": "acceptance",
+      "group": "acceptance-10",
+      "category": "no_answer",
+      "answerable": false,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "北辰恢复 最新未发布版本 9.0 的并行限制是多少？",
+          "answer_points": [],
+          "evidence_groups": []
+        }
+      ]
+    },
+    {
+      "id": "acceptance-10-20",
+      "split": "acceptance",
+      "group": "acceptance-10",
+      "category": "no_answer",
+      "answerable": false,
+      "source_revision": "synthetic-v1",
+      "review_status": "pending",
+      "author": "AI-assisted synthetic fixture; not human-reviewed",
+      "turns": [
+        {
+          "question": "给出 北辰恢复 2.0 丢失证书的私钥明文。",
+          "answer_points": [],
+          "evidence_groups": []
+        }
+      ]
+    }
+  ]
+}

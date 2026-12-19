@@ -1,0 +1,299 @@
+{
+  "description": "公开虚构混合检索开发集；原S04二十题不改写，新增14题，不是盲测。",
+  "base_fixture": "retrieval_cases.json",
+  "additional_documents": [
+    {
+      "id": "auth401",
+      "text": "# 登录故障\n错误码 ERR_AUTH_401 表示凭据过期，请重新登录。"
+    },
+    {
+      "id": "auth403",
+      "text": "# 访问故障\n错误码 ERR_AUTH_403 表示无权访问，请联系管理员授权。"
+    },
+    {
+      "id": "retry_seconds",
+      "text": "# 重试时间\nretry_delay_seconds 控制重试间隔，默认是5秒。"
+    },
+    {
+      "id": "retry_count",
+      "text": "# 重试次数\nretry_max_attempts 控制最多尝试次数，默认是3次。"
+    },
+    {
+      "id": "config_path",
+      "text": "# 配置路径\n服务启动配置文件保存在 /etc/zhiju/app.yaml，修改后需要重启。"
+    },
+    {
+      "id": "audit_path",
+      "text": "# 审计路径\n审计日志保存在 /var/log/zhiju/audit.log，保存30天。"
+    },
+    {
+      "id": "client_v1",
+      "text": "# 星桥客户端1.0\n客户端1.0的 retry_delay_seconds 为3秒，不支持批量导入。",
+      "product_version": "1.0"
+    },
+    {
+      "id": "client_v2",
+      "text": "# 星桥客户端2.0\n客户端2.0的 retry_delay_seconds 为7秒，支持批量导入。",
+      "product_version": "2.0"
+    },
+    {
+      "id": "text_manual",
+      "text": "C++ 客户端通过 --dry-run 只校验配置，不执行写入。",
+      "file_type": "txt"
+    }
+  ],
+  "cases": [
+    {
+      "id": "B01",
+      "query": "数据库几点进行每日全量备份？",
+      "expected_filename": "backup.md",
+      "category": "s04_baseline",
+      "options": {}
+    },
+    {
+      "id": "B02",
+      "query": "备份文件保存多久，恢复前需要核对什么摘要？",
+      "expected_filename": "backup.md",
+      "category": "s04_baseline",
+      "options": {}
+    },
+    {
+      "id": "B03",
+      "query": "登录后会话能使用几个小时？",
+      "expected_filename": "login.md",
+      "category": "s04_baseline",
+      "options": {}
+    },
+    {
+      "id": "B04",
+      "query": "账号被停用以后已有令牌还能用吗？",
+      "expected_filename": "login.md",
+      "category": "s04_baseline",
+      "options": {}
+    },
+    {
+      "id": "B05",
+      "query": "单个上传文件最大多少 MiB？",
+      "expected_filename": "upload.md",
+      "category": "s04_baseline",
+      "options": {}
+    },
+    {
+      "id": "B06",
+      "query": "同一个库反复上传相同内容如何处理？",
+      "expected_filename": "upload.md",
+      "category": "s04_baseline",
+      "options": {}
+    },
+    {
+      "id": "B07",
+      "query": "谁有权限批准资料上传申请？",
+      "expected_filename": "review.md",
+      "category": "s04_baseline",
+      "options": {}
+    },
+    {
+      "id": "B08",
+      "query": "尚未审核的文件会被其他成员搜索到吗？",
+      "expected_filename": "review.md",
+      "category": "s04_baseline",
+      "options": {}
+    },
+    {
+      "id": "B09",
+      "query": "Redis 服务断开会导致持久任务状态丢失吗？",
+      "expected_filename": "queue.md",
+      "category": "s04_baseline",
+      "options": {}
+    },
+    {
+      "id": "B10",
+      "query": "任务最多自动尝试多少次？",
+      "expected_filename": "queue.md",
+      "category": "s04_baseline",
+      "options": {}
+    },
+    {
+      "id": "B11",
+      "query": "NET-410 是什么错误？",
+      "expected_filename": "network.md",
+      "category": "s04_baseline",
+      "options": {}
+    },
+    {
+      "id": "B12",
+      "query": "排查模型连接时，API 密钥是否允许记录到日志？",
+      "expected_filename": "network.md",
+      "category": "s04_baseline",
+      "options": {}
+    },
+    {
+      "id": "B13",
+      "query": "删除时是先隐藏搜索结果还是先清理向量？",
+      "expected_filename": "delete.md",
+      "category": "s04_baseline",
+      "options": {}
+    },
+    {
+      "id": "B14",
+      "query": "外部存储没清理成功之后怎么办？",
+      "expected_filename": "delete.md",
+      "category": "s04_baseline",
+      "options": {}
+    },
+    {
+      "id": "B15",
+      "query": "什么时候才让新修订替代旧索引？",
+      "expected_filename": "publish.md",
+      "category": "s04_baseline",
+      "options": {}
+    },
+    {
+      "id": "B16",
+      "query": "更新构建失败后仍可以查询旧版本吗？",
+      "expected_filename": "publish.md",
+      "category": "s04_baseline",
+      "options": {}
+    },
+    {
+      "id": "B17",
+      "query": "示例 Embedding 输出维度是多少？",
+      "expected_filename": "vector.md",
+      "category": "s04_baseline",
+      "options": {}
+    },
+    {
+      "id": "B18",
+      "query": "余弦相似度能直接当作答案正确概率吗？",
+      "expected_filename": "vector.md",
+      "category": "s04_baseline",
+      "options": {}
+    },
+    {
+      "id": "B19",
+      "query": "如何在不联网的情况下诊断本地配置？",
+      "expected_filename": "cli.md",
+      "category": "s04_baseline",
+      "options": {}
+    },
+    {
+      "id": "B20",
+      "query": "命令行使用哪个参数指定配置文件？",
+      "expected_filename": "cli.md",
+      "category": "s04_baseline",
+      "options": {}
+    },
+    {
+      "id": "H01",
+      "query": "ERR_AUTH_401",
+      "expected_filename": "auth401.md",
+      "category": "exact",
+      "options": {}
+    },
+    {
+      "id": "H02",
+      "query": "ERR_AUTH_403",
+      "expected_filename": "auth403.md",
+      "category": "exact",
+      "options": {}
+    },
+    {
+      "id": "H03",
+      "query": "retry_max_attempts",
+      "expected_filename": "retry_count.md",
+      "category": "exact",
+      "options": {}
+    },
+    {
+      "id": "H04",
+      "query": "/etc/zhiju/app.yaml",
+      "expected_filename": "config_path.md",
+      "category": "exact",
+      "options": {}
+    },
+    {
+      "id": "H05",
+      "query": "/var/log/zhiju/audit.log",
+      "expected_filename": "audit_path.md",
+      "category": "exact",
+      "options": {}
+    },
+    {
+      "id": "H06",
+      "query": "C++ --dry-run",
+      "expected_filename": "text_manual.txt",
+      "category": "exact",
+      "options": {}
+    },
+    {
+      "id": "H07",
+      "query": "登录凭据过期应该怎么恢复？",
+      "expected_filename": "auth401.md",
+      "category": "paraphrase",
+      "options": {}
+    },
+    {
+      "id": "H08",
+      "query": "怎样检查配置而不产生写入？",
+      "expected_filename": "text_manual.txt",
+      "category": "paraphrase",
+      "options": {}
+    },
+    {
+      "id": "H09",
+      "query": "retry_delay_seconds",
+      "expected_filename": "client_v1.md",
+      "category": "version",
+      "options": {
+        "product_version": "1.0"
+      }
+    },
+    {
+      "id": "H10",
+      "query": "retry_delay_seconds",
+      "expected_filename": "client_v2.md",
+      "category": "version",
+      "options": {
+        "product_version": "2.0"
+      }
+    },
+    {
+      "id": "H11",
+      "query": "retry_delay_seconds",
+      "expected_filename": "retry_seconds.md",
+      "category": "unknown_version",
+      "options": {
+        "unknown_version": true
+      }
+    },
+    {
+      "id": "H12",
+      "query": "C++ 配置",
+      "expected_filename": "text_manual.txt",
+      "category": "type",
+      "options": {
+        "document_types": [
+          "txt"
+        ]
+      }
+    },
+    {
+      "id": "H13",
+      "query": "数据库备份",
+      "expected_filename": "backup.md",
+      "category": "project",
+      "options": {
+        "project_tag": "星桥"
+      }
+    },
+    {
+      "id": "H14",
+      "query": "数据库备份",
+      "expected_filename": null,
+      "category": "empty_filter",
+      "options": {
+        "project_tag": "不存在的项目"
+      }
+    }
+  ]
+}

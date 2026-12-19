@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="526" viewBox="0 0 1080 526" role="img" aria-labelledby="title desc" font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" fill="#143543">
+  <title id="title">知据的文档入库、LangChain 流式问答与可选检索 Agent</title>
+  <desc id="desc">在线问答只查已发布版本，用 LangChain 接入 DeepSeek。选择深入检索时，检索 Agent 在原范围内拆题和补查，最多 3 轮、6 次检索。</desc>
+  <rect x="1" y="1" width="1078" height="524" rx="24" fill="#f5f9f8" stroke="#c9dfd9" stroke-width="2"/>
+  <rect x="24" y="26" width="162" height="116" rx="16" fill="#0a6156"/>
+  <rect x="24" y="278" width="162" height="116" rx="16" fill="#ffda94"/>
+  <g text-anchor="middle">
+    <text x="105" y="77" font-size="26" font-weight="bold" fill="#fff">后台入库</text>
+    <text x="105" y="111" font-size="20" fill="#c1ffea">Celery</text>
+    <text x="105" y="329" font-size="26" font-weight="bold">在线问答</text>
+    <text x="105" y="363" font-size="20" fill="#704414">FastAPI</text>
+  </g>
+  <g transform="translate(212 26)">
+    <rect width="248" height="116" rx="16" fill="#fff" stroke="#b8dacd" stroke-width="2"/>
+    <g transform="translate(16 22)" fill="none" stroke="#0b775f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M7 14V2h16l7 7v21H7v-8M22 3v8h7M2 18h15m-5-5 5 5-5 5"/>
+    </g>
+    <text x="61" y="48" font-size="25" font-weight="bold">上传与审批</text>
+    <text x="20" y="89" font-size="20" fill="#425c62">保留原件和版本信息</text>
+  </g>
+  <g transform="translate(510 26)">
+    <rect width="248" height="116" rx="16" fill="#fff" stroke="#b8dacd" stroke-width="2"/>
+    <g transform="translate(16 22)" fill="none" stroke="#0b775f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <path d="m1 9 15-7 15 7-15 7zM1 16l15 7 15-7M1 23l15 7 15-7"/>
+    </g>
+    <text x="61" y="48" font-size="25" font-weight="bold">解析与索引</text>
+    <text x="20" y="89" font-size="20" fill="#425c62">切分文本，写入新索引</text>
+  </g>
+  <g transform="translate(808 26)">
+    <rect width="248" height="116" rx="16" fill="#fff" stroke="#b8dacd" stroke-width="2"/>
+    <g transform="translate(16 22)" fill="none" stroke="#0b775f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <circle cx="16" cy="16" r="14"/><path d="m9 16 5 5 10-11"/>
+    </g>
+    <text x="61" y="48" font-size="25" font-weight="bold">发布新版本</text>
+    <text x="20" y="89" font-size="20" fill="#425c62">构建成功后切换版本</text>
+  </g>
+  <g transform="translate(212 278)">
+    <rect width="248" height="116" rx="16" fill="#fff" stroke="#e5d4ae" stroke-width="2"/>
+    <g transform="translate(16 22)" fill="none" stroke="#a9620a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M2 6h11l4 4h13v17H2zM10 18h12m-6-5v10"/>
+    </g>
+    <text x="61" y="48" font-size="25" font-weight="bold">选择知识库</text>
+    <text x="20" y="89" font-size="20" fill="#425c62">带上问题和版本条件</text>
+  </g>
+  <g transform="translate(510 278)">
+    <rect width="248" height="116" rx="16" fill="#fff" stroke="#e5d4ae" stroke-width="2"/>
+    <g transform="translate(16 22)" fill="none" stroke="#a9620a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <circle cx="13" cy="13" r="10.5"/><path d="m21 21 9 9M9 11h8m-8 5h4"/>
+    </g>
+    <text x="61" y="48" font-size="25" font-weight="bold">混合检索</text>
+    <text x="20" y="89" font-size="20" fill="#425c62">两路召回，融合排名</text>
+  </g>
+  <g transform="translate(808 278)">
+    <rect width="248" height="116" rx="16" fill="#fff" stroke="#e5d4ae" stroke-width="2"/>
+    <g transform="translate(16 22)" fill="none" stroke="#a9620a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M2 4h28v20H15l-8 6v-6H2zM9 11h14M9 17h8"/>
+    </g>
+    <text x="61" y="48" font-size="25" font-weight="bold">回答与引用</text>
+    <text x="124" y="89" text-anchor="middle" font-size="19" fill="#425c62">LangChain · DeepSeek</text>
+  </g>
+  <g fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.5">
+    <path d="M471 84h26m-8-8 8 8-8 8m280-8h26m-8-8 8 8-8 8m145 52v23m-8-8 8 8 8-8" stroke="#167866"/>
+    <path d="M471 336h26m-8-8 8 8-8 8m280-8h26m-8-8 8 8-8 8M634 250v23m-8-8 8 8 8-8" stroke="#b16b10"/>
+  </g>
+  <rect x="24" y="172" width="1032" height="76" rx="16" fill="#102e3b"/>
+  <g transform="translate(55 191)" fill="none" stroke="#8af3cf" stroke-width="2.8">
+    <ellipse cx="16" cy="7" rx="16" ry="6"/>
+    <path d="M0 7v24c0 8 32 8 32 0V7M0 19c0 8 32 8 32 0"/>
+  </g>
+  <g fill="#fff" font-size="22">
+    <text x="108" y="218" font-weight="bold" fill="#8af3cf">已发布版本</text>
+    <text x="291" y="218" font-weight="bold">PostgreSQL<tspan dx="16" font-weight="400" fill="#d8eee9">版本、正文与位置</tspan></text>
+    <text x="696" y="218" font-weight="bold">Qdrant<tspan dx="16" font-weight="400" fill="#d8eee9">向量与全文索引</tspan></text>
+  </g>
+  <path d="M256 194v32M657 194v32" stroke="#56717b" stroke-width="2"/>
+  <path d="M634 394v30" stroke="#b16b10" stroke-width="3" stroke-dasharray="5 4"/>
+  <rect x="24" y="424" width="1032" height="76" rx="16" fill="#fff4da" stroke="#e5d4ae" stroke-width="2"/>
+  <g transform="translate(51 443)" fill="none" stroke="#96500b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 18a15 15 0 0 1 28-7l2 4m0-10v10H24M34 20A15 15 0 0 1 6 27l-2-4m0 10V23h10"/>
+  </g>
+  <g font-size="22">
+    <text x="106" y="470" font-weight="bold" fill="#884709">检索 Agent</text>
+    <text x="247" y="470">拆分问题</text>
+    <text x="404" y="470">检索证据</text>
+    <text x="561" y="470">判断是否补查</text>
+    <text x="773" y="470" font-weight="600" fill="#884709">最多 3 轮，6 次检索</text>
+  </g>
+  <path d="M357 462h25m-8-8 8 8-8 8m140-8h25m-8-8 8 8-8 8" fill="none" stroke="#b16b10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M732 446v32" stroke="#dcbb81" stroke-width="2"/>
+</svg>

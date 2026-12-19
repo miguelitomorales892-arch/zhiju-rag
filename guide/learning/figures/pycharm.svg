@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1336" viewBox="0 0 1080 1336" role="img" aria-labelledby="pc-title pc-desc" font-family="Microsoft YaHei UI, Microsoft YaHei, sans-serif" font-size="22" fill="#193b50">
+  <title id="pc-title">PyCharm 中文版操作示意图：配置两个模块，运行检查，调试健康测试</title>
+  <desc id="pc-desc">在项目结构里，先选 zhiju-rag 检查蓝色 src，再选 app 添加 guide/learning 内容根。项目依赖项左选 app，右勾 zhiju-rag。应用后运行 check_setup.py。调试 test_health_returns_ok，依次停在测试第 15 行、路由第 18 行和测试第 17 行。</desc>
+  <rect width="1080" height="1336" rx="18" fill="#f0f5f8"/>
+  <path d="M18 0H1062Q1080 0 1080 18V92H0V18Q0 0 18 0" fill="#123448"/>
+  <text x="36" y="57" font-size="33" font-weight="bold" fill="#ffffff">从模块设置到第一次调试</text>
+  <text x="1044" y="54" font-size="22" text-anchor="end" fill="#b1f1e1">PyCharm 2026.2.2 中文版　操作示意图</text>
+
+  <g>
+    <rect x="22" y="112" width="1036" height="318" rx="14" fill="#ffffff"/>
+    <circle cx="63" cy="154" r="22" fill="#123448"/>
+    <text x="63" y="162" font-weight="bold" text-anchor="middle" fill="#ffffff">1</text>
+    <text x="102" y="163" font-size="27" font-weight="bold">项目结构</text>
+    <text x="1031" y="162" text-anchor="end">Ctrl+Alt+S　→　项目: app　→　项目结构</text>
+
+    <rect x="44" y="192" width="484" height="216" rx="10" fill="#eff5ff"/>
+    <rect x="65" y="211" width="242" height="44" rx="8" fill="#205aab"/>
+    <text x="186" y="241" font-size="23" text-anchor="middle" font-weight="bold" fill="#ffffff">先选　zhiju-rag</text>
+    <text x="502" y="240" font-size="21" text-anchor="end" fill="#184d92">后端模块</text>
+    <text x="69" y="297" font-weight="bold">backend</text>
+    <path d="M177 290H211M201 280L211 290L201 300" fill="none" stroke="#58728b" stroke-width="3"/>
+    <path d="M233 277H246L252 283H270V305H233Z" fill="#2a75d5"/>
+    <text x="282" y="298" fill="#184d92" font-weight="bold">src　蓝色源文件夹</text>
+    <text x="67" y="345">只查颜色。不要在这里添加目录，</text>
+    <text x="67" y="381" fill="#913d12">本机实测会出现空白，无法确认。</text>
+
+    <rect x="552" y="192" width="484" height="216" rx="10" fill="#e7f6f1"/>
+    <rect x="573" y="211" width="190" height="44" rx="8" fill="#076e61"/>
+    <text x="668" y="241" font-size="23" text-anchor="middle" font-weight="bold" fill="#ffffff">切回　app</text>
+    <text x="1010" y="240" font-size="21" text-anchor="end" fill="#076357">练习所在模块</text>
+    <text x="575" y="298">点右侧</text>
+    <rect x="661" y="269" width="36" height="36" rx="6" fill="#ffffff" stroke="#076e61" stroke-width="2"/>
+    <path d="M669 287H689M679 277V297" stroke="#076e61" stroke-width="3" stroke-linecap="round"/>
+    <text x="714" y="298" font-weight="bold" fill="#076357">添加内容根</text>
+    <text x="575" y="345">找到与 app 同级的 guide，</text>
+    <text x="575" y="381" font-weight="bold">选中 guide/learning。</text>
+  </g>
+
+  <g>
+    <rect x="22" y="450" width="1036" height="236" rx="14" fill="#ffffff" stroke="#76bbad" stroke-width="2"/>
+    <circle cx="63" cy="492" r="22" fill="#076e61"/>
+    <text x="63" y="500" font-weight="bold" text-anchor="middle" fill="#ffffff">2</text>
+    <text x="102" y="501" font-size="27" font-weight="bold">项目依赖项</text>
+    <text x="1031" y="500" text-anchor="end">仍在「项目: app」下，切到「项目依赖项」</text>
+    <rect x="54" y="530" width="314" height="78" rx="10" fill="#e7f6f1"/>
+    <text x="83" y="577" fill="#076357">左侧选中</text>
+    <text x="266" y="578" font-size="26" font-weight="bold" text-anchor="middle" fill="#076357">app</text>
+    <text x="540" y="557" font-size="21" font-weight="bold" text-anchor="middle" fill="#123448">单向依赖</text>
+    <path d="M399 580H674M660 567L674 580L660 593" stroke="#123448" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <rect x="712" y="530" width="314" height="78" rx="10" fill="#eff5ff"/>
+    <text x="731" y="577" fill="#184d92">右侧勾选</text>
+    <rect x="841" y="554" width="30" height="30" rx="5" fill="#205aab"/>
+    <path d="M848 569L854 575L865 562" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <text x="887" y="577" font-size="24" font-weight="bold" fill="#184d92">zhiju-rag</text>
+    <text x="540" y="654" text-anchor="middle">练习需要导入后端源码。只勾这个方向，点「应用」，再点「确定」。</text>
+  </g>
+
+  <g>
+    <rect x="22" y="706" width="1036" height="260" rx="14" fill="#ffffff"/>
+    <circle cx="63" cy="748" r="22" fill="#123448"/>
+    <text x="63" y="756" font-weight="bold" text-anchor="middle" fill="#ffffff">3</text>
+    <text x="102" y="757" font-size="27" font-weight="bold">运行环境检查</text>
+    <text x="1032" y="756" text-anchor="end">双击 learning/practice/check_setup.py，按 Ctrl+Shift+F10</text>
+    <rect x="44" y="786" width="352" height="157" rx="10" fill="#f1f5f7"/>
+    <path d="M71 807L87 807L79 818Z" fill="#426177"/>
+    <text x="99" y="821" font-weight="bold">app　外层项目</text>
+    <path d="M80 832V894H105M80 854H105M120 907V922H135" fill="none" stroke="#7e99a9" stroke-width="2"/>
+    <text x="115" y="862">app</text>
+    <text x="115" y="901" font-weight="bold" fill="#076357">learning</text>
+    <text x="142" y="930" font-size="20" fill="#076357">practice/check_setup.py</text>
+    <rect x="413" y="786" width="623" height="157" rx="10" fill="#123448"/>
+    <g fill="#ffffff">
+      <text x="436" y="821">Python 版本　3.14.9</text>
+      <text x="1008" y="821" text-anchor="end">503 所在行　[9]</text>
+      <text x="436" y="859" fill="#b1f1e1">实际找到的 zhiju　核对路径末尾</text>
+      <text x="436" y="895" font-size="24" font-family="Consolas, monospace">app/backend/src/zhiju/__init__.py</text>
+      <text x="436" y="928" font-size="21" fill="#b1f1e1">基础检查完成　·　退出代码 0</text>
+    </g>
+  </g>
+
+  <g>
+    <rect x="22" y="986" width="1036" height="329" rx="14" fill="#ffffff"/>
+    <circle cx="63" cy="1028" r="22" fill="#123448"/>
+    <text x="63" y="1036" font-weight="bold" text-anchor="middle" fill="#ffffff">4</text>
+    <text x="102" y="1037" font-size="27" font-weight="bold">调试 pytest</text>
+    <text x="1032" y="1036" text-anchor="end">先设下方三个断点，再点 test_health_returns_ok 旁的三角选「调试」</text>
+    <rect x="44" y="1065" width="992" height="52" rx="8" fill="#eff5ff"/>
+    <rect x="44" y="1125" width="992" height="52" rx="8" fill="#e7f6f1"/>
+    <rect x="44" y="1185" width="992" height="52" rx="8" fill="#eff5ff"/>
+    <g fill="#bb3f3b">
+      <circle cx="70" cy="1091" r="9"/>
+      <circle cx="70" cy="1151" r="9"/>
+      <circle cx="70" cy="1211" r="9"/>
+    </g>
+    <g font-weight="bold">
+      <text x="94" y="1099">test_health.py　第 15 行</text>
+      <text x="94" y="1159">health.py　第 18 行</text>
+      <text x="94" y="1219">test_health.py　第 17 行</text>
+    </g>
+    <g font-family="Consolas, monospace" font-size="23">
+      <text x="394" y="1099">response = client.get("/health")</text>
+      <text x="394" y="1159">return {"status": "ok"}</text>
+      <text x="394" y="1219">assert response.status_code == 200</text>
+    </g>
+    <g fill="#076357" font-size="21" text-anchor="end" font-weight="bold">
+      <text x="1014" y="1099">按 F9 ↓</text>
+      <text x="1014" y="1159">按 F9 ↓</text>
+      <text x="1014" y="1219">查响应</text>
+    </g>
+    <text x="540" y="1284" text-anchor="middle">第三处按 Alt+F8 求值 response.json()，应得 {'status': 'ok'}。关闭求值窗口，按 F9 通过测试。</text>
+  </g>
+</svg>

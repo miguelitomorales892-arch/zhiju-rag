@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="234" viewBox="0 0 920 234" role="img" aria-labelledby="title desc" text-anchor="middle" font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+  <title id="title">单库、双库各 100 道独立题的回答与交付结果</title>
+  <desc id="desc">每格代表一个会话。单库 91 题完整通过，4 题答对但引用不足，4 题回答有误，1 题未完整交付。双库 92 题完整通过，2 题答对但引用不足，3 题回答有误，3 题未完整交付。</desc>
+  <defs>
+    <pattern id="marks" width="8" height="21" patternUnits="userSpaceOnUse">
+      <rect width="6" height="21" rx="2" fill="white"/>
+    </pattern>
+    <mask id="cells"><rect width="800" height="21" fill="url(#marks)"/></mask>
+  </defs>
+  <rect x="1" y="1" width="918" height="232" rx="18" fill="#f5f9f8" stroke="#c9dfd9" stroke-width="2"/>
+  <g font-size="24" font-weight="600">
+    <text x="99" y="38" fill="#425c68">检索范围</text>
+    <text x="255" y="38" fill="#08735e">完整通过</text>
+    <text x="465" y="38" fill="#965114">答对但引用不足</text>
+    <text x="663" y="38" fill="#ad334a">回答有误</text>
+    <text x="827" y="38" fill="#516275">未完整交付</text>
+  </g>
+  <g transform="translate(0 0)">
+    <text x="99" y="86" fill="#173443" font-size="28" font-weight="700">单库</text>
+    <text x="255" y="87" fill="#08735e" font-size="34" font-weight="700">91</text>
+    <text x="465" y="87" fill="#965114" font-size="34" font-weight="700">4</text>
+    <text x="663" y="87" fill="#ad334a" font-size="34" font-weight="700">4</text>
+    <text x="827" y="87" fill="#516275" font-size="34" font-weight="700">1</text>
+    <g transform="translate(61 102)" mask="url(#cells)">
+      <rect x="0" width="728" height="21" fill="#0c896f"/>
+      <rect x="728" width="32" height="21" fill="#e49a2d"/>
+      <rect x="760" width="32" height="21" fill="#bf4a58"/>
+      <rect x="792" width="8" height="21" fill="#68798d"/>
+    </g>
+  </g>
+  <g transform="translate(0 89)">
+    <text x="99" y="86" fill="#173443" font-size="28" font-weight="700">双库</text>
+    <text x="255" y="87" fill="#08735e" font-size="34" font-weight="700">92</text>
+    <text x="465" y="87" fill="#965114" font-size="34" font-weight="700">2</text>
+    <text x="663" y="87" fill="#ad334a" font-size="34" font-weight="700">3</text>
+    <text x="827" y="87" fill="#516275" font-size="34" font-weight="700">3</text>
+    <g transform="translate(61 102)" mask="url(#cells)">
+      <rect x="0" width="736" height="21" fill="#0c896f"/>
+      <rect x="736" width="16" height="21" fill="#e49a2d"/>
+      <rect x="752" width="24" height="21" fill="#bf4a58"/>
+      <rect x="776" width="24" height="21" fill="#68798d"/>
+    </g>
+  </g>
+</svg>

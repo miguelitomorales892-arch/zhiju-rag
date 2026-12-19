@@ -1,0 +1,50 @@
+[
+  {
+    "model": "qwen3.7-plus",
+    "region": "cn-beijing",
+    "currency": "CNY",
+    "checked_on": "2026-11-06",
+    "source_url": "https://help.aliyun.com/zh/model-studio/qwen3-7-plus",
+    "input_per_million": "2",
+    "cached_per_million": "0.4",
+    "output_per_million": "8",
+    "max_input_tokens": 256000,
+    "pricing_basis": "published_list_price_input_le_256k"
+  },
+  {
+    "model": "qwen3.7-text-embedding-flash",
+    "region": "cn-beijing",
+    "currency": "CNY",
+    "checked_on": "2026-11-06",
+    "source_url": "https://help.aliyun.com/zh/model-studio/text-embedding-synchronous-api",
+    "input_per_million": "0.125",
+    "cached_per_million": "0.125",
+    "output_per_million": "0",
+    "max_input_tokens": 128000,
+    "pricing_basis": "synchronous_per_text_no_discount"
+  },
+  {
+    "model": "qwen3.7-text-rerank",
+    "region": "cn-beijing",
+    "currency": "CNY",
+    "checked_on": "2026-11-06",
+    "source_url": "https://help.aliyun.com/zh/model-studio/qwen3-7-text-rerank",
+    "input_per_million": "0.5",
+    "cached_per_million": "0.5",
+    "output_per_million": "0",
+    "max_input_tokens": 32768,
+    "pricing_basis": "published_input_price"
+  },
+  {
+    "model": "deepseek-flash",
+    "region": "official-api-peak",
+    "currency": "CNY",
+    "checked_on": "2026-11-06",
+    "source_url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+    "input_per_million": "2",
+    "cached_per_million": "0.04",
+    "output_per_million": "8",
+    "max_input_tokens": 1000000,
+    "pricing_basis": "peak_conservative_estimate; off_peak_half; not_invoice"
+  }
+]

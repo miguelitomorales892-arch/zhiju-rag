@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" role="img" aria-labelledby="title description">
+<title id="title">同一条查询，两个不同代次</title>
+<desc id="description">示例使用手造二维向量。查询方向为 (1, 0)，旧代次 G1 与正在构建的 G2 同时存在。</desc>
+
+<rect width="1200" height="800" rx="22" fill="#f6f9fb"/>
+<rect width="1200" height="138" rx="22" fill="#17364b"/>
+<rect y="95" width="1200" height="43" fill="#17364b"/>
+<text font-size="35" font-weight="700" x="43" y="60" text-anchor="start" fill="#ffffff">04   /   同一条查询，两个不同代次</text>
+<text font-size="22" font-weight="400" x="45" y="105" text-anchor="start" fill="#d7e9ef">示例使用手造二维向量。查询方向为 (1, 0)，旧代次 G1 与正在构建的 G2 同时存在。</text>
+<text font-size="23" font-weight="700" x="42" y="184" text-anchor="start" fill="#086258">查询范围</text>
+<text font-size="23" font-weight="700" x="428" y="184" text-anchor="start" fill="#2b5196">可比较的点</text>
+<text font-size="23" font-weight="700" x="814" y="184" text-anchor="start" fill="#904b0a">搜索结果</text>
+<rect fill="#e6f3f2" x="38" y="208" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="56" y="248" text-anchor="start" fill="#086258">只允许已发布的 G1</text>
+<text font-size="19" font-weight="400" x="56" y="285" text-anchor="start" fill="#20364b">查询向量 (1, 0)</text><path fill="none" stroke="#708797" stroke-width="3" d="M 393 258 h24 m-9 -8 l9 8 -9 8"/>
+<rect fill="#eaf0fb" x="424" y="208" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="442" y="248" text-anchor="start" fill="#2b5196">A (1, 0) 和 B (0, 1)</text>
+<text font-size="19" font-weight="400" x="442" y="285" text-anchor="start" fill="#20364b">G2 的 C 无权参与</text><path fill="none" stroke="#708797" stroke-width="3" d="M 779 258 h24 m-9 -8 l9 8 -9 8"/>
+<rect fill="#fff0d9" x="810" y="208" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="828" y="248" text-anchor="start" fill="#904b0a">A 排第一，B 第二</text>
+<text font-size="19" font-weight="400" x="828" y="285" text-anchor="start" fill="#20364b">余弦分数分别为 1 和 0</text>
+<rect fill="#e6f3f2" x="38" y="334" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="56" y="374" text-anchor="start" fill="#086258">同一代次重试写入</text>
+<text font-size="19" font-weight="400" x="56" y="411" text-anchor="start" fill="#20364b">重复提交 G1 的 A、B</text><path fill="none" stroke="#708797" stroke-width="3" d="M 393 384 h24 m-9 -8 l9 8 -9 8"/>
+<rect fill="#eaf0fb" x="424" y="334" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="442" y="374" text-anchor="start" fill="#2b5196">用同一组点 ID 覆盖</text>
+<text font-size="19" font-weight="400" x="442" y="411" text-anchor="start" fill="#20364b">确认点数与片段数一致</text><path fill="none" stroke="#708797" stroke-width="3" d="M 779 384 h24 m-9 -8 l9 8 -9 8"/>
+<rect fill="#fff0d9" x="810" y="334" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="828" y="374" text-anchor="start" fill="#904b0a">G1 仍为 2 个点</text>
+<text font-size="19" font-weight="400" x="828" y="411" text-anchor="start" fill="#20364b">任务重试不会重复计数</text>
+<rect fill="#e6f3f2" x="38" y="460" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="56" y="500" text-anchor="start" fill="#086258">没有任何有效代次</text>
+<text font-size="19" font-weight="400" x="56" y="537" text-anchor="start" fill="#20364b">允许列表为空</text><path fill="none" stroke="#708797" stroke-width="3" d="M 393 510 h24 m-9 -8 l9 8 -9 8"/>
+<rect fill="#eaf0fb" x="424" y="460" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="442" y="500" text-anchor="start" fill="#2b5196">search 直接返回</text>
+<text font-size="19" font-weight="400" x="442" y="537" text-anchor="start" fill="#20364b">不向量库提交全库查询</text><path fill="none" stroke="#708797" stroke-width="3" d="M 779 510 h24 m-9 -8 l9 8 -9 8"/>
+<rect fill="#fff0d9" x="810" y="460" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="828" y="500" text-anchor="start" fill="#904b0a">得到空列表</text>
+<text font-size="19" font-weight="400" x="828" y="537" text-anchor="start" fill="#20364b">不返回 A、B 或 C</text>
+<rect fill="#e6f3f2" x="38" y="586" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="56" y="626" text-anchor="start" fill="#086258">改为只允许 G2</text>
+<text font-size="19" font-weight="400" x="56" y="663" text-anchor="start" fill="#20364b">假设 G2 已获准使用</text><path fill="none" stroke="#708797" stroke-width="3" d="M 393 636 h24 m-9 -8 l9 8 -9 8"/>
+<rect fill="#eaf0fb" x="424" y="586" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="442" y="626" text-anchor="start" fill="#2b5196">C (0.8, 0.6)</text>
+<text font-size="19" font-weight="400" x="442" y="663" text-anchor="start" fill="#20364b">G1 的两个点不参与</text><path fill="none" stroke="#708797" stroke-width="3" d="M 779 636 h24 m-9 -8 l9 8 -9 8"/>
+<rect fill="#fff0d9" x="810" y="586" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="828" y="626" text-anchor="start" fill="#904b0a">只返回 C</text>
+<text font-size="19" font-weight="400" x="828" y="663" text-anchor="start" fill="#20364b">余弦分数为 0.8</text>
+<rect x="38" y="718" width="1122" height="58" rx="10" fill="#17364b"/>
+<text font-size="20" font-weight="500" x="58" y="755" text-anchor="start" fill="#f7fbfc">结论    相似度只在可见范围内有意义。即使旧版中的 A 得分更高，也不能把它作为新版的命中返回。</text>
+</svg>

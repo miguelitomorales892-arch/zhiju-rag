@@ -1,0 +1,213 @@
+# 从 app/ 执行，显式传入镜像清单和私有配置。app 配置组启动整套服务。
+name: zhiju-development
+
+x-runtime: &runtime
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options:
+      max-size: "10m"
+      max-file: "3"
+
+services:
+  postgres:
+    <<: *runtime
+    image: ${POSTGRES_IMAGE:?请通过 --env-file deploy/images.env 加载镜像清单}
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?请填写 .env 中的 POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER:?请填写 .env 中的 POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?请填写并保存 .env 中的 POSTGRES_PASSWORD}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:?请填写 .env 中的 POSTGRES_PORT}:5432"
+    volumes:
+      # PostgreSQL 18 使用此挂载根目录；相对宿主路径按 compose.yaml 所在目录解析。
+      - type: bind
+        source: ${DATA_ROOT:?请填写 .env 中的 DATA_ROOT}/postgres
+        target: /var/lib/postgresql
+    healthcheck:
+      # 首次初始化的临时实例只监听 Unix 套接字。等 TCP 可用后，其他容器才能执行迁移。
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+  redis:
+    <<: *runtime
+    image: ${REDIS_IMAGE:?请加载 deploy/images.env}
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-}
+    entrypoint: ["/bin/sh", "/opt/zhiju/redis-entrypoint.sh"]
+    ports:
+      - "127.0.0.1:${REDIS_PORT:-6379}:6379"
+    volumes:
+      - ./deploy/redis-entrypoint.sh:/opt/zhiju/redis-entrypoint.sh:ro
+      - ${DATA_ROOT:?请填写 DATA_ROOT}/redis:/data
+    tmpfs:
+      - /run/zhiju
+    healthcheck:
+      test: ["CMD-SHELL", "REDISCLI_AUTH=\"$${REDIS_PASSWORD}\" redis-cli ping | grep -q PONG"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  qdrant:
+    <<: *runtime
+    profiles: ["search", "app"]
+    image: ${QDRANT_IMAGE:?请加载 deploy/images.env}
+    environment:
+      QDRANT__SERVICE__API_KEY: ${QDRANT_API_KEY:-}
+      QDRANT__TELEMETRY_DISABLED: "true"
+      QDRANT__STORAGE__SNAPSHOTS_PATH: /qdrant/storage/snapshots
+    ports:
+      - "127.0.0.1:${QDRANT_PORT:-6333}:6333"
+    volumes:
+      - ${DATA_ROOT:?请填写 DATA_ROOT}/qdrant:/qdrant/storage
+      - ./deploy/qdrant-entrypoint.sh:/opt/zhiju/qdrant-entrypoint.sh:ro
+    entrypoint: ["/bin/sh", "/opt/zhiju/qdrant-entrypoint.sh"]
+
+  worker:
+    <<: *runtime
+    profiles: ["tasks", "app"]
+    build:
+      context: .
+      dockerfile: deploy/worker.Dockerfile
+      args:
+        PYTHON_IMAGE: ${PYTHON_IMAGE:?请加载 deploy/images.env}
+    image: zhiju-worker:${ZHIJU_TAG:-development}
+    environment: &worker-environment
+      APP_ENV: ${APP_ENV:-development}
+      DATA_ROOT: /var/lib/zhiju
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      POSTGRES_DB: ${POSTGRES_DB:?请填写 POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER:?请填写 POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?请填写 POSTGRES_PASSWORD}
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      REDIS_DB: ${REDIS_DB:-0}
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-}
+      OCR_ENABLED: ${OCR_ENABLED:-false}
+      OCR_MODEL_DIR: /opt/zhiju/ocr-models
+      OCR_MIN_NATIVE_CHARS: ${OCR_MIN_NATIVE_CHARS:-20}
+      OCR_LOW_SCORE: ${OCR_LOW_SCORE:-0.85}
+      OCR_FORCE: ${OCR_FORCE:-false}
+      UPLOAD_MAX_BYTES: ${UPLOAD_MAX_BYTES:-20971520}
+      UPLOAD_BATCH_LIMIT: ${UPLOAD_BATCH_LIMIT:-20}
+      MODEL_REQUEST_TOKEN_BUDGET: ${MODEL_REQUEST_TOKEN_BUDGET:-2000000}
+      MODEL_DAILY_TOKEN_BUDGET: ${MODEL_DAILY_TOKEN_BUDGET:-10000000}
+      EMBEDDING_BASE_URL: ${EMBEDDING_BASE_URL:-}
+      EMBEDDING_API_KEY: ${EMBEDDING_API_KEY:-}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-}
+      EMBEDDING_DIMENSIONS: ${EMBEDDING_DIMENSIONS:-1024}
+      EMBEDDING_TIMEOUT_SECONDS: ${EMBEDDING_TIMEOUT_SECONDS:-30}
+      EMBEDDING_PROXY_URL: ${EMBEDDING_PROXY_URL:-}
+      QDRANT_URL: http://qdrant:6333
+      QDRANT_API_KEY: ${QDRANT_API_KEY:-}
+      QDRANT_TIMEOUT_SECONDS: ${QDRANT_TIMEOUT_SECONDS:-15}
+      INDEX_CHUNK_SIZE: ${INDEX_CHUNK_SIZE:-1000}
+      INDEX_CHUNK_OVERLAP: ${INDEX_CHUNK_OVERLAP:-100}
+      INDEX_LEASE_SECONDS: ${INDEX_LEASE_SECONDS:-180}
+    volumes:
+      - ${DATA_ROOT:?请填写 DATA_ROOT}/files:/var/lib/zhiju/files
+      - ${OCR_MODELS_HOST_PATH:-../.local/models/rapidocr-3.10.0}:/opt/zhiju/ocr-models:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    stop_grace_period: 30s
+
+  scheduler:
+    <<: *runtime
+    profiles: ["tasks", "app"]
+    image: zhiju-worker:${ZHIJU_TAG:-development}
+    environment: *worker-environment
+    command: ["python", "-m", "zhiju.tasks.worker", "beat"]
+    depends_on:
+      worker:
+        condition: service_started
+
+  api:
+    <<: *runtime
+    profiles: ["app"]
+    image: zhiju-api:${ZHIJU_TAG:-development}
+    build:
+      context: .
+      dockerfile: deploy/api.Dockerfile
+      args:
+        PYTHON_IMAGE: ${PYTHON_IMAGE:?请加载 deploy/images.env}
+    environment:
+      <<: *worker-environment
+      # API 不发布端口，只从受信的 Compose 网络接收代理请求。
+      FORWARDED_ALLOW_IPS: "*"
+      # 空映射值沿用所选 env 文件，未提供的参数交给 Settings 解析默认值。
+      SESSION_TTL_SECONDS:
+      CHAT_MAX_CONCURRENT:
+      DEEP_REQUEST_TOKEN_BUDGET:
+      DEEP_DAILY_TOKEN_BUDGET:
+      LLM_BASE_URL:
+      LLM_API_KEY:
+      LLM_MODEL:
+      LLM_REASONING_EFFORT:
+      LLM_TIMEOUT_SECONDS:
+      LLM_MAX_OUTPUT_TOKENS:
+      LLM_PROXY_URL:
+      TARGET_GUARD_ENABLED:
+      RETRIEVAL_MODE:
+      RERANK_ENABLED:
+      RERANK_BASE_URL:
+      RERANK_API_KEY:
+      RERANK_MODEL:
+      RERANK_PROXY_URL:
+      RERANK_TIMEOUT_SECONDS:
+      RERANK_CANDIDATE_COUNT:
+      CONTEXT_EXPAND_ENABLED:
+      CONTEXT_EXPANSION_CHARACTERS:
+      CONTEXT_MAX_TOKENS:
+      CONTEXT_WINDOW_TOKENS:
+      CONTEXT_TOKENIZER_PATH: ${CONTEXT_TOKENIZER_PATH:+/opt/zhiju/tokenizer.json}
+      URL_ALLOWED_HOSTS:
+      URL_MAX_BYTES:
+      URL_TIMEOUT_SECONDS:
+      URL_MAX_REDIRECTS:
+    volumes:
+      - ${DATA_ROOT:?请填写 DATA_ROOT}/files:/var/lib/zhiju/files
+      - ${CONTEXT_TOKENIZER_PATH:-../.local/tokenizers}:/opt/zhiju/tokenizer.json:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      qdrant:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health/database', timeout=3).close()"]
+      interval: 15s
+      start_period: 15s
+      start_interval: 2s
+      timeout: 5s
+      retries: 3
+
+  web:
+    <<: *runtime
+    profiles: ["app"]
+    image: zhiju-web:${ZHIJU_TAG:-development}
+    build:
+      context: .
+      dockerfile: deploy/web.Dockerfile
+      args:
+        NODE_IMAGE: ${NODE_IMAGE:?请加载 deploy/images.env}
+        NGINX_IMAGE: ${NGINX_IMAGE:?请加载 deploy/images.env}
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8080}:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1/api/health"]
+      interval: 15s
+      start_period: 10s
+      start_interval: 2s
+      timeout: 5s
+      retries: 3

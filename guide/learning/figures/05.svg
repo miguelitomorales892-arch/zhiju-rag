@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" role="img" aria-labelledby="title description">
+<title id="title">两张榜单怎样合并</title>
+<desc id="description">示例与本章实验一致。先在每路按 ID 去重，再按名次累加贡献，常数取 60。</desc>
+
+<rect width="1200" height="800" rx="22" fill="#f6f9fb"/>
+<rect width="1200" height="138" rx="22" fill="#17364b"/>
+<rect y="95" width="1200" height="43" fill="#17364b"/>
+<text font-size="35" font-weight="700" x="43" y="60" text-anchor="start" fill="#ffffff">05   /   两张榜单怎样合并</text>
+<text font-size="22" font-weight="400" x="45" y="105" text-anchor="start" fill="#d7e9ef">示例与本章实验一致。先在每路按 ID 去重，再按名次累加贡献，常数取 60。</text>
+<text font-size="23" font-weight="700" x="42" y="184" text-anchor="start" fill="#086258">每个候选所在的榜单</text>
+<text font-size="23" font-weight="700" x="428" y="184" text-anchor="start" fill="#2b5196">等权 RRF 计算</text>
+<text font-size="23" font-weight="700" x="814" y="184" text-anchor="start" fill="#904b0a">融合排序</text>
+<rect fill="#e6f3f2" x="38" y="208" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="56" y="248" text-anchor="start" fill="#086258">候选 B</text>
+<text font-size="19" font-weight="400" x="56" y="285" text-anchor="start" fill="#20364b">向量第 2，关键词第 2</text><path fill="none" stroke="#708797" stroke-width="3" d="M 393 258 h24 m-9 -8 l9 8 -9 8"/>
+<rect fill="#eaf0fb" x="424" y="208" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="442" y="248" text-anchor="start" fill="#2b5196">1 / 62 + 1 / 62</text>
+<text font-size="19" font-weight="400" x="442" y="285" text-anchor="start" fill="#20364b">两路都贡献分数</text><path fill="none" stroke="#708797" stroke-width="3" d="M 779 258 h24 m-9 -8 l9 8 -9 8"/>
+<rect fill="#fff0d9" x="810" y="208" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="828" y="248" text-anchor="start" fill="#904b0a">第 1 名，约 0.032258</text>
+<text font-size="19" font-weight="400" x="828" y="285" text-anchor="start" fill="#20364b">排在两个单路第一之前</text>
+<rect fill="#e6f3f2" x="38" y="334" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="56" y="374" text-anchor="start" fill="#086258">候选 A</text>
+<text font-size="19" font-weight="400" x="56" y="411" text-anchor="start" fill="#20364b">向量第 1，关键词未出现</text><path fill="none" stroke="#708797" stroke-width="3" d="M 393 384 h24 m-9 -8 l9 8 -9 8"/>
+<rect fill="#eaf0fb" x="424" y="334" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="442" y="374" text-anchor="start" fill="#2b5196">1 / 61 + 0</text>
+<text font-size="19" font-weight="400" x="442" y="411" text-anchor="start" fill="#20364b">仅向量通道贡献分数</text><path fill="none" stroke="#708797" stroke-width="3" d="M 779 384 h24 m-9 -8 l9 8 -9 8"/>
+<rect fill="#fff0d9" x="810" y="334" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="828" y="374" text-anchor="start" fill="#904b0a">第 2 名，约 0.016393</text>
+<text font-size="19" font-weight="400" x="828" y="411" text-anchor="start" fill="#20364b">同分时 UUID 整数值较小</text>
+<rect fill="#e6f3f2" x="38" y="460" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="56" y="500" text-anchor="start" fill="#086258">候选 C</text>
+<text font-size="19" font-weight="400" x="56" y="537" text-anchor="start" fill="#20364b">向量未出现，关键词第 1</text><path fill="none" stroke="#708797" stroke-width="3" d="M 393 510 h24 m-9 -8 l9 8 -9 8"/>
+<rect fill="#eaf0fb" x="424" y="460" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="442" y="500" text-anchor="start" fill="#2b5196">0 + 1 / 61</text>
+<text font-size="19" font-weight="400" x="442" y="537" text-anchor="start" fill="#20364b">仅关键词通道贡献分数</text><path fill="none" stroke="#708797" stroke-width="3" d="M 779 510 h24 m-9 -8 l9 8 -9 8"/>
+<rect fill="#fff0d9" x="810" y="460" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="828" y="500" text-anchor="start" fill="#904b0a">第 3 名，约 0.016393</text>
+<text font-size="19" font-weight="400" x="828" y="537" text-anchor="start" fill="#20364b">同分时 UUID 整数值较大</text>
+<rect fill="#e6f3f2" x="38" y="586" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="56" y="626" text-anchor="start" fill="#086258">可选重排</text>
+<text font-size="19" font-weight="400" x="56" y="663" text-anchor="start" fill="#20364b">仅发送已授权的候选正文</text><path fill="none" stroke="#708797" stroke-width="3" d="M 393 636 h24 m-9 -8 l9 8 -9 8"/>
+<rect fill="#eaf0fb" x="424" y="586" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="442" y="626" text-anchor="start" fill="#2b5196">按索引对应原候选</text>
+<text font-size="19" font-weight="400" x="442" y="663" text-anchor="start" fill="#20364b">核对返回是否覆盖每个候选</text><path fill="none" stroke="#708797" stroke-width="3" d="M 779 636 h24 m-9 -8 l9 8 -9 8"/>
+<rect fill="#fff0d9" x="810" y="586" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="828" y="626" text-anchor="start" fill="#904b0a">按重排分数重新排序</text>
+<text font-size="19" font-weight="400" x="828" y="663" text-anchor="start" fill="#20364b">重排超时则保留原先顺序</text>
+<rect x="38" y="718" width="1122" height="58" rx="10" fill="#17364b"/>
+<text font-size="20" font-weight="500" x="58" y="755" text-anchor="start" fill="#f7fbfc">注意    融合名次受两路排序影响。重排只能调整收到的候选，无法找回从未进入候选池的片段。</text>
+</svg>

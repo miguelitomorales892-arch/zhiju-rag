@@ -1,0 +1,30 @@
+{
+  "description": "星桥公开开发对照。两种模式使用同一库的全部十份合成资料，各题均需跨两份资料作答。",
+  "corpus": "retrieval_cases.json",
+  "cases": [
+    {
+      "id": "D01",
+      "question": "星桥单个文档最多能上传多大，谁能批准普通成员的上传申请？",
+      "facts": [
+        {"document": "upload", "quote": "20 MiB", "expected": "20 MiB"},
+        {"document": "review", "quote": "只有管理员能够批准或拒绝申请", "expected": "管理员"}
+      ]
+    },
+    {
+      "id": "D02",
+      "question": "星桥 NET-410 表示什么错误？排查时怎样在离线环境下检查本地配置？",
+      "facts": [
+        {"document": "network", "quote": "模型服务连接超时", "expected": "超时"},
+        {"document": "cli", "quote": "xingqiao doctor --offline", "expected": "xingqiao doctor --offline"}
+      ]
+    },
+    {
+      "id": "D03",
+      "question": "星桥数据库的全量备份每天几点开始，Redis 中断后持久任务状态保存在哪里？",
+      "facts": [
+        {"document": "backup", "quote": "02:30", "expected": "02:30"},
+        {"document": "queue", "quote": "PostgreSQL", "expected": "PostgreSQL"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="441" viewBox="0 0 1040 441" role="img" aria-labelledby="title desc" font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+  <title id="title">Windows 每日在线备份与隔离恢复</title>
+  <desc id="desc">先校验数据库、原件和向量并生成备份包。恢复时另用空目录、新端口和独立凭据，核对权限、文档、检索与历史引用后再决定是否切换。</desc>
+  <defs>
+    <marker id="arr06705e" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 10 6 1 11" fill="none" stroke="#06705e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <rect x="1" y="1" width="1038" height="439" rx="23" fill="#f5f9f8" stroke="#c7ddd9" stroke-width="2"/>
+  <text x="33" y="49" font-size="30" fill="#133544" font-weight="730">从日备份恢复到一套独立环境</text>
+  <text x="1008" y="48" font-size="21" fill="#48636d" font-weight="560" text-anchor="end">Windows  ·  可选配置</text>
+  <rect x="31" y="89" width="289" height="224" rx="16" fill="#ffffff" stroke="#c7dbd9" stroke-width="2"/>
+  <rect x="51" y="107" width="61" height="36" rx="18" fill="#ddf5ec"/>
+<text x="81.5" y="132" font-size="22" fill="#06705e" font-weight="650" text-anchor="middle">01</text>
+  <text x="125" y="134" font-size="24" fill="#06705e" font-weight="720">生成备份</text>
+  <path d="M52 163h247" fill="none" stroke="#dfebe8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="59" cy="193" r="4" fill="#06705e"/>
+  <text x="75" y="202" font-size="21" fill="#133544" font-weight="540">数据库与上传原件</text>
+  <circle cx="59" cy="235" r="4" fill="#06705e"/>
+  <text x="75" y="244" font-size="21" fill="#133544" font-weight="540">配置和历史版本向量</text>
+  <circle cx="59" cy="277" r="4" fill="#06705e"/>
+  <text x="75" y="286" font-size="21" fill="#133544" font-weight="540">校验后发布 ZIP</text>
+  <path d="M329 197H365" fill="none" stroke="#06705e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr06705e)"/>
+  <rect x="375" y="89" width="289" height="224" rx="16" fill="#ffffff" stroke="#c7dbd9" stroke-width="2"/>
+  <rect x="395" y="107" width="61" height="36" rx="18" fill="#e3eefc"/>
+<text x="425.5" y="132" font-size="22" fill="#285c9d" font-weight="650" text-anchor="middle">02</text>
+  <text x="469" y="134" font-size="24" fill="#285c9d" font-weight="720">隔离恢复</text>
+  <path d="M396 163h247" fill="none" stroke="#dfebe8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="403" cy="193" r="4" fill="#285c9d"/>
+  <text x="419" y="202" font-size="21" fill="#133544" font-weight="540">新项目名和空目录</text>
+  <circle cx="403" cy="235" r="4" fill="#285c9d"/>
+  <text x="419" y="244" font-size="21" fill="#133544" font-weight="540">独立凭据与空闲端口</text>
+  <circle cx="403" cy="277" r="4" fill="#285c9d"/>
+  <text x="419" y="286" font-size="21" fill="#133544" font-weight="540">导入数据库与向量</text>
+  <path d="M673 197H709" fill="none" stroke="#06705e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr06705e)"/>
+  <rect x="719" y="89" width="289" height="224" rx="16" fill="#ffffff" stroke="#c7dbd9" stroke-width="2"/>
+  <rect x="739" y="107" width="61" height="36" rx="18" fill="#ddf5ec"/>
+<text x="769.5" y="132" font-size="22" fill="#06705e" font-weight="650" text-anchor="middle">03</text>
+  <text x="813" y="134" font-size="24" fill="#06705e" font-weight="720">核对结果</text>
+  <path d="M740 163h247" fill="none" stroke="#dfebe8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="747" cy="193" r="4" fill="#06705e"/>
+  <text x="763" y="202" font-size="21" fill="#133544" font-weight="540">账号权限与已发布文档</text>
+  <circle cx="747" cy="235" r="4" fill="#06705e"/>
+  <text x="763" y="244" font-size="21" fill="#133544" font-weight="540">关键词命中与旧引用</text>
+  <circle cx="747" cy="277" r="4" fill="#06705e"/>
+  <text x="763" y="286" font-size="21" fill="#133544" font-weight="540">已删除资料不可读</text>
+  <rect x="31" y="335" width="977" height="81" rx="13" fill="#fff1d6"/>
+  <path d="M60 368v-6a10 10 0 0 1 20 0v6m-23 0h26v25H57zM70 378v5" fill="none" stroke="#975409" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="105" y="368" font-size="22" fill="#975409" font-weight="680">备份包内含密钥且未加密，请限制访问，异机存放时另行加密。</text>
+  <text x="105" y="400" font-size="21" fill="#133544" font-weight="520">切换前保留原来的数据目录，恢复点取决于最近一次成功备份。</text>
+</svg>

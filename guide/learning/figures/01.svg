@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" role="img" aria-labelledby="title description">
+<title id="title">一份手册，两条路径</title>
+<desc id="description">从左向右读每一行。前两行准备可查版本，后两行利用这个版本回答新的问题。</desc>
+
+<rect width="1200" height="800" rx="22" fill="#f6f9fb"/>
+<rect width="1200" height="138" rx="22" fill="#17364b"/>
+<rect y="95" width="1200" height="43" fill="#17364b"/>
+<text font-size="35" font-weight="700" x="43" y="60" text-anchor="start" fill="#ffffff">01   /   一份手册，两条路径</text>
+<text font-size="22" font-weight="400" x="45" y="105" text-anchor="start" fill="#d7e9ef">从左向右读每一行。前两行准备可查版本，后两行利用这个版本回答新的问题。</text>
+<text font-size="23" font-weight="700" x="42" y="184" text-anchor="start" fill="#086258">起点</text>
+<text font-size="23" font-weight="700" x="428" y="184" text-anchor="start" fill="#2b5196">后台如何处理</text>
+<text font-size="23" font-weight="700" x="814" y="184" text-anchor="start" fill="#904b0a">得到什么</text>
+<rect fill="#e6f3f2" x="38" y="208" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="56" y="248" text-anchor="start" fill="#086258">01  上传与审批</text>
+<text font-size="19" font-weight="400" x="56" y="285" text-anchor="start" fill="#20364b">提交星桥运维手册</text><path fill="none" stroke="#708797" stroke-width="3" d="M 393 258 h24 m-9 -8 l9 8 -9 8"/>
+<rect fill="#eaf0fb" x="424" y="208" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="442" y="248" text-anchor="start" fill="#2b5196">API 保存并核对身份</text>
+<text font-size="19" font-weight="400" x="442" y="285" text-anchor="start" fill="#20364b">管理员批准后排入任务队列</text><path fill="none" stroke="#708797" stroke-width="3" d="M 779 258 h24 m-9 -8 l9 8 -9 8"/>
+<rect fill="#fff0d9" x="810" y="208" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="828" y="248" text-anchor="start" fill="#904b0a">原件和上传记录</text>
+<text font-size="19" font-weight="400" x="828" y="285" text-anchor="start" fill="#20364b">记录申请人与文件摘要</text>
+<rect fill="#e6f3f2" x="38" y="334" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="56" y="374" text-anchor="start" fill="#086258">02  构建可查版本</text>
+<text font-size="19" font-weight="400" x="56" y="411" text-anchor="start" fill="#20364b">工作进程取出已批准申请</text><path fill="none" stroke="#708797" stroke-width="3" d="M 393 384 h24 m-9 -8 l9 8 -9 8"/>
+<rect fill="#eaf0fb" x="424" y="334" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="442" y="374" text-anchor="start" fill="#2b5196">解析、切分、建立索引</text>
+<text font-size="19" font-weight="400" x="442" y="411" text-anchor="start" fill="#20364b">Qdrant 保存向量与词项</text><path fill="none" stroke="#708797" stroke-width="3" d="M 779 384 h24 m-9 -8 l9 8 -9 8"/>
+<rect fill="#fff0d9" x="810" y="334" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="828" y="374" text-anchor="start" fill="#904b0a">发布指针及片段原文</text>
+<text font-size="19" font-weight="400" x="828" y="411" text-anchor="start" fill="#20364b">PostgreSQL 确认当前版本</text>
+<rect fill="#e6f3f2" x="38" y="460" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="56" y="500" text-anchor="start" fill="#086258">03  继续追问</text>
+<text font-size="19" font-weight="400" x="56" y="537" text-anchor="start" fill="#20364b">那 503 呢？</text><path fill="none" stroke="#708797" stroke-width="3" d="M 393 510 h24 m-9 -8 l9 8 -9 8"/>
+<rect fill="#eaf0fb" x="424" y="460" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="442" y="500" text-anchor="start" fill="#2b5196">检查账号、库与当前版本</text>
+<text font-size="19" font-weight="400" x="442" y="537" text-anchor="start" fill="#20364b">补入产品上下文，检索候选</text><path fill="none" stroke="#708797" stroke-width="3" d="M 779 510 h24 m-9 -8 l9 8 -9 8"/>
+<rect fill="#fff0d9" x="810" y="460" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="828" y="500" text-anchor="start" fill="#904b0a">定位证据</text>
+<text font-size="19" font-weight="400" x="828" y="537" text-anchor="start" fill="#20364b">故障恢复段，第 8 至 10 行</text>
+<rect fill="#e6f3f2" x="38" y="586" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="56" y="626" text-anchor="start" fill="#086258">04  用证据回答</text>
+<text font-size="19" font-weight="400" x="56" y="663" text-anchor="start" fill="#20364b">控制本轮模型输入长度</text><path fill="none" stroke="#708797" stroke-width="3" d="M 393 636 h24 m-9 -8 l9 8 -9 8"/>
+<rect fill="#eaf0fb" x="424" y="586" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="442" y="626" text-anchor="start" fill="#2b5196">组织消息并请求回答模型</text>
+<text font-size="19" font-weight="400" x="442" y="663" text-anchor="start" fill="#20364b">流式传回正文，保留引用</text><path fill="none" stroke="#708797" stroke-width="3" d="M 779 636 h24 m-9 -8 l9 8 -9 8"/>
+<rect fill="#fff0d9" x="810" y="586" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="828" y="626" text-anchor="start" fill="#904b0a">读回并核对</text>
+<text font-size="19" font-weight="400" x="828" y="663" text-anchor="start" fill="#20364b">最多重试 3 次，每次等 5 秒</text>
+<rect x="38" y="718" width="1122" height="58" rx="10" fill="#17364b"/>
+<text font-size="20" font-weight="500" x="58" y="755" text-anchor="start" fill="#f7fbfc">检查点    上传 ≠ 发布。检索先限定版本，引用按当时证据回查，读取时仍要有权限。</text>
+</svg>

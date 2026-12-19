@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="310" viewBox="0 0 1160 310" role="img" aria-labelledby="title desc">
+  <title id="title">知据 · ZhiJu RAG</title>
+  <desc id="desc">打开的技术手册上，放大镜和引用标记 E1 分别指向原文与高亮段落。</desc>
+  <defs>
+    <linearGradient id="ink" x2="1" y2=".35">
+      <stop stop-color="#0b202d"/><stop offset="1" stop-color="#064942"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#32d4ad" stop-opacity=".30"/><stop offset="1" stop-color="#25be99" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="paper" x2=".98" y2=".08">
+      <stop stop-color="#e4fff2"/><stop offset=".64" stop-color="#fffef1"/><stop offset="1" stop-color="#b6e5d5"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".6" y2="1">
+      <stop stop-color="#e0fff6"/><stop offset="1" stop-color="#7be3cc"/>
+    </linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)">
+      <path d="M0 36V0H36" fill="none" stroke="#92eecf" stroke-opacity=".15"/>
+    </pattern>
+    <clipPath id="frame"><rect width="1160" height="310" rx="26"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1160" height="310" fill="url(#ink)"/>
+    <ellipse cx="875" cy="148" rx="394" ry="296" fill="url(#light)"/>
+    <path d="M610 0H1160V310H518Z" fill="url(#grid)"/>
+    <g transform="rotate(-12 865 157)" fill="none" stroke="#92efcf">
+      <ellipse cx="865" cy="157" rx="269" ry="127" opacity=".25"/>
+      <ellipse cx="865" cy="157" rx="304" ry="150" stroke-dasharray="3 9" opacity=".36"/>
+      <g fill="#92efcf" stroke="none"><circle cx="596" cy="157" r="4"/><circle cx="1060" cy="245" r="4"/><circle cx="715" cy="47" r="4"/></g>
+    </g>
+    <path d="M1058 53q14 0 14-14 0 14 14 14-14 0-14 14 0-14-14-14M619 216q12 0 12-12 0 12 12 12-12 0-12 12 0-12-12-12" fill="#ffcb73"/>
+    <path d="M806 47h14m-7-7v14m279 101h16m-8-8v16M650 252h12m-6-6v12" stroke="#9ff5ce" stroke-width="3" stroke-linecap="round"/>
+
+    <g transform="translate(73 55)">
+      <path d="M0 7Q11 7 17 14V36Q10 30 0 30Z" fill="#fffaf0"/>
+      <path d="M37 7Q26 7 20 14V36Q27 30 37 30Z" fill="#72edc5"/>
+      <path d="M20 9Q21-2 33-2Q31 7 20 9" fill="#ffcb73"/>
+      <text x="53" y="25" fill="#b3e6da" font-family="Arial, sans-serif" font-size="18" letter-spacing="4" font-weight="bold">KNOWLEDGE BASE</text>
+    </g>
+    <g font-family="system-ui, 'Segoe UI', sans-serif">
+      <text x="65" y="192" font-size="102" font-weight="750" letter-spacing="-3" fill="#fffdf4">ZhiJu<tspan dx="23" fill="#79ecc5">RAG</tspan></text>
+      <text x="75" y="249" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="26" letter-spacing="2" fill="#d7f5ec" font-weight="500">跨库检索<tspan dx="17" fill="#ffcb73">/</tspan><tspan dx="17">多轮问答</tspan><tspan dx="17" fill="#ffcb73">/</tspan><tspan dx="17">原文回查</tspan></text>
+    </g>
+
+    <!-- Each half of the manual curves towards the binding. -->
+    <g stroke-linejoin="round">
+      <ellipse cx="864" cy="254" rx="198" ry="22" fill="#031e23" opacity=".39"/>
+      <path d="M683 97Q784 77 862 126Q939 77 1041 97V246Q943 232 874 270H850Q781 232 683 246Z" fill="#0f7568" stroke="#57d5b0" stroke-width="4"/>
+      <path d="M695 86Q787 67 862 114Q937 67 1029 86V233Q942 220 862 259Q782 220 695 233Z" fill="#9fdcca" stroke="#caffea" stroke-width="3"/>
+      <path d="M702 97V224Q790 210 858 251M1022 97V224Q934 210 866 251" fill="none" stroke="#479e91" stroke-width="2"/>
+      <path d="M862 102Q789 54 710 73V215Q791 197 862 246Z" fill="url(#paper)"/>
+      <path d="M862 102Q789 54 710 73V215Q791 197 862 246Z" transform="translate(1724 0) scale(-1 1)" fill="url(#paper)"/>
+      <path d="M805 76Q819 80 829 85V129L817 116L805 121Z" fill="#ffb24e"/>
+    </g>
+    <g fill="none" stroke-linecap="round">
+      <path d="M731 100Q759 97 782 103" stroke="#126f67" stroke-width="9"/>
+      <path d="M731 123Q765 119 794 127M731 169Q787 163 838 190M731 189Q764 186 796 193M888 129Q928 109 975 108M888 150Q956 119 990 130M888 170Q956 140 990 150M888 191Q937 167 983 170M888 211Q916 196 951 193" stroke="#91bdb4" stroke-width="6"/>
+      <path d="M731 146Q787 140 838 167" stroke="#ffd47c" stroke-width="16"/>
+      <path d="M731 146Q787 140 838 167" stroke="#a4651b" stroke-width="4"/>
+      <path d="M730 146H638Q623 146 623 131V102" stroke="#ffcf79" stroke-width="3"/>
+      <circle cx="730" cy="146" r="6" fill="#0c403e" stroke="#ffcf79" stroke-width="3"/>
+    </g>
+    <rect x="579" y="54" width="88" height="51" rx="14" fill="#ffce7a"/>
+    <text x="623" y="88" text-anchor="middle" fill="#102b34" font-size="26" font-family="Consolas, monospace" font-weight="bold">[E1]</text>
+    <g fill="none" stroke-linecap="round">
+      <path d="M1027 171l55 55" stroke="#123643" stroke-width="21"/>
+      <path d="M1047 191l40 40" stroke="#ffbd60" stroke-width="28"/>
+      <path d="M1050 186l38 38" stroke="#ffe2a3" stroke-width="6"/>
+      <circle cx="983" cy="131" r="62" fill="#123643" stroke="#85f2ce" stroke-width="4"/>
+      <circle cx="983" cy="131" r="51" fill="url(#glass)"/>
+      <path d="M954 119Q978 111 1005 112M952 153Q977 145 1001 146" stroke="#349d89" stroke-width="7"/>
+      <path d="M949 137Q977 128 1017 129" stroke="#ffd07b" stroke-width="15"/>
+      <path d="M949 137Q977 128 1017 129" stroke="#90581c" stroke-width="4"/>
+      <path d="M948 108Q960 89 984 88" stroke="#fff" stroke-width="5"/>
+    </g>
+    <rect x=".75" y=".75" width="1158.5" height="308.5" rx="26" fill="none" stroke="#78ccb4" stroke-opacity=".36" stroke-width="1.5"/>
+  </g>
+</svg>

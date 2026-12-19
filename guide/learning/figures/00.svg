@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" role="img" aria-labelledby="title description">
+<title id="title">程序从哪里开始运行</title>
+<desc id="description">先看左列是谁在做事。用 PyCharm 运行脚本，读入文字，再逐行查找和输出。</desc>
+
+<rect width="1200" height="800" rx="22" fill="#f6f9fb"/>
+<rect width="1200" height="138" rx="22" fill="#17364b"/>
+<rect y="95" width="1200" height="43" fill="#17364b"/>
+<text font-size="35" font-weight="700" x="43" y="60" text-anchor="start" fill="#ffffff">00   /   程序从哪里开始运行</text>
+<text font-size="22" font-weight="400" x="45" y="105" text-anchor="start" fill="#d7e9ef">先看左列是谁在做事。用 PyCharm 运行脚本，读入文字，再逐行查找和输出。</text>
+<text font-size="23" font-weight="700" x="42" y="184" text-anchor="start" fill="#086258">谁在工作</text>
+<text font-size="23" font-weight="700" x="428" y="184" text-anchor="start" fill="#2b5196">这一刻做什么</text>
+<text font-size="23" font-weight="700" x="814" y="184" text-anchor="start" fill="#904b0a">你能核对的结果</text>
+<rect fill="#e6f3f2" x="38" y="208" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="56" y="248" text-anchor="start" fill="#086258">01  PyCharm</text>
+<text font-size="19" font-weight="400" x="56" y="285" text-anchor="start" fill="#20364b">打开 p00_python.py，点 Run</text><path fill="none" stroke="#708797" stroke-width="3" d="M 393 258 h24 m-9 -8 l9 8 -9 8"/>
+<rect fill="#eaf0fb" x="424" y="208" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="442" y="248" text-anchor="start" fill="#2b5196">检查两个文件的路径</text>
+<text font-size="19" font-weight="400" x="442" y="285" text-anchor="start" fill="#20364b">一个是解释器，一个是手册</text><path fill="none" stroke="#708797" stroke-width="3" d="M 779 258 h24 m-9 -8 l9 8 -9 8"/>
+<rect fill="#fff0d9" x="810" y="208" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="828" y="248" text-anchor="start" fill="#904b0a">is_file() 返回 True</text>
+<text font-size="19" font-weight="400" x="828" y="285" text-anchor="start" fill="#20364b">只证明指定位置有文件</text>
+<rect fill="#e6f3f2" x="38" y="334" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="56" y="374" text-anchor="start" fill="#086258">02  Python 解释器</text>
+<text font-size="19" font-weight="400" x="56" y="411" text-anchor="start" fill="#20364b">按顺序执行五行代码</text><path fill="none" stroke="#708797" stroke-width="3" d="M 393 384 h24 m-9 -8 l9 8 -9 8"/>
+<rect fill="#eaf0fb" x="424" y="334" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="442" y="374" text-anchor="start" fill="#2b5196">读取文件，按行拆开</text>
+<text font-size="19" font-weight="400" x="442" y="411" text-anchor="start" fill="#20364b">空白行也占一个位置</text><path fill="none" stroke="#708797" stroke-width="3" d="M 779 384 h24 m-9 -8 l9 8 -9 8"/>
+<rect fill="#fff0d9" x="810" y="334" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="828" y="374" text-anchor="start" fill="#904b0a">每次得到一行文字</text>
+<text font-size="19" font-weight="400" x="828" y="411" text-anchor="start" fill="#20364b">星桥手册共有 12 行</text>
+<rect fill="#e6f3f2" x="38" y="460" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="56" y="500" text-anchor="start" fill="#086258">03  循环和条件</text>
+<text font-size="19" font-weight="400" x="56" y="537" text-anchor="start" fill="#20364b">依次检查每行文字</text><path fill="none" stroke="#708797" stroke-width="3" d="M 393 510 h24 m-9 -8 l9 8 -9 8"/>
+<rect fill="#eaf0fb" x="424" y="460" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="442" y="500" text-anchor="start" fill="#2b5196">第 9 行包含 HTTP 503</text>
+<text font-size="19" font-weight="400" x="442" y="537" text-anchor="start" fill="#20364b">第 12 行只提到了 401</text><path fill="none" stroke="#708797" stroke-width="3" d="M 779 510 h24 m-9 -8 l9 8 -9 8"/>
+<rect fill="#fff0d9" x="810" y="460" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="828" y="500" text-anchor="start" fill="#904b0a">打印第 9 行的规则</text>
+<text font-size="19" font-weight="400" x="828" y="537" text-anchor="start" fill="#20364b">最多重试 3 次，间隔 5 秒</text>
+<rect fill="#e6f3f2" x="38" y="586" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="56" y="626" text-anchor="start" fill="#086258">04  程序退出</text>
+<text font-size="19" font-weight="400" x="56" y="663" text-anchor="start" fill="#20364b">查看 Run 窗口的退出状态</text><path fill="none" stroke="#708797" stroke-width="3" d="M 393 636 h24 m-9 -8 l9 8 -9 8"/>
+<rect fill="#eaf0fb" x="424" y="586" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="442" y="626" text-anchor="start" fill="#2b5196">本次 Python 变量消失</text>
+<text font-size="19" font-weight="400" x="442" y="663" text-anchor="start" fill="#20364b">磁盘上的文件没有被改写</text><path fill="none" stroke="#708797" stroke-width="3" d="M 779 636 h24 m-9 -8 l9 8 -9 8"/>
+<rect fill="#fff0d9" x="810" y="586" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="828" y="626" text-anchor="start" fill="#904b0a">再次运行可以读回原件</text>
+<text font-size="19" font-weight="400" x="828" y="663" text-anchor="start" fill="#20364b">想保留新结果需另外保存</text>
+<rect x="38" y="718" width="1122" height="58" rx="10" fill="#17364b"/>
+<text font-size="20" font-weight="500" x="58" y="755" text-anchor="start" fill="#f7fbfc">动手试试    把代码中的 503 改成 401，先在纸上预测会输出哪一行。再换成手册未提到的 418。</text>
+</svg>

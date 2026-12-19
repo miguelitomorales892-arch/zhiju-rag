@@ -1,0 +1,37 @@
+{
+  "description": "原创虚构的星桥技术平台公开开发样例；允许发送给模型服务。只作开发验收，不是盲测或真实产品说明。",
+  "documents": [
+    {"id": "backup", "text": "# 星桥数据库备份\n星桥数据库每天凌晨 02:30 执行全量备份。备份保留 14 天。恢复前必须先停止写入，再校验备份 SHA-256 摘要。"},
+    {"id": "login", "text": "# 星桥账号登录\n星桥登录会话的有效期为 8 小时。退出登录后立即撤销服务端会话。账号停用后，旧令牌不能继续访问接口。"},
+    {"id": "upload", "text": "# 星桥文档上传\n星桥单个文档大小上限为 20 MiB，一次最多上传 20 个文件。空文件被拒绝。同一知识库内内容相同的文件按摘要去重。"},
+    {"id": "review", "text": "# 星桥资料审核\n普通成员上传资料后进入待审核状态。只有管理员能够批准或拒绝申请。待审核内容仅申请人和管理员可见，不进入公共检索。"},
+    {"id": "queue", "text": "# 星桥任务恢复\n星桥在 PostgreSQL 中保存持久任务状态，Redis 负责消息传递。Redis 暂时不可用时，调度器在恢复后重新发送待处理任务。自动尝试最多三次。"},
+    {"id": "network", "text": "# 星桥连接故障\n错误码 NET-410 表示模型服务连接超时。先检查网络和代理配置，再确认服务地址。请求头中的 API 密钥禁止写入日志。"},
+    {"id": "delete", "text": "# 星桥资料删除\n删除资料时先撤销检索可见性，再清理原件和向量。外部存储清理失败时标记为清理失败，允许管理员重新执行清理。"},
+    {"id": "publish", "text": "# 星桥索引更新\n新修订的所有片段完成向量化并写入后，才切换发布指针。构建失败时继续检索旧修订，不能混用尚未发布的新片段。"},
+    {"id": "vector", "text": "# 星桥向量空间\n星桥示例向量模型输出 1024 维向量。更换模型或维度必须构建新的索引空间。余弦相似度是检索排序信号，不是答案正确的概率。"},
+    {"id": "cli", "text": "# 星桥命令行\n执行 `xingqiao doctor --offline` 可以检查本地配置且不访问外部网络。执行 `xingqiao version` 查看客户端版本。配置文件位置由 `--config` 参数显式指定。"}
+  ],
+  "cases": [
+    {"query": "数据库几点进行每日全量备份？", "expected_document": "backup"},
+    {"query": "备份文件保存多久，恢复前需要核对什么摘要？", "expected_document": "backup"},
+    {"query": "登录后会话能使用几个小时？", "expected_document": "login"},
+    {"query": "账号被停用以后已有令牌还能用吗？", "expected_document": "login"},
+    {"query": "单个上传文件最大多少 MiB？", "expected_document": "upload"},
+    {"query": "同一个库反复上传相同内容如何处理？", "expected_document": "upload"},
+    {"query": "谁有权限批准资料上传申请？", "expected_document": "review"},
+    {"query": "尚未审核的文件会被其他成员搜索到吗？", "expected_document": "review"},
+    {"query": "Redis 服务断开会导致持久任务状态丢失吗？", "expected_document": "queue"},
+    {"query": "任务最多自动尝试多少次？", "expected_document": "queue"},
+    {"query": "NET-410 是什么错误？", "expected_document": "network"},
+    {"query": "排查模型连接时，API 密钥是否允许记录到日志？", "expected_document": "network"},
+    {"query": "删除时是先隐藏搜索结果还是先清理向量？", "expected_document": "delete"},
+    {"query": "外部存储没清理成功之后怎么办？", "expected_document": "delete"},
+    {"query": "什么时候才让新修订替代旧索引？", "expected_document": "publish"},
+    {"query": "更新构建失败后仍可以查询旧版本吗？", "expected_document": "publish"},
+    {"query": "示例 Embedding 输出维度是多少？", "expected_document": "vector"},
+    {"query": "余弦相似度能直接当作答案正确概率吗？", "expected_document": "vector"},
+    {"query": "如何在不联网的情况下诊断本地配置？", "expected_document": "cli"},
+    {"query": "命令行使用哪个参数指定配置文件？", "expected_document": "cli"}
+  ]
+}

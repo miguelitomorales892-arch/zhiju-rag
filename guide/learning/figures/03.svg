@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" role="img" aria-labelledby="title description">
+<title id="title">从文件到可追溯片段</title>
+<desc id="description">依次检查四个阶段。第 3 行只在使用了 OCR 的情况下需要人工复核。</desc>
+
+<rect width="1200" height="800" rx="22" fill="#f6f9fb"/>
+<rect width="1200" height="138" rx="22" fill="#17364b"/>
+<rect y="95" width="1200" height="43" fill="#17364b"/>
+<text font-size="35" font-weight="700" x="43" y="60" text-anchor="start" fill="#ffffff">03   /   从文件到可追溯片段</text>
+<text font-size="22" font-weight="400" x="45" y="105" text-anchor="start" fill="#d7e9ef">依次检查四个阶段。第 3 行只在使用了 OCR 的情况下需要人工复核。</text>
+<text font-size="23" font-weight="700" x="42" y="184" text-anchor="start" fill="#086258">原始输入</text>
+<text font-size="23" font-weight="700" x="428" y="184" text-anchor="start" fill="#2b5196">处理步骤</text>
+<text font-size="23" font-weight="700" x="814" y="184" text-anchor="start" fill="#904b0a">结果和下一步</text>
+<rect fill="#e6f3f2" x="38" y="208" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="56" y="248" text-anchor="start" fill="#086258">01  上传申请</text>
+<text font-size="19" font-weight="400" x="56" y="285" text-anchor="start" fill="#20364b">原始字节、原名、目标库</text><path fill="none" stroke="#708797" stroke-width="3" d="M 393 258 h24 m-9 -8 l9 8 -9 8"/>
+<rect fill="#eaf0fb" x="424" y="208" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="442" y="248" text-anchor="start" fill="#2b5196">保存原件，计算摘要</text>
+<text font-size="19" font-weight="400" x="442" y="285" text-anchor="start" fill="#20364b">以服务端 UUID 定位文件</text><path fill="none" stroke="#708797" stroke-width="3" d="M 779 258 h24 m-9 -8 l9 8 -9 8"/>
+<rect fill="#fff0d9" x="810" y="208" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="828" y="248" text-anchor="start" fill="#904b0a">pending  等待审批</text>
+<text font-size="19" font-weight="400" x="828" y="285" text-anchor="start" fill="#20364b">批准后进入 queued</text>
+<rect fill="#e6f3f2" x="38" y="334" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="56" y="374" text-anchor="start" fill="#086258">02  后台领取</text>
+<text font-size="19" font-weight="400" x="56" y="411" text-anchor="start" fill="#20364b">复核租约与申请状态</text><path fill="none" stroke="#708797" stroke-width="3" d="M 393 384 h24 m-9 -8 l9 8 -9 8"/>
+<rect fill="#eaf0fb" x="424" y="334" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="442" y="374" text-anchor="start" fill="#2b5196">检查摘要，按格式解析</text>
+<text font-size="19" font-weight="400" x="442" y="411" text-anchor="start" fill="#20364b">扫描页可触发 OCR</text><path fill="none" stroke="#708797" stroke-width="3" d="M 779 384 h24 m-9 -8 l9 8 -9 8"/>
+<rect fill="#fff0d9" x="810" y="334" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="828" y="374" text-anchor="start" fill="#904b0a">得到解析文本</text>
+<text font-size="19" font-weight="400" x="828" y="411" text-anchor="start" fill="#20364b">识别页需先核对质量</text>
+<rect fill="#e6f3f2" x="38" y="460" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="56" y="500" text-anchor="start" fill="#086258">03  核对识别结果</text>
+<text font-size="19" font-weight="400" x="56" y="537" text-anchor="start" fill="#20364b">needs_review</text><path fill="none" stroke="#708797" stroke-width="3" d="M 393 510 h24 m-9 -8 l9 8 -9 8"/>
+<rect fill="#eaf0fb" x="424" y="460" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="442" y="500" text-anchor="start" fill="#2b5196">对照原件逐项复核</text>
+<text font-size="19" font-weight="400" x="442" y="537" text-anchor="start" fill="#20364b">特别关注数字、单位与否定词</text><path fill="none" stroke="#708797" stroke-width="3" d="M 779 510 h24 m-9 -8 l9 8 -9 8"/>
+<rect fill="#fff0d9" x="810" y="460" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="828" y="500" text-anchor="start" fill="#904b0a">批准后变为 parsed</text>
+<text font-size="19" font-weight="400" x="828" y="537" text-anchor="start" fill="#20364b">拒绝则取消本次申请</text>
+<rect fill="#e6f3f2" x="38" y="586" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="56" y="626" text-anchor="start" fill="#086258">04  建索引时切分</text>
+<text font-size="19" font-weight="400" x="56" y="663" text-anchor="start" fill="#20364b">标题、段落和代码边界</text><path fill="none" stroke="#708797" stroke-width="3" d="M 393 636 h24 m-9 -8 l9 8 -9 8"/>
+<rect fill="#eaf0fb" x="424" y="586" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="442" y="626" text-anchor="start" fill="#2b5196">按原始区间保留偏移</text>
+<text font-size="19" font-weight="400" x="442" y="663" text-anchor="start" fill="#20364b">结构内限制长度与重叠</text><path fill="none" stroke="#708797" stroke-width="3" d="M 779 636 h24 m-9 -8 l9 8 -9 8"/>
+<rect fill="#fff0d9" x="810" y="586" rx="12" width="350" height="100"/>
+<text font-size="24" font-weight="700" x="828" y="626" text-anchor="start" fill="#904b0a">TextChunk  片段</text>
+<text font-size="19" font-weight="400" x="828" y="663" text-anchor="start" fill="#20364b">正文、起止行和标题路径</text>
+<rect x="38" y="718" width="1122" height="58" rx="10" fill="#17364b"/>
+<text font-size="20" font-weight="500" x="58" y="755" text-anchor="start" fill="#f7fbfc">手册中的 503 规则位于第 8 至 10 行。字符区间包含起点、排除终点，行号则包含末行。</text>
+</svg>
